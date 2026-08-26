@@ -1,0 +1,909 @@
+<title>Glyphbox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg:#F5F6F9;
+    --surface:#FFFFFF;
+    --surface-2:#EEF0F4;
+    --border:#DEE2E9;
+    --border-strong:#C7CCD6;
+    --text:#1A2033;
+    --text-muted:#6B7386;
+    --text-faint:#98A0B0;
+    --accent:#33449C;
+    --accent-hover:#2A3880;
+    --accent-soft:#E7EAF8;
+    --success:#1E9D63;
+    --success-soft:#E2F5EB;
+    --shadow: 0 1px 2px rgba(20,24,40,0.05), 0 6px 20px -8px rgba(20,24,40,0.12);
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#11141C;
+      --surface:#181C27;
+      --surface-2:#1E2330;
+      --border:#2B3040;
+      --border-strong:#3A4053;
+      --text:#E7E9F2;
+      --text-muted:#9198AC;
+      --text-faint:#666E82;
+      --accent:#8093FF;
+      --accent-hover:#95A5FF;
+      --accent-soft:#232A47;
+      --success:#4FDB9B;
+      --success-soft:#173328;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 30px -10px rgba(0,0,0,0.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#11141C;
+    --surface:#181C27;
+    --surface-2:#1E2330;
+    --border:#2B3040;
+    --border-strong:#3A4053;
+    --text:#E7E9F2;
+    --text-muted:#9198AC;
+    --text-faint:#666E82;
+    --accent:#8093FF;
+    --accent-hover:#95A5FF;
+    --accent-soft:#232A47;
+    --success:#4FDB9B;
+    --success-soft:#173328;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 30px -10px rgba(0,0,0,0.5);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--accent-soft); }
+
+  .mono{ font-family:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+
+  .page{
+    max-width:1180px;
+    margin:0 auto;
+    padding:40px 28px 80px;
+  }
+
+  header.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    flex-wrap:wrap;
+    margin-bottom:28px;
+  }
+  .brand-eyebrow{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:11.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 8px;
+    font-weight:500;
+  }
+  h1{
+    font-size:28px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0 0 6px;
+    text-wrap:balance;
+  }
+  header.top p{
+    margin:0;
+    color:var(--text-muted);
+    font-size:14.5px;
+    max-width:52ch;
+    line-height:1.55;
+  }
+  .count-badge{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:12.5px;
+    color:var(--text-muted);
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:100px;
+    padding:6px 14px;
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .count-badge strong{ color:var(--text); font-weight:600; }
+
+  /* Toolbar */
+  .toolbar{
+    position:sticky;
+    top:0;
+    z-index:5;
+    background:var(--bg);
+    padding:14px 0 16px;
+    margin-bottom:6px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .toolbar-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .search-wrap{
+    position:relative;
+    flex:1 1 260px;
+    min-width:220px;
+  }
+  .search-wrap svg{
+    position:absolute;
+    left:12px;
+    top:50%;
+    transform:translateY(-50%);
+    width:16px;
+    height:16px;
+    stroke:var(--text-faint);
+    pointer-events:none;
+  }
+  #search{
+    width:100%;
+    padding:9px 12px 9px 34px;
+    border-radius:8px;
+    border:1px solid var(--border-strong);
+    background:var(--surface);
+    color:var(--text);
+    font-family:inherit;
+    font-size:14px;
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  #search::placeholder{ color:var(--text-faint); }
+  #search:focus{
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px var(--accent-soft);
+  }
+
+  .controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .control{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    background:var(--surface);
+    border:1px solid var(--border-strong);
+    border-radius:8px;
+    padding:5px 6px 5px 11px;
+  }
+  .control label{
+    font-size:11.5px;
+    color:var(--text-muted);
+    font-family:"IBM Plex Mono", monospace;
+    letter-spacing:0.02em;
+  }
+  .control select{
+    border:none;
+    background:transparent;
+    color:var(--text);
+    font-family:"IBM Plex Mono", monospace;
+    font-size:12.5px;
+    padding:4px 4px;
+    outline:none;
+    cursor:pointer;
+  }
+  .control input[type="color"]{
+    width:22px; height:22px;
+    border:none;
+    background:none;
+    padding:0;
+    cursor:pointer;
+    border-radius:5px;
+    overflow:hidden;
+  }
+  .control input[type="color"]::-webkit-color-swatch{ border:1px solid var(--border-strong); border-radius:5px; }
+
+  .format-toggle{
+    display:flex;
+    border:1px solid var(--border-strong);
+    border-radius:8px;
+    overflow:hidden;
+    background:var(--surface);
+  }
+  .format-toggle button{
+    border:none;
+    background:transparent;
+    color:var(--text-muted);
+    font-family:"IBM Plex Mono", monospace;
+    font-size:12px;
+    padding:8px 13px;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease;
+  }
+  .format-toggle button.active{
+    background:var(--accent);
+    color:#fff;
+  }
+
+  .chips{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .chip{
+    border:1px solid var(--border-strong);
+    background:var(--surface);
+    color:var(--text-muted);
+    font-family:"IBM Plex Mono", monospace;
+    font-size:12px;
+    letter-spacing:0.01em;
+    padding:6px 13px;
+    border-radius:100px;
+    cursor:pointer;
+    transition:all .15s ease;
+    white-space:nowrap;
+  }
+  .chip:hover{ border-color:var(--accent); color:var(--text); }
+  .chip.active{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+  }
+  .chip .n{ opacity:0.65; margin-left:5px; }
+
+  /* Grid */
+  .section-label{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:11.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    margin:26px 2px 12px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(122px, 1fr));
+    gap:10px;
+  }
+  .card{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:20px 8px 14px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    cursor:pointer;
+    transition:border-color .15s ease, transform .12s ease, box-shadow .15s ease;
+    text-align:center;
+  }
+  .card:hover{
+    border-color:var(--accent);
+    box-shadow:var(--shadow);
+    transform:translateY(-1px);
+  }
+  .card:active{ transform:translateY(0); }
+  .card:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+  }
+  .card .glyph{
+    width:26px;
+    height:26px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--text);
+  }
+  .card .glyph svg{ width:100%; height:100%; }
+  .card .name{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:11px;
+    color:var(--text-muted);
+    line-height:1.3;
+    word-break:break-word;
+  }
+  .card .copy-flag{
+    position:absolute;
+    top:8px;
+    right:8px;
+    width:16px;
+    height:16px;
+    opacity:0;
+    color:var(--success);
+    transition:opacity .12s ease;
+  }
+  .card.copied .copy-flag{ opacity:1; }
+  .card.copied{ border-color:var(--success); background:var(--success-soft); }
+
+  .empty-state{
+    padding:60px 20px;
+    text-align:center;
+    color:var(--text-muted);
+    font-size:14px;
+  }
+  .empty-state .mono{ color:var(--text-faint); font-size:12.5px; display:block; margin-top:6px;}
+
+  /* Toast */
+  #toast{
+    position:fixed;
+    left:50%;
+    bottom:28px;
+    transform:translateX(-50%) translateY(12px);
+    background:var(--text);
+    color:var(--bg);
+    padding:11px 18px;
+    border-radius:9px;
+    font-size:13px;
+    font-family:"IBM Plex Mono", monospace;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    box-shadow:0 12px 30px -8px rgba(0,0,0,0.35);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;
+    z-index:20;
+  }
+  #toast svg{ width:14px; height:14px; flex-shrink:0; }
+  #toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+
+  footer{
+    margin-top:56px;
+    padding-top:20px;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    color:var(--text-faint);
+    font-size:12.5px;
+    font-family:"IBM Plex Mono", monospace;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card, #toast, .chip, .format-toggle button{ transition:none; }
+  }
+
+  @media (max-width:560px){
+    .toolbar-row{ flex-direction:column; align-items:stretch; }
+    .controls{ justify-content:space-between; }
+    header.top{ align-items:flex-start; }
+  }
+</style>
+
+<div class="page">
+  <header class="top">
+    <div>
+      <p class="brand-eyebrow">Cygnifi &middot; Interface Kit</p>
+      <h1>Glyphbox</h1>
+      <p>A shared set of line icons for cygnifi.se — interface basics plus maritime operations, ships, security, IT and redundant communications. Click any glyph to copy it — as inline SVG or a CSS-ready data URI — and paste it straight into the site or app.</p>
+    </div>
+    <div class="count-badge"><strong id="visibleCount">0</strong> of <span id="totalCount">0</span> icons</div>
+  </header>
+
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="20.5" y2="20.5"/></svg>
+        <input id="search" type="text" placeholder="Search icons by name…" autocomplete="off">
+      </div>
+      <div class="controls">
+        <div class="format-toggle" role="tablist" aria-label="Copy format">
+          <button type="button" class="active" data-format="svg">SVG</button>
+          <button type="button" data-format="datauri">CSS URI</button>
+        </div>
+        <div class="control">
+          <label for="sizeSelect">size</label>
+          <select id="sizeSelect">
+            <option value="16">16</option>
+            <option value="20">20</option>
+            <option value="24" selected>24</option>
+            <option value="32">32</option>
+            <option value="48">48</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="strokeSelect">stroke</label>
+          <select id="strokeSelect">
+            <option value="1.5">1.5</option>
+            <option value="1.75" selected>1.75</option>
+            <option value="2">2</option>
+            <option value="2.25">2.25</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="colorInput">color</label>
+          <input id="colorInput" type="color" value="#1a2033">
+          <label style="cursor:pointer; user-select:none;" id="currentColorToggle">currentColor</label>
+        </div>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="gridWrap"></div>
+
+  <footer>
+    <span id="totalIconsFooter">274 icons</span><span>&nbsp;&middot; hand-drawn, MIT-style — free to use across Cygnifi products</span>
+    <span id="formatHint" class="mono">copying as inline SVG</span>
+  </footer>
+</div>
+
+<div id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5,13 10,18 19,7"/></svg>
+  <span id="toastText">Copied</span>
+</div>
+
+<script>
+(function(){
+  // ---- Icon library: { id, name, category, body (inner SVG markup, 24x24 viewbox) } ----
+  const icons = [
+    // Interface
+    {id:'menu', cat:'Interface', body:'<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>'},
+    {id:'close', cat:'Interface', body:'<line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>'},
+    {id:'search', cat:'Interface', body:'<circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="20.5" y2="20.5"/>'},
+    {id:'filter', cat:'Interface', body:'<path d="M4 5h16"/><path d="M7 12h10"/><path d="M10 19h4"/>'},
+    {id:'grid', cat:'Interface', body:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>'},
+    {id:'list', cat:'Interface', body:'<line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1" fill="currentColor" stroke="none"/>'},
+    {id:'settings', cat:'Interface', body:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'},
+    {id:'more-horizontal', cat:'Interface', body:'<circle cx="6" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.2" fill="currentColor" stroke="none"/>'},
+    // Actions
+    {id:'plus', cat:'Actions', body:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>'},
+    {id:'minus', cat:'Actions', body:'<line x1="5" y1="12" x2="19" y2="12"/>'},
+    {id:'check', cat:'Actions', body:'<polyline points="5,13 10,18 19,7"/>'},
+    {id:'edit', cat:'Actions', body:'<path d="M4 20l1-4.5L15.5 5 19 8.5 8.5 19 4 20z"/><line x1="13" y1="7" x2="17" y2="11"/>'},
+    {id:'trash', cat:'Actions', body:'<path d="M5 7h14"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2"/><path d="M7 7l1 12a1 1 0 001 1h6a1 1 0 001-1l1-12"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>'},
+    {id:'copy', cat:'Actions', body:'<rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M6 16H5a1 1 0 01-1-1V5a1 1 0 011-1h10a1 1 0 011 1v1"/>'},
+    {id:'download', cat:'Actions', body:'<path d="M12 4v11"/><polyline points="7,10 12,15 17,10"/><path d="M5 19h14"/>'},
+    {id:'upload', cat:'Actions', body:'<path d="M12 20V9"/><polyline points="7,14 12,9 17,14"/><path d="M5 20h14"/>'},
+    {id:'save', cat:'Actions', body:'<path d="M5 4h11l3 3v13H5z"/><rect x="8" y="4" width="6" height="5"/><rect x="7" y="14" width="10" height="6"/>'},
+    {id:'share', cat:'Actions', body:'<circle cx="18" cy="5" r="2.2"/><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="19" r="2.2"/><line x1="8" y1="10.8" x2="16" y2="6.2"/><line x1="8" y1="13.2" x2="16" y2="17.8"/>'},
+    {id:'refresh', cat:'Actions', body:'<path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><polyline points="18,3 18,7 14,7"/><polyline points="6,21 6,17 10,17"/>'},
+    // Navigation
+    {id:'arrow-left', cat:'Navigation', body:'<line x1="19" y1="12" x2="5" y2="12"/><polyline points="11,6 5,12 11,18"/>'},
+    {id:'arrow-right', cat:'Navigation', body:'<line x1="5" y1="12" x2="19" y2="12"/><polyline points="13,6 19,12 13,18"/>'},
+    {id:'chevron-down', cat:'Navigation', body:'<polyline points="6,9 12,15 18,9"/>'},
+    {id:'external-link', cat:'Navigation', body:'<path d="M9 6H5a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1v-4"/><path d="M14 4h6v6"/><line x1="20" y1="4" x2="11" y2="13"/>'},
+    {id:'home', cat:'Navigation', body:'<path d="M4 11l8-7 8 7"/><path d="M6 10v9a1 1 0 001 1h10a1 1 0 001-1v-9"/><path d="M10 20v-6h4v6"/>'},
+    // Communication
+    {id:'bell', cat:'Communication', body:'<path d="M6 10a6 6 0 0112 0c0 4 1.5 5.5 1.5 5.5H4.5S6 14 6 10z"/><path d="M10 19a2 2 0 004 0"/>'},
+    {id:'mail', cat:'Communication', body:'<rect x="3.5" y="6" width="17" height="13" rx="1.5"/><path d="M4 7l8 6 8-6"/>'},
+    {id:'phone', cat:'Communication', body:'<rect x="8" y="3" width="8" height="18" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/>'},
+    {id:'message', cat:'Communication', body:'<path d="M4 5h16v11H8l-4 4V5z"/>'},
+    // Status
+    {id:'info', cat:'Status', body:'<circle cx="12" cy="12" r="8.5"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/>'},
+    {id:'alert', cat:'Status', body:'<path d="M12 3l10 18H2z"/><line x1="12" y1="9" x2="12" y2="14"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/>'},
+    {id:'eye', cat:'Status', body:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>'},
+    {id:'eye-off', cat:'Status', body:'<path d="M3 3l18 18"/><path d="M10.6 5.2A10.7 10.7 0 0112 5c6 0 10 7 10 7a17.9 17.9 0 01-3.4 4.2M6.5 6.6C4 8.3 2 12 2 12s4 7 10 7c1.3 0 2.5-.3 3.6-.7"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/>'},
+    // Objects
+    {id:'user', cat:'Objects', body:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6.3 7-6.3s7 2.8 7 6.3"/>'},
+    {id:'calendar', cat:'Objects', body:'<rect x="4" y="5" width="16" height="15" rx="1.5"/><line x1="4" y1="9.5" x2="20" y2="9.5"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/>'},
+    {id:'clock', cat:'Objects', body:'<circle cx="12" cy="12" r="8.5"/><polyline points="12,7.5 12,12 15.5,14"/>'},
+    {id:'folder', cat:'Objects', body:'<path d="M4 7a1 1 0 011-1h5l2 2h7a1 1 0 011 1v9a1 1 0 01-1 1H5a1 1 0 01-1-1V7z"/>'},
+    {id:'image', cat:'Objects', body:'<rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="10" r="1.7"/><path d="M4 17l5.5-5.5L13 15l3-3 4 5"/>'},
+    {id:'star', cat:'Objects', body:'<path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1 6-5.2-2.9-5.2 2.9 1-6L3.4 9.8l6-.8z"/>'},
+    {id:'heart', cat:'Objects', body:'<path d="M12 20S3.5 14.5 3.5 8.8A4.3 4.3 0 0112 6.4a4.3 4.3 0 018.5 2.4C20.5 14.5 12 20 12 20z"/>'},
+    {id:'lock', cat:'Objects', body:'<rect x="5.5" y="10.5" width="13" height="9" rx="1.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/>'},
+    {id:'pin', cat:'Objects', body:'<path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 00-13 0c0 5 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.2"/>'},
+    {id:'tag', cat:'Objects', body:'<path d="M12 3h6a1 1 0 011 1v6l-9.5 9.5a1 1 0 01-1.4 0L3 14.4a1 1 0 010-1.4L12 3z"/><circle cx="16" cy="7" r="1.1" fill="currentColor" stroke="none"/>'},
+
+    // ---- Maritime ----
+    {id:'anchor', cat:'Maritime', body:'<circle cx="12" cy="5" r="2"/><line x1="12" y1="7" x2="12" y2="19"/><path d="M6 13a6 6 0 0012 0"/><line x1="8" y1="10" x2="16" y2="10"/>'},
+    {id:'anchor-chain', cat:'Maritime', body:'<circle cx="12" cy="4" r="1.5"/><circle cx="12" cy="8" r="1"/><circle cx="12" cy="11" r="1"/><circle cx="12" cy="14" r="1"/><path d="M7 17a5 5 0 0010 0"/><line x1="9" y1="14" x2="15" y2="14"/>'},
+    {id:'cargo-ship', cat:'Maritime', body:'<path d="M3 15h18l-2 5H5z"/><rect x="7" y="8" width="10" height="7"/><rect x="9" y="5" width="3" height="3"/><line x1="12" y1="5" x2="12" y2="3"/>'},
+    {id:'tanker', cat:'Maritime', body:'<path d="M2 16h20l-2 4H4z"/><rect x="4" y="9" width="16" height="7" rx="1"/><circle cx="8" cy="12.5" r="1.3"/><circle cx="12" cy="12.5" r="1.3"/><circle cx="16" cy="12.5" r="1.3"/>'},
+    {id:'sailboat', cat:'Maritime', body:'<path d="M4 18h16l-1.5 2h-13z"/><line x1="9" y1="18" x2="9" y2="3"/><path d="M9 4l7 7H9z"/><path d="M9 10l-5 8"/>'},
+    {id:'ferry', cat:'Maritime', body:'<path d="M3 16h18l-2 4H5z"/><rect x="6" y="8" width="12" height="8" rx="1"/><rect x="9" y="5" width="6" height="3"/><line x1="8" y1="11" x2="16" y2="11"/>'},
+    {id:'container-ship', cat:'Maritime', body:'<path d="M2 16h20l-2 4H4z"/><rect x="4" y="10" width="4" height="4"/><rect x="9" y="10" width="4" height="4"/><rect x="14" y="10" width="4" height="4"/><rect x="6.5" y="6" width="4" height="4"/><rect x="12" y="6" width="4" height="4"/>'},
+    {id:'crane', cat:'Maritime', body:'<line x1="5" y1="21" x2="5" y2="4"/><path d="M5 4l13 4"/><line x1="18" y1="8" x2="18" y2="14"/><line x1="2" y1="21" x2="9" y2="21"/><circle cx="18" cy="15" r="1" fill="currentColor" stroke="none"/>'},
+    {id:'port-crane', cat:'Maritime', body:'<path d="M3 20h18"/><path d="M6 20V9l6-4 6 4v11"/><line x1="6" y1="9" x2="18" y2="9"/><line x1="12" y1="9" x2="12" y2="14"/>'},
+    {id:'buoy', cat:'Maritime', body:'<path d="M9 21h6"/><path d="M12 21V13"/><circle cx="12" cy="8" r="5"/><path d="M12 3v2M9 8h6"/>'},
+    {id:'lighthouse', cat:'Maritime', body:'<path d="M10 21h4"/><path d="M9 21l1-13h4l1 13z"/><rect x="9" y="4" width="6" height="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="6" y1="9" x2="9" y2="9"/><line x1="15" y1="9" x2="18" y2="9"/>'},
+    {id:'compass', cat:'Maritime', body:'<circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2l-1.6 4.4-4.4 1.6 1.6-4.4z"/>'},
+    {id:'compass-rose', cat:'Maritime', body:'<circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="21"/><line x1="3" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="21" y2="12"/><path d="M12 7l2 5-2 5-2-5z"/>'},
+    {id:'ships-wheel', cat:'Maritime', body:'<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8.5"/><line x1="12" y1="3.5" x2="12" y2="7.5"/><line x1="12" y1="16.5" x2="12" y2="20.5"/><line x1="3.5" y1="12" x2="7.5" y2="12"/><line x1="16.5" y1="12" x2="20.5" y2="12"/><line x1="6.1" y1="6.1" x2="8.8" y2="8.8"/><line x1="15.2" y1="15.2" x2="17.9" y2="17.9"/><line x1="6.1" y1="17.9" x2="8.8" y2="15.2"/><line x1="15.2" y1="8.8" x2="17.9" y2="6.1"/>'},
+    {id:'propeller', cat:'Maritime', body:'<circle cx="12" cy="12" r="1.6"/><path d="M12 10.4c0-3 1.6-6 4-6.4"/><path d="M13.4 12.9c2.6 1.4 4.8 4 4.6 6.5"/><path d="M10.6 12.9c-2.6 1.4-4.8 4-4.6 6.5"/><path d="M12 10.4c0-3-1.6-6-4-6.4"/>'},
+    {id:'rudder', cat:'Maritime', body:'<path d="M12 3v18"/><path d="M12 6l6 3-6 3z"/><circle cx="12" cy="18" r="1.4"/>'},
+    {id:'hull-cross-section', cat:'Maritime', body:'<path d="M3 8h18"/><path d="M4 8v6a8 4 0 0016 0V8"/><line x1="8" y1="8" x2="8" y2="14"/><line x1="16" y1="8" x2="16" y2="14"/>'},
+    {id:'mast', cat:'Maritime', body:'<line x1="12" y1="21" x2="12" y2="3"/><line x1="12" y1="6" x2="18" y2="6"/><line x1="12" y1="10" x2="17" y2="10"/><line x1="3" y1="21" x2="21" y2="21"/>'},
+    {id:'signal-flag', cat:'Maritime', body:'<line x1="6" y1="21" x2="6" y2="3"/><path d="M6 4l10 3-10 3z"/>'},
+    {id:'life-ring', cat:'Maritime', body:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3.5" x2="12" y2="7.5"/><line x1="12" y1="16.5" x2="12" y2="20.5"/><line x1="3.5" y1="12" x2="7.5" y2="12"/><line x1="16.5" y1="12" x2="20.5" y2="12"/>'},
+    {id:'life-vest', cat:'Maritime', body:'<path d="M9 4h6l2 3v12a1 1 0 01-1 1H8a1 1 0 01-1-1V7z"/><line x1="9" y1="4" x2="9" y2="19"/><line x1="15" y1="4" x2="15" y2="19"/><circle cx="12" cy="11" r="1.3" fill="currentColor" stroke="none"/>'},
+    {id:'porthole', cat:'Maritime', body:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="5.5"/><line x1="12" y1="3" x2="12" y2="4.7"/><line x1="12" y1="19.3" x2="12" y2="21"/>'},
+    {id:'ships-bridge', cat:'Maritime', body:'<path d="M4 20h16"/><path d="M5 20v-6a1 1 0 011-1h12a1 1 0 011 1v6"/><rect x="8" y="9" width="8" height="4" rx="0.5"/><line x1="10" y1="9" x2="10" y2="13"/><line x1="14" y1="9" x2="14" y2="13"/>'},
+    {id:'radar-dome', cat:'Maritime', body:'<path d="M4 18a8 8 0 0116 0"/><line x1="2" y1="18" x2="22" y2="18"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/>'},
+    {id:'mooring-line', cat:'Maritime', body:'<circle cx="6" cy="6" r="2.2"/><path d="M8 7.5c3 2 6 6 4 11-1 2.5-4 3-5.5 1"/>'},
+    {id:'dock-pier', cat:'Maritime', body:'<line x1="3" y1="10" x2="21" y2="10"/><line x1="5" y1="10" x2="5" y2="20"/><line x1="10" y1="10" x2="10" y2="20"/><line x1="15" y1="10" x2="15" y2="20"/><line x1="19" y1="10" x2="19" y2="20"/><path d="M2 7l3-3 3 3"/>'},
+    {id:'gangway', cat:'Maritime', body:'<line x1="4" y1="20" x2="16" y2="6"/><line x1="7" y1="20" x2="19" y2="6"/><line x1="5.5" y1="17" x2="17.5" y2="17"/><line x1="7" y1="13.5" x2="19" y2="13.5"/>'},
+    {id:'bollard', cat:'Maritime', body:'<path d="M9 21V13a3 3 0 016 0v8"/><ellipse cx="12" cy="21" rx="6" ry="1.4"/><path d="M6 15c2 2 10 2 12 0"/>'},
+    {id:'tugboat', cat:'Maritime', body:'<path d="M3 16h18l-2 4H5z"/><rect x="6" y="10" width="7" height="6" rx="1"/><rect x="8" y="7" width="3" height="3"/><line x1="16" y1="16" x2="16" y2="10"/>'},
+    {id:'submarine', cat:'Maritime', body:'<ellipse cx="11" cy="14" rx="9" ry="4"/><rect x="9" y="7" width="3" height="4"/><line x1="10.5" y1="7" x2="10.5" y2="5"/><line x1="16" y1="14" x2="21" y2="14"/>'},
+    {id:'periscope', cat:'Maritime', body:'<path d="M8 21V11a2 2 0 012-2h1"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="12" y1="7" x2="12" y2="9"/>'},
+    {id:'wave', cat:'Maritime', body:'<path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>'},
+    {id:'tide-gauge', cat:'Maritime', body:'<line x1="4" y1="3" x2="4" y2="21"/><line x1="4" y1="6" x2="7" y2="6"/><line x1="4" y1="11" x2="7" y2="11"/><line x1="4" y1="16" x2="7" y2="16"/><path d="M9 14c2-2 4-2 6 0s4 2 6 0"/>'},
+    {id:'knot-rope', cat:'Maritime', body:'<circle cx="9" cy="12" r="4"/><circle cx="15" cy="12" r="4"/><path d="M9 8v8M15 8v8"/>'},
+    {id:'draft-marks', cat:'Maritime', body:'<line x1="6" y1="3" x2="6" y2="21"/><line x1="6" y1="5" x2="9" y2="5"/><line x1="6" y1="9" x2="9" y2="9"/><line x1="6" y1="13" x2="9" y2="13"/><line x1="6" y1="17" x2="9" y2="17"/><path d="M3 21h18l-2-4H5z"/>'},
+
+    // ---- Ship Systems ----
+    {id:'engine-room', cat:'Ship Systems', body:'<rect x="5" y="8" width="14" height="11" rx="1"/><circle cx="9" cy="13.5" r="2"/><circle cx="15" cy="13.5" r="2"/><line x1="7" y1="5" x2="7" y2="8"/><line x1="17" y1="5" x2="17" y2="8"/>'},
+    {id:'ballast-tank', cat:'Ship Systems', body:'<rect x="4" y="6" width="16" height="12" rx="1"/><line x1="4" y1="13" x2="20" y2="13"/><path d="M8 16c1-1 2-1 3 0s2 1 3 0 2-1 3 0"/>'},
+    {id:'fuel-gauge', cat:'Ship Systems', body:'<circle cx="12" cy="13" r="8"/><path d="M8 16l4-5 4 5"/><line x1="12" y1="7" x2="12" y2="5"/><line x1="6" y1="9" x2="4.5" y2="7.5"/><line x1="18" y1="9" x2="19.5" y2="7.5"/>'},
+    {id:'pressure-gauge', cat:'Ship Systems', body:'<circle cx="12" cy="12" r="8.5"/><line x1="12" y1="12" x2="16" y2="8.5"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><line x1="8" y1="6" x2="9" y2="7.5"/><line x1="16" y1="6" x2="15" y2="7.5"/>'},
+    {id:'valve', cat:'Ship Systems', body:'<circle cx="12" cy="12" r="3.5"/><line x1="12" y1="3" x2="12" y2="8.5"/><line x1="12" y1="15.5" x2="12" y2="21"/><line x1="8.7" y1="12" x2="4" y2="12"/><line x1="15.3" y1="12" x2="20" y2="12"/>'},
+    {id:'pipe-network', cat:'Ship Systems', body:'<line x1="3" y1="7" x2="12" y2="7"/><line x1="12" y1="7" x2="12" y2="17"/><line x1="12" y1="17" x2="21" y2="17"/><circle cx="12" cy="7" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="17" r="1.3" fill="currentColor" stroke="none"/>'},
+    {id:'pump', cat:'Ship Systems', body:'<circle cx="10" cy="12" r="5"/><path d="M10 8v8M8 10l4 4M8 14l4-4"/><line x1="15" y1="12" x2="21" y2="12"/>'},
+    {id:'tank-level', cat:'Ship Systems', body:'<rect x="6" y="4" width="12" height="16" rx="1"/><line x1="6" y1="13" x2="18" y2="13"/><line x1="9" y1="4" x2="9" y2="2"/><line x1="15" y1="4" x2="15" y2="2"/>'},
+    {id:'generator', cat:'Ship Systems', body:'<rect x="4" y="8" width="10" height="8" rx="1"/><circle cx="9" cy="12" r="2"/><line x1="14" y1="10" x2="18" y2="10"/><line x1="14" y1="14" x2="18" y2="14"/><path d="M18 8v8"/>'},
+    {id:'solar-panel', cat:'Ship Systems', body:'<path d="M3 10l3-6h12l3 6z"/><path d="M3 10l3 10h12l3-10"/><line x1="9" y1="4" x2="7.5" y2="20"/><line x1="15" y1="4" x2="16.5" y2="20"/><line x1="3" y1="10" x2="21" y2="10"/>'},
+    {id:'wind-turbine', cat:'Ship Systems', body:'<circle cx="12" cy="6" r="1.3" fill="currentColor" stroke="none"/><line x1="12" y1="7" x2="12" y2="21"/><path d="M12 6l6 2-3 4z"/><path d="M12 6l-6 4 2 4z"/><path d="M12 6l1 7-6-2z"/>'},
+    {id:'battery', cat:'Ship Systems', body:'<rect x="3" y="8" width="16" height="9" rx="1.5"/><line x1="21" y1="11" x2="21" y2="14"/><line x1="6" y1="11" x2="6" y2="14"/><line x1="9" y1="11" x2="9" y2="14"/>'},
+    {id:'power-plug', cat:'Ship Systems', body:'<path d="M9 3v6M15 3v6"/><path d="M7 9h10v3a5 5 0 01-10 0z"/><line x1="12" y1="17" x2="12" y2="21"/>'},
+    {id:'circuit-breaker', cat:'Ship Systems', body:'<rect x="6" y="4" width="12" height="16" rx="1.5"/><line x1="12" y1="8" x2="12" y2="13"/><circle cx="12" cy="15.5" r="1" fill="currentColor" stroke="none"/>'},
+    {id:'thermometer-gauge', cat:'Ship Systems', body:'<path d="M12 3v11.5"/><circle cx="12" cy="17" r="3"/><line x1="9" y1="6" x2="12" y2="6"/><line x1="9" y1="9" x2="12" y2="9"/>'},
+    {id:'oxygen-tank', cat:'Ship Systems', body:'<rect x="8" y="6" width="8" height="15" rx="3"/><rect x="10" y="2" width="4" height="4"/><line x1="12" y1="2" x2="12" y2="0.5"/>'},
+    {id:'fire-extinguisher', cat:'Ship Systems', body:'<rect x="8" y="7" width="7" height="13" rx="2"/><rect x="9" y="4" width="5" height="3"/><path d="M14 4l3-2"/><line x1="8" y1="12" x2="5" y2="12"/>'},
+    {id:'lifeboat', cat:'Ship Systems', body:'<path d="M3 15c2 3 16 3 18 0"/><path d="M4 15a8 3 0 0116 0"/><line x1="12" y1="15" x2="12" y2="9"/><line x1="8" y1="10" x2="16" y2="10"/>'},
+    {id:'helipad', cat:'Ship Systems', body:'<circle cx="12" cy="12" r="9"/><path d="M8 6v12M16 6v12M8 12h8"/>'},
+    {id:'crane-hook', cat:'Ship Systems', body:'<path d="M12 3v9"/><path d="M9 12a3 3 0 006 0"/><path d="M9 12v2a3 3 0 006 0v-2"/>'},
+    {id:'cargo-hold', cat:'Ship Systems', body:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M3 9v6l9 5 9-5V9"/><line x1="12" y1="14" x2="12" y2="20"/>'},
+    {id:'manifest-list', cat:'Ship Systems', body:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/>'},
+    {id:'cargo-crate', cat:'Ship Systems', body:'<path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v9l9 4 9-4V8"/><line x1="12" y1="12" x2="12" y2="21"/><line x1="3" y1="8" x2="12" y2="12"/><line x1="21" y1="8" x2="12" y2="12"/>'},
+    {id:'weather-station', cat:'Ship Systems', body:'<circle cx="12" cy="9" r="4"/><line x1="12" y1="13" x2="12" y2="21"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="8" y1="21" x2="16" y2="21"/>'},
+    {id:'wind-sock', cat:'Ship Systems', body:'<line x1="4" y1="3" x2="4" y2="21"/><path d="M4 5l14 2-3 3 3 3-14 2z"/>'},
+
+    // ---- Security ----
+    {id:'shield', cat:'Security', body:'<path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z"/>'},
+    {id:'shield-check', cat:'Security', body:'<path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z"/><polyline points="9,12 11,14 15,10"/>'},
+    {id:'shield-alert', cat:'Security', body:'<path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z"/><line x1="12" y1="8" x2="12" y2="13"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/>'},
+    {id:'key', cat:'Security', body:'<circle cx="8" cy="16" r="3.5"/><line x1="10.5" y1="13.5" x2="20" y2="4"/><line x1="16" y1="8" x2="19" y2="11"/><line x1="18" y1="6" x2="21" y2="9"/>'},
+    {id:'fingerprint', cat:'Security', body:'<path d="M12 4a8 8 0 018 8v2a6 6 0 01-1 3.3"/><path d="M12 4a8 8 0 00-8 8v3"/><path d="M12 8a4 4 0 014 4v3a5 5 0 01-1 3"/><path d="M12 8a4 4 0 00-4 4v5"/><path d="M12 12v3a2 2 0 002 2"/>'},
+    {id:'id-badge', cat:'Security', body:'<rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><line x1="9" y1="16" x2="15" y2="16"/><line x1="10" y1="6" x2="14" y2="6"/>'},
+    {id:'cctv-camera', cat:'Security', body:'<rect x="3" y="9" width="10" height="6" rx="1"/><path d="M13 10.5l6-2.5v9l-6-2.5z"/><line x1="6" y1="15" x2="5" y2="19"/>'},
+    {id:'alarm-bell', cat:'Security', body:'<path d="M6 10a6 6 0 0112 0c0 4 1.5 5.5 1.5 5.5H4.5S6 14 6 10z"/><path d="M10 19a2 2 0 004 0"/><line x1="3" y1="4" x2="6" y2="7"/><line x1="21" y1="4" x2="18" y2="7"/>'},
+    {id:'siren', cat:'Security', body:'<path d="M12 4a5 5 0 015 5v7H7v-7a5 5 0 015-5z"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="4" y1="20" x2="20" y2="20"/>'},
+    {id:'guard-post', cat:'Security', body:'<circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0112 0v3"/>'},
+    {id:'access-card', cat:'Security', body:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><line x1="12" y1="10" x2="17" y2="10"/><line x1="12" y1="14" x2="17" y2="14"/>'},
+    {id:'biometric-scan', cat:'Security', body:'<path d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2M20 8V6a2 2 0 00-2-2h-2M20 16v2a2 2 0 01-2 2h-2"/><circle cx="12" cy="12" r="3.5"/>'},
+    {id:'firewall-brick', cat:'Security', body:'<rect x="3" y="4" width="18" height="16" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="14" x2="21" y2="14"/><line x1="9" y1="4" x2="9" y2="9"/><line x1="15" y1="9" x2="15" y2="14"/><line x1="6" y1="14" x2="6" y2="19"/><line x1="18" y1="14" x2="18" y2="19"/>'},
+    {id:'vpn-tunnel', cat:'Security', body:'<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h9" stroke-dasharray="2 2"/>'},
+    {id:'encryption-lock', cat:'Security', body:'<rect x="5.5" y="10.5" width="13" height="9" rx="1.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><path d="M11 15l1 1 2-2" stroke-width="1.5"/>'},
+    {id:'padlock-open', cat:'Security', body:'<rect x="5.5" y="10.5" width="13" height="9" rx="1.5"/><path d="M8 10.5V8a4 4 0 017.8-1.3"/>'},
+    {id:'motion-sensor', cat:'Security', body:'<circle cx="12" cy="15" r="2"/><path d="M7 15a5 5 0 0110 0"/><path d="M4 15a8 8 0 0116 0"/>'},
+    {id:'perimeter-fence', cat:'Security', body:'<line x1="2" y1="20" x2="22" y2="20"/><line x1="4" y1="6" x2="4" y2="20"/><line x1="9" y1="6" x2="9" y2="20"/><line x1="15" y1="6" x2="15" y2="20"/><line x1="20" y1="6" x2="20" y2="20"/><line x1="2" y1="10" x2="22" y2="7"/><line x1="2" y1="15" x2="22" y2="12"/>'},
+    {id:'checkpoint-gate', cat:'Security', body:'<line x1="3" y1="20" x2="21" y2="20"/><rect x="4" y="8" width="3" height="12"/><line x1="7" y1="10" x2="20" y2="6"/><line x1="18" y1="4" x2="20" y2="8"/>'},
+    {id:'watch-tower', cat:'Security', body:'<path d="M9 21V13l3-9 3 9v8"/><line x1="7" y1="21" x2="17" y2="21"/><line x1="8" y1="13" x2="16" y2="13"/><rect x="10" y="4" width="4" height="3"/>'},
+    {id:'patrol-route', cat:'Security', body:'<circle cx="5" cy="18" r="1.6"/><circle cx="19" cy="6" r="1.6"/><path d="M6.5 17c4-3 8-8 11-9.5" stroke-dasharray="3 2.5"/>'},
+    {id:'breach-alert', cat:'Security', body:'<path d="M12 3l9 16H3z"/><line x1="12" y1="9" x2="12" y2="14"/><circle cx="12" cy="17.2" r="1" fill="currentColor" stroke="none"/>'},
+    {id:'incident-report', cat:'Security', body:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 10l2 2 4-4"/><line x1="8" y1="16" x2="16" y2="16"/>'},
+    {id:'evacuation', cat:'Security', body:'<circle cx="9" cy="4" r="1.6"/><path d="M9 6v6l-3 3M9 12l3 2v3"/><path d="M15 8l5-2M18 14l3 3"/>'},
+    {id:'restricted-zone', cat:'Security', body:'<circle cx="12" cy="12" r="9"/><line x1="6" y1="18" x2="18" y2="6"/>'},
+    {id:'safe-box', cat:'Security', body:'<rect x="4" y="4" width="16" height="16" rx="1.5"/><circle cx="12" cy="12" r="3.5"/><line x1="12" y1="12" x2="14.5" y2="10"/><line x1="7" y1="7" x2="7" y2="9"/>'},
+    {id:'two-factor', cat:'Security', body:'<rect x="4" y="4" width="9" height="16" rx="1.5"/><circle cx="8.5" cy="17" r="0.7" fill="currentColor" stroke="none"/><path d="M15 8a5 5 0 015 5v2"/><polyline points="17,13 20,15 22,12"/>'},
+    {id:'user-shield', cat:'Security', body:'<circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6"/><path d="M17 12l3.5 1.5v3c0 2.5-1.5 4-3.5 4.5-2-.5-3.5-2-3.5-4.5v-3z"/>'},
+    {id:'permission-check', cat:'Security', body:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><circle cx="9" cy="9" r="2"/><line x1="13" y1="8" x2="17" y2="8"/><line x1="13" y1="10" x2="17" y2="10"/><polyline points="7,15 8.5,16.5 11,13.5"/>'},
+    {id:'secure-network', cat:'Security', body:'<circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2.5"/><line x1="7.5" y1="7.5" x2="10.5" y2="16"/><line x1="16.5" y1="7.5" x2="13.5" y2="16"/><path d="M9.5 18l1 1 2-2" stroke-width="1.4"/>'},
+
+    // ---- Computers & IT ----
+    {id:'server', cat:'Computers & IT', body:'<rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><circle cx="7" cy="7" r="0.8" fill="currentColor" stroke="none"/><circle cx="7" cy="17" r="0.8" fill="currentColor" stroke="none"/>'},
+    {id:'server-rack', cat:'Computers & IT', body:'<rect x="5" y="2" width="14" height="20" rx="1"/><line x1="5" y1="7" x2="19" y2="7"/><line x1="5" y1="12" x2="19" y2="12"/><line x1="5" y1="17" x2="19" y2="17"/><circle cx="8" cy="4.5" r="0.7" fill="currentColor" stroke="none"/>'},
+    {id:'database', cat:'Computers & IT', body:'<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>'},
+    {id:'cloud', cat:'Computers & IT', body:'<path d="M7 18a4.5 4.5 0 010-9 5.5 5.5 0 0110.5-1.6A4 4 0 0118 18z"/>'},
+    {id:'cloud-upload', cat:'Computers & IT', body:'<path d="M7 17a4.5 4.5 0 010-9 5.5 5.5 0 0110.5-1.6A4 4 0 0118 17z"/><path d="M12 20v-7"/><polyline points="9,15.5 12,12.5 15,15.5"/>'},
+    {id:'cloud-download', cat:'Computers & IT', body:'<path d="M7 15a4.5 4.5 0 010-9 5.5 5.5 0 0110.5-1.6A4 4 0 0118 15z"/><path d="M12 13v7"/><polyline points="9,17 12,20 15,17"/>'},
+    {id:'cpu-chip', cat:'Computers & IT', body:'<rect x="7" y="7" width="10" height="10" rx="1"/><rect x="10" y="10" width="4" height="4"/><line x1="9" y1="2" x2="9" y2="5"/><line x1="15" y1="2" x2="15" y2="5"/><line x1="9" y1="19" x2="9" y2="22"/><line x1="15" y1="19" x2="15" y2="22"/><line x1="2" y1="9" x2="5" y2="9"/><line x1="2" y1="15" x2="5" y2="15"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="19" y1="15" x2="22" y2="15"/>'},
+    {id:'motherboard', cat:'Computers & IT', body:'<rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="6" y="6" width="5" height="5"/><line x1="14" y1="6" x2="18" y2="6"/><line x1="14" y1="9" x2="18" y2="9"/><line x1="6" y1="14" x2="10" y2="14"/><line x1="6" y1="17" x2="10" y2="17"/><line x1="14" y1="14" x2="18" y2="18"/>'},
+    {id:'hard-drive', cat:'Computers & IT', body:'<rect x="3" y="7" width="18" height="10" rx="1.5"/><line x1="3" y1="13" x2="21" y2="13"/><circle cx="7" cy="15" r="1" fill="currentColor" stroke="none"/><line x1="12" y1="15" x2="17" y2="15"/>'},
+    {id:'ssd-chip', cat:'Computers & IT', body:'<rect x="4" y="6" width="16" height="12" rx="1.5"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="15" x2="12" y2="15"/>'},
+    {id:'ram-stick', cat:'Computers & IT', body:'<rect x="3" y="9" width="18" height="6" rx="1"/><line x1="6" y1="15" x2="6" y2="17"/><line x1="9" y1="15" x2="9" y2="17"/><line x1="12" y1="15" x2="12" y2="17"/><line x1="15" y1="15" x2="15" y2="17"/>'},
+    {id:'network-switch', cat:'Computers & IT', body:'<rect x="3" y="8" width="18" height="8" rx="1"/><circle cx="6.5" cy="12" r="0.8" fill="currentColor" stroke="none"/><circle cx="10" cy="12" r="0.8" fill="currentColor" stroke="none"/><circle cx="13.5" cy="12" r="0.8" fill="currentColor" stroke="none"/><circle cx="17" cy="12" r="0.8" fill="currentColor" stroke="none"/>'},
+    {id:'router-device', cat:'Computers & IT', body:'<rect x="3" y="10" width="18" height="7" rx="1.5"/><line x1="8" y1="10" x2="8" y2="6"/><line x1="16" y1="10" x2="16" y2="6"/><circle cx="7" cy="13.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="10" cy="13.5" r="0.9" fill="currentColor" stroke="none"/>'},
+    {id:'terminal-window', cat:'Computers & IT', body:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><polyline points="7,10 10,12.5 7,15"/><line x1="12" y1="15" x2="16" y2="15"/>'},
+    {id:'code-brackets', cat:'Computers & IT', body:'<polyline points="9,6 4,12 9,18"/><polyline points="15,6 20,12 15,18"/>'},
+    {id:'bug', cat:'Computers & IT', body:'<circle cx="12" cy="13" r="5"/><line x1="12" y1="8" x2="12" y2="5"/><line x1="9" y1="4" x2="10.5" y2="6"/><line x1="15" y1="4" x2="13.5" y2="6"/><line x1="4" y1="10" x2="7" y2="11"/><line x1="4" y1="16" x2="7" y2="15"/><line x1="20" y1="10" x2="17" y2="11"/><line x1="20" y1="16" x2="17" y2="15"/>'},
+    {id:'api-node', cat:'Computers & IT', body:'<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="18" cy="12" r="2.5"/><line x1="7" y1="6.8" x2="16" y2="11"/><line x1="7" y1="17.2" x2="16" y2="13"/>'},
+    {id:'cable-connector', cat:'Computers & IT', body:'<path d="M8 6v4a4 4 0 004 4 4 4 0 004-4V6"/><line x1="8" y1="4" x2="8" y2="6"/><line x1="16" y1="4" x2="16" y2="6"/><line x1="12" y1="14" x2="12" y2="20"/>'},
+    {id:'ethernet-port', cat:'Computers & IT', body:'<rect x="6" y="8" width="12" height="9" rx="1"/><line x1="9" y1="8" x2="9" y2="5"/><line x1="12" y1="8" x2="12" y2="5"/><line x1="15" y1="8" x2="15" y2="5"/><line x1="10" y1="17" x2="10" y2="19"/><line x1="14" y1="17" x2="14" y2="19"/>'},
+    {id:'usb-connector', cat:'Computers & IT', body:'<rect x="10" y="3" width="4" height="6" rx="1"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="13" x2="7" y2="16"/><line x1="12" y1="13" x2="17" y2="17"/><circle cx="7" cy="17" r="1.5"/><circle cx="17" cy="18.5" r="1.5"/>'},
+    {id:'power-supply', cat:'Computers & IT', body:'<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M12 9v3l2 1"/><circle cx="12" cy="12" r="4"/>'},
+    {id:'cooling-fan', cat:'Computers & IT', body:'<circle cx="12" cy="12" r="2"/><path d="M12 10c0-3 1.5-5 4-5s3 2 1 4"/><path d="M14 13c3 0 5 1.5 5 4s-2 3-4 1"/><path d="M12 14c0 3-1.5 5-4 5s-3-2-1-4"/><path d="M10 11c-3 0-5-1.5-5-4s2-3 4-1"/>'},
+    {id:'monitor-screen', cat:'Computers & IT', body:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/>'},
+    {id:'keyboard-device', cat:'Computers & IT', body:'<rect x="3" y="6" width="18" height="12" rx="1.5"/><line x1="6" y1="10" x2="6" y2="10.1"/><line x1="9" y1="10" x2="9" y2="10.1"/><line x1="12" y1="10" x2="12" y2="10.1"/><line x1="15" y1="10" x2="15" y2="10.1"/><line x1="18" y1="10" x2="18" y2="10.1"/><line x1="7" y1="14" x2="17" y2="14"/>'},
+    {id:'computer-mouse', cat:'Computers & IT', body:'<rect x="8" y="3" width="8" height="14" rx="4"/><line x1="12" y1="3" x2="12" y2="9"/>'},
+    {id:'laptop-device', cat:'Computers & IT', body:'<rect x="4" y="4" width="16" height="10" rx="1"/><path d="M2 18h20l-2-4H4z"/>'},
+    {id:'backup-restore', cat:'Computers & IT', body:'<path d="M4 12a8 8 0 0114-5"/><polyline points="18,3 18,7 14,7"/><rect x="7" y="12" width="10" height="7" rx="1"/><line x1="10" y1="15.5" x2="14" y2="15.5"/>'},
+    {id:'sync-arrows', cat:'Computers & IT', body:'<path d="M4 12a8 8 0 0113.9-5.4"/><polyline points="17.5,3 17.9,6.6 14.5,7.4"/><path d="M20 12a8 8 0 01-13.9 5.4"/><polyline points="6.5,21 6.1,17.4 9.5,16.6"/>'},
+    {id:'uptime-clock', cat:'Computers & IT', body:'<circle cx="12" cy="13" r="8"/><polyline points="12,9 12,13 15,15"/><path d="M9 2h6"/>'},
+    {id:'error-log', cat:'Computers & IT', body:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><line x1="8" y1="8" x2="14" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><circle cx="16" cy="17" r="2.4"/><line x1="16" y1="16" x2="16" y2="17.3"/><circle cx="16" cy="18.5" r="0.4" fill="currentColor" stroke="none"/>'},
+    {id:'patch-update', cat:'Computers & IT', body:'<rect x="4" y="4" width="16" height="16" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>'},
+    {id:'virtual-machine', cat:'Computers & IT', body:'<rect x="3" y="4" width="9" height="7" rx="1"/><rect x="12" y="13" width="9" height="7" rx="1"/><line x1="7.5" y1="11" x2="7.5" y2="13"/><line x1="16.5" y1="9" x2="16.5" y2="13"/>'},
+    {id:'container-instance', cat:'Computers & IT', body:'<rect x="4" y="5" width="16" height="14" rx="1.5"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="9" y1="5" x2="9" y2="10"/><line x1="15" y1="5" x2="15" y2="10"/>'},
+    {id:'load-balancer', cat:'Computers & IT', body:'<circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="19" cy="19" r="2"/><line x1="7" y1="12" x2="17" y2="5"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="12" x2="17" y2="19"/>'},
+    {id:'data-blocks', cat:'Computers & IT', body:'<rect x="3" y="5" width="3" height="3"/><rect x="9" y="5" width="3" height="3"/><rect x="15" y="5" width="3" height="3"/><rect x="6" y="11" width="3" height="3"/><rect x="12" y="11" width="3" height="3"/><rect x="18" y="11" width="3" height="3"/><rect x="3" y="17" width="3" height="3"/><rect x="9" y="17" width="3" height="3"/><rect x="15" y="17" width="3" height="3"/>'},
+
+    // ---- Comms & Redundancy ----
+    {id:'satellite', cat:'Comms & Redundancy', body:'<rect x="9" y="9" width="6" height="6" rx="1"/><line x1="9" y1="10.5" x2="5" y2="6.5"/><line x1="15" y1="13.5" x2="19" y2="17.5"/><path d="M3 6l3-3M2 8l4-4"/><path d="M21 18l-3 3M22 16l-4 4"/>'},
+    {id:'satellite-dish', cat:'Comms & Redundancy', body:'<path d="M4 17a13 13 0 0113-13"/><path d="M4 17l7-4"/><circle cx="4" cy="17" r="1.5"/><line x1="11" y1="13" x2="16" y2="18"/><line x1="16" y1="18" x2="20" y2="14"/>'},
+    {id:'antenna', cat:'Comms & Redundancy', body:'<line x1="12" y1="21" x2="12" y2="9"/><path d="M12 9l-4-6M12 9l4-6"/><path d="M6 6l1.5-1.5M18 6l-1.5-1.5"/><circle cx="12" cy="9" r="1.2" fill="currentColor" stroke="none"/>'},
+    {id:'radio-device', cat:'Comms & Redundancy', body:'<rect x="6" y="8" width="12" height="13" rx="1.5"/><line x1="10" y1="8" x2="10" y2="4"/><circle cx="10" cy="3" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="2.5"/><line x1="9" y1="18" x2="15" y2="18"/>'},
+    {id:'walkie-talkie', cat:'Comms & Redundancy', body:'<rect x="7" y="9" width="10" height="13" rx="1.5"/><line x1="10" y1="9" x2="10" y2="4"/><circle cx="10" cy="3" r="0.9" fill="currentColor" stroke="none"/><rect x="9" y="12" width="6" height="3"/><line x1="9" y1="17" x2="15" y2="17"/><rect x="15" y="10" width="2" height="3"/>'},
+    {id:'transceiver', cat:'Comms & Redundancy', body:'<circle cx="12" cy="12" r="3"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2"/><path d="M7.5 7.5l1.5 1.5M15 15l1.5 1.5M16.5 7.5L15 9M9 15l-1.5 1.5"/>'},
+    {id:'signal-tower', cat:'Comms & Redundancy', body:'<line x1="12" y1="21" x2="12" y2="3"/><path d="M8 21h8"/><path d="M9 21l3-14 3 14"/><path d="M6 8a7 7 0 0112 0"/><path d="M3 5a11 11 0 0118 0"/>'},
+    {id:'signal-bars', cat:'Comms & Redundancy', body:'<line x1="4" y1="18" x2="4" y2="14"/><line x1="9" y1="18" x2="9" y2="10"/><line x1="14" y1="18" x2="14" y2="6"/><line x1="19" y1="18" x2="19" y2="3"/>'},
+    {id:'broadcast-tower', cat:'Comms & Redundancy', body:'<line x1="12" y1="21" x2="12" y2="10"/><path d="M9 21l3-8 3 8"/><path d="M8 8a5.7 5.7 0 018 0"/><path d="M5.5 5.5a9 9 0 0113 0"/>'},
+    {id:'frequency-wave', cat:'Comms & Redundancy', body:'<path d="M2 12h3l2-7 3 14 3-14 3 14 2-7h3"/>'},
+    {id:'wifi-signal', cat:'Comms & Redundancy', body:'<path d="M5 9a10 10 0 0114 0"/><path d="M8 12.5a6 6 0 018 0"/><circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none"/>'},
+    {id:'wifi-off', cat:'Comms & Redundancy', body:'<line x1="3" y1="3" x2="21" y2="21"/><path d="M5 9a10 10 0 0111.5-2"/><path d="M19 9a10 10 0 00-2.7-2.1"/><path d="M8 12.5a6 6 0 015-1.6"/><circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none"/>'},
+    {id:'bluetooth-signal', cat:'Comms & Redundancy', body:'<path d="M7 7l10 6-5 4V3l5 4-10 6"/>'},
+    {id:'gps-satellite-link', cat:'Comms & Redundancy', body:'<circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8 8l8 8" stroke-dasharray="2.5 2.5"/><path d="M12 3v3M21 12h-3"/>'},
+    {id:'sat-phone', cat:'Comms & Redundancy', body:'<rect x="8" y="3" width="8" height="18" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/><line x1="12" y1="3" x2="12" y2="1"/><path d="M9 1a3 3 0 016 0"/>'},
+    {id:'vhf-radio', cat:'Comms & Redundancy', body:'<rect x="5" y="6" width="14" height="14" rx="1.5"/><line x1="9" y1="6" x2="9" y2="2"/><circle cx="9" cy="1.3" r="0.8" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="2"/><line x1="13" y1="10" x2="16" y2="10"/><line x1="13" y1="14" x2="16" y2="14"/>'},
+    {id:'hf-radio-array', cat:'Comms & Redundancy', body:'<rect x="4" y="14" width="16" height="6" rx="1"/><line x1="7" y1="14" x2="7" y2="4"/><line x1="12" y1="14" x2="12" y2="2"/><line x1="17" y1="14" x2="17" y2="6"/>'},
+    {id:'morse-code', cat:'Comms & Redundancy', body:'<circle cx="4" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="12" r="1.1" fill="currentColor" stroke="none"/><line x1="12" y1="11" x2="17" y2="11"/><line x1="12" y1="13" x2="17" y2="13"/><circle cx="20.5" cy="12" r="1.1" fill="currentColor" stroke="none"/>'},
+    {id:'distress-beacon', cat:'Comms & Redundancy', body:'<rect x="9" y="10" width="6" height="10" rx="1"/><line x1="12" y1="10" x2="12" y2="5"/><circle cx="12" cy="4" r="1.1" fill="currentColor" stroke="none"/><path d="M8 6a6 6 0 018 0"/>'},
+    {id:'transponder', cat:'Comms & Redundancy', body:'<rect x="5" y="7" width="14" height="10" rx="1.5"/><circle cx="9" cy="12" r="1.6"/><line x1="13" y1="10" x2="17" y2="10"/><line x1="13" y1="14" x2="17" y2="14"/>'},
+    {id:'ais-tracking', cat:'Comms & Redundancy', body:'<circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="6" stroke-dasharray="2 2.5"/><circle cx="12" cy="12" r="9.5" stroke-dasharray="2 3"/>'},
+    {id:'repeater-node', cat:'Comms & Redundancy', body:'<circle cx="12" cy="12" r="2.2"/><circle cx="4" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/><line x1="5.8" y1="12" x2="9.7" y2="12"/><line x1="14.3" y1="12" x2="18.2" y2="12"/>'},
+    {id:'relay-station', cat:'Comms & Redundancy', body:'<line x1="12" y1="21" x2="12" y2="9"/><path d="M9 21h6"/><circle cx="12" cy="7" r="2"/><path d="M9 5a4 4 0 016 0"/>'},
+    {id:'mesh-network', cat:'Comms & Redundancy', body:'<circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="6" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="5" cy="18" r="1.6"/><circle cx="19" cy="18" r="1.6"/><line x1="6.3" y1="7.3" x2="10.7" y2="10.7"/><line x1="17.7" y1="7.3" x2="13.3" y2="10.7"/><line x1="6.3" y1="16.7" x2="10.7" y2="13.3"/><line x1="17.7" y1="16.7" x2="13.3" y2="13.3"/>'},
+    {id:'failover-path', cat:'Comms & Redundancy', body:'<circle cx="4" cy="12" r="1.8"/><circle cx="20" cy="12" r="1.8"/><path d="M6 12h5"/><path d="M13 12h5"/><path d="M6 12c3-6 9-6 12 0" stroke-dasharray="2 2.5"/>'},
+    {id:'backup-link', cat:'Comms & Redundancy', body:'<circle cx="4" cy="6" r="1.6"/><circle cx="20" cy="6" r="1.6"/><circle cx="4" cy="18" r="1.6"/><circle cx="20" cy="18" r="1.6"/><line x1="5.6" y1="6" x2="18.4" y2="6"/><line x1="5.6" y1="18" x2="18.4" y2="18" stroke-dasharray="2 2"/><line x1="4" y1="7.6" x2="4" y2="16.4"/><line x1="20" y1="7.6" x2="20" y2="16.4"/>'},
+    {id:'uplink-arrow', cat:'Comms & Redundancy', body:'<line x1="12" y1="21" x2="12" y2="6"/><polyline points="7,11 12,6 17,11"/><path d="M5 21h14"/>'},
+    {id:'downlink-arrow', cat:'Comms & Redundancy', body:'<line x1="12" y1="3" x2="12" y2="18"/><polyline points="7,13 12,18 17,13"/><path d="M5 21h14"/>'},
+    {id:'transmitter-tower', cat:'Comms & Redundancy', body:'<line x1="12" y1="21" x2="12" y2="11"/><path d="M9 21l3-10 3 10"/><path d="M5 8a10 10 0 0114 0" stroke-dasharray="2 2"/>'},
+    {id:'receiver-dish', cat:'Comms & Redundancy', body:'<path d="M3 15a10 10 0 0110-10"/><path d="M13 5v6h6"/><circle cx="12" cy="18" r="2"/><line x1="12" y1="10" x2="12" y2="16"/>'},
+    {id:'headset-comms', cat:'Comms & Redundancy', body:'<path d="M4 13a8 8 0 0116 0v5"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M17 19a4 4 0 01-4 3h-1"/>'},
+    {id:'microphone', cat:'Comms & Redundancy', body:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0012 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="9" y1="21" x2="15" y2="21"/>'},
+    {id:'speaker-device', cat:'Comms & Redundancy', body:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="8" r="2.3"/><circle cx="12" cy="16" r="1.3"/>'},
+    {id:'intercom', cat:'Comms & Redundancy', body:'<rect x="6" y="4" width="12" height="16" rx="1.5"/><circle cx="12" cy="9" r="2.3"/><line x1="9" y1="14" x2="15" y2="14"/><line x1="9" y1="17" x2="15" y2="17"/>'},
+    {id:'pa-system', cat:'Comms & Redundancy', body:'<path d="M3 10v4h3l5 4V6l-5 4z"/><path d="M15 9a4 4 0 010 6"/><path d="M18 6a8 8 0 010 12"/>'},
+    {id:'cable-fiber', cat:'Comms & Redundancy', body:'<circle cx="4" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/><path d="M5.6 12c3-4 9.8-4 12.8 0"/><path d="M5.6 12c3 4 9.8 4 12.8 0"/>'},
+    {id:'fiber-optic-strand', cat:'Comms & Redundancy', body:'<line x1="3" y1="18" x2="9" y2="6"/><line x1="9" y1="6" x2="15" y2="14"/><line x1="15" y1="14" x2="21" y2="4"/><circle cx="21" cy="4" r="1.3" fill="currentColor" stroke="none"/>'},
+    {id:'comms-array', cat:'Comms & Redundancy', body:'<line x1="12" y1="21" x2="12" y2="4"/><line x1="6" y1="21" x2="6" y2="9"/><line x1="18" y1="21" x2="18" y2="9"/><path d="M9 8l3-4 3 4"/><line x1="3" y1="9" x2="9" y2="9"/><line x1="15" y1="9" x2="21" y2="9"/>'},
+    {id:'network-node', cat:'Comms & Redundancy', body:'<circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><line x1="12" y1="7" x2="12" y2="12"/><line x1="12" y1="12" x2="5" y2="16.3"/><line x1="12" y1="12" x2="19" y2="16.3"/>'},
+    {id:'redundancy-shield', cat:'Comms & Redundancy', body:'<path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z"/><circle cx="9.5" cy="11" r="1.6"/><circle cx="14.5" cy="11" r="1.6"/><line x1="9.5" y1="12.6" x2="9.5" y2="15"/><line x1="14.5" y1="12.6" x2="14.5" y2="15"/>'},
+
+    // ---- Ops & Logistics ----
+    {id:'route-path', cat:'Ops & Logistics', body:'<circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="6" r="1.8"/><path d="M6.5 17c3-2 5-8 11-10"/>'},
+    {id:'waypoint-marker', cat:'Ops & Logistics', body:'<path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 00-13 0c0 5 6.5 11 6.5 11z"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="9" y1="10" x2="15" y2="10"/>'},
+    {id:'nautical-chart', cat:'Ops & Logistics', body:'<rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>'},
+    {id:'gps-pin', cat:'Ops & Logistics', body:'<path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 00-13 0c0 5 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.2"/>'},
+    {id:'tracking-target', cat:'Ops & Logistics', body:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/>'},
+    {id:'log-book', cat:'Ops & Logistics', body:'<path d="M6 3h11a2 2 0 012 2v16H8a2 2 0 01-2-2z"/><line x1="9" y1="8" x2="16" y2="8"/><line x1="9" y1="12" x2="16" y2="12"/><path d="M6 3v18"/>'},
+    {id:'weather-storm', cat:'Ops & Logistics', body:'<path d="M7 16a4 4 0 010-8 5.5 5.5 0 0110.5-1.6A4 4 0 0118 16z"/><line x1="10" y1="18" x2="8" y2="22"/><line x1="14" y1="18" x2="12" y2="22"/>'},
+    {id:'current-flow', cat:'Ops & Logistics', body:'<path d="M3 8c3-2 5 2 8 0s5-2 8 0"/><path d="M3 14c3-2 5 2 8 0s5-2 8 0"/><path d="M3 20c3-2 5 2 8 0s5-2 8 0"/>'},
+    {id:'visibility-fog', cat:'Ops & Logistics', body:'<line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="16" x2="14" y2="16"/>'},
+    {id:'depth-sounder', cat:'Ops & Logistics', body:'<path d="M4 4v16h16"/><path d="M4 14c3-4 6 4 9 0s4-6 7-2"/>'},
+    {id:'berth-slot', cat:'Ops & Logistics', body:'<rect x="4" y="4" width="16" height="16" rx="1.5"/><line x1="4" y1="12" x2="12" y2="12"/><line x1="12" y1="4" x2="12" y2="12"/>'},
+    {id:'pilot-boat', cat:'Ops & Logistics', body:'<path d="M3 15h18l-2 5H5z"/><rect x="8" y="9" width="6" height="6" rx="1"/><line x1="11" y1="9" x2="11" y2="6"/>'},
+    {id:'tow-line', cat:'Ops & Logistics', body:'<circle cx="4" cy="18" r="1.8"/><circle cx="20" cy="6" r="1.8"/><path d="M5.5 17c4-2 8-5 13-10"/>'},
+    {id:'salvage-hook', cat:'Ops & Logistics', body:'<circle cx="12" cy="6" r="2"/><path d="M12 8v9a4 4 0 004 4"/><path d="M20 21a2 2 0 100-4"/>'},
+    {id:'muster-station', cat:'Ops & Logistics', body:'<circle cx="7" cy="6" r="2"/><circle cx="17" cy="6" r="2"/><circle cx="12" cy="14" r="2"/><path d="M4 21c0-2.8 1.8-5 5-5M20 21c0-2.8-1.8-5-5-5"/><path d="M8 21c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5"/>'},
+    {id:'checklist-clipboard', cat:'Ops & Logistics', body:'<rect x="6" y="4" width="12" height="17" rx="1.5"/><rect x="9" y="2" width="6" height="3" rx="0.8"/><polyline points="8.5,10.5 10,12 13,9"/><line x1="8.5" y1="15" x2="15.5" y2="15"/>'},
+    {id:'stopwatch', cat:'Ops & Logistics', body:'<circle cx="12" cy="13" r="8"/><line x1="12" y1="13" x2="12" y2="9"/><line x1="12" y1="13" x2="15" y2="14.5"/><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="2" x2="12" y2="4"/>'},
+    {id:'timer-countdown', cat:'Ops & Logistics', body:'<circle cx="12" cy="13" r="8"/><path d="M12 13l3-2"/><path d="M9 2h6"/><path d="M18 5l1.5-1.5"/>'},
+    {id:'calendar-check', cat:'Ops & Logistics', body:'<rect x="4" y="5" width="16" height="15" rx="1.5"/><line x1="4" y1="9.5" x2="20" y2="9.5"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><polyline points="8.5,14.5 10.5,16.5 15,12"/>'},
+    {id:'globe-map', cat:'Ops & Logistics', body:'<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.5" ry="8.5"/><line x1="3.5" y1="12" x2="20.5" y2="12"/>'},
+    {id:'layers-stack', cat:'Ops & Logistics', body:'<polygon points="12,3 21,8 12,13 3,8"/><polyline points="3,13 12,18 21,13"/><polyline points="3,17.5 12,22.5 21,17.5"/>'},
+    {id:'sitemap-tree', cat:'Ops & Logistics', body:'<circle cx="12" cy="4" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 6v6M12 12H5v4M12 12h7v4"/>'},
+    {id:'workflow-diagram', cat:'Ops & Logistics', body:'<rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v3h6M18 9v3h-6M12 12v3"/>'},
+    {id:'gauge-meter', cat:'Ops & Logistics', body:'<circle cx="12" cy="12" r="8.5"/><path d="M12 12L16 8"/><path d="M6 15a7 7 0 0112-6.5" stroke-dasharray="1.5 2"/>'},
+    {id:'dial-control', cat:'Ops & Logistics', body:'<circle cx="12" cy="12" r="7"/><line x1="12" y1="12" x2="12" y2="7"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><line x1="12" y1="2" x2="12" y2="4"/>'},
+    {id:'toggle-switch', cat:'Ops & Logistics', body:'<rect x="3" y="8" width="18" height="8" rx="4"/><circle cx="15" cy="12" r="3"/>'},
+    {id:'circuit-board', cat:'Ops & Logistics', body:'<rect x="4" y="4" width="16" height="16" rx="1.5"/><circle cx="8" cy="8" r="1.3"/><circle cx="16" cy="16" r="1.3"/><path d="M9.3 8h5.4a1.3 1.3 0 011.3 1.3v5.4"/><path d="M8 9.3v5.4a1.3 1.3 0 001.3 1.3h5.4"/>'},
+    {id:'offline-status', cat:'Ops & Logistics', body:'<circle cx="12" cy="12" r="8.5"/><line x1="7" y1="7" x2="17" y2="17"/>'},
+    {id:'online-status', cat:'Ops & Logistics', body:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/>'},
+    {id:'signal-lost', cat:'Ops & Logistics', body:'<line x1="3" y1="3" x2="21" y2="21"/><path d="M5 9a10 10 0 0111.5-2"/><path d="M19 9a10 10 0 00-2.7-2.1"/><path d="M8 12.5a6 6 0 015-1.6"/>'},
+    {id:'authentication-check', cat:'Ops & Logistics', body:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><circle cx="12" cy="9" r="3"/><polyline points="9,15 11,17 15,13"/>'},
+    {id:'north-arrow', cat:'Ops & Logistics', body:'<line x1="12" y1="21" x2="12" y2="3"/><polyline points="7,8 12,3 17,8"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/>'},
+    {id:'scanner-barcode', cat:'Ops & Logistics', body:'<rect x="4" y="6" width="16" height="12" rx="1.5"/><line x1="7" y1="9" x2="7" y2="15"/><line x1="9.5" y1="9" x2="9.5" y2="15"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="14.5" y1="9" x2="14.5" y2="15"/><line x1="17" y1="9" x2="17" y2="15"/>'},
+    {id:'qr-code', cat:'Ops & Logistics', body:'<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="2.5" height="2.5"/><rect x="17.5" y="17.5" width="2.5" height="2.5"/><rect x="14" y="17.5" width="2.5" height="2.5"/><rect x="17.5" y="14" width="2.5" height="2.5"/>'},
+    {id:'forklift', cat:'Ops & Logistics', body:'<rect x="10" y="10" width="7" height="6" rx="1"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><line x1="4" y1="8" x2="4" y2="19"/><line x1="4" y1="12" x2="9" y2="12"/><line x1="4" y1="15" x2="9" y2="15"/>'},
+
+    // ---- Vessel Types ----
+    {id:'crew-transfer-vessel', cat:'Vessel Types', body:'<path d="M2 17h20l-2 3H4z"/><line x1="5" y1="17" x2="5" y2="14"/><line x1="19" y1="17" x2="19" y2="14"/><rect x="8" y="10" width="6" height="5" rx="1"/><line x1="11" y1="10" x2="11" y2="7"/>'},
+    {id:'walk-to-work-vessel', cat:'Vessel Types', body:'<path d="M3 16h18l-2 4H5z"/><rect x="6" y="9" width="6" height="6" rx="1"/><path d="M12 11l4-1 4 3-4 1z"/><circle cx="20" cy="13" r="1" fill="currentColor" stroke="none"/>'},
+    {id:'construction-vessel', cat:'Vessel Types', body:'<path d="M3 16h18l-2 4H5z"/><rect x="6" y="11" width="5" height="5"/><line x1="14" y1="16" x2="14" y2="5"/><line x1="14" y1="5" x2="19" y2="9"/><line x1="19" y1="9" x2="19" y2="13"/>'},
+    {id:'anchor-handling-vessel', cat:'Vessel Types', body:'<path d="M2 16h20l-2 4H4z"/><rect x="5" y="11" width="6" height="5"/><circle cx="18" cy="18" r="1.6"/><line x1="18" y1="16.4" x2="18" y2="12"/>'},
+    {id:'supply-vessel', cat:'Vessel Types', body:'<path d="M2 16h20l-2 4H4z"/><rect x="5" y="11" width="6" height="5"/><rect x="13" y="14" width="3" height="2"/><rect x="17" y="14" width="3" height="2"/>'},
+    {id:'offshore-support-vessel', cat:'Vessel Types', body:'<path d="M2 16h20l-2 4H4z"/><rect x="12" y="11" width="6" height="5"/><circle cx="6" cy="14" r="2"/><line x1="4.6" y1="14" x2="7.4" y2="14"/><line x1="6" y1="12.6" x2="6" y2="15.4"/>'},
+    {id:'jackup-vessel', cat:'Vessel Types', body:'<path d="M4 12h16l-1 3H5z"/><line x1="6" y1="15" x2="6" y2="21"/><line x1="12" y1="15" x2="12" y2="21"/><line x1="18" y1="15" x2="18" y2="21"/>'},
+    {id:'cable-lay-vessel', cat:'Vessel Types', body:'<path d="M3 16h18l-2 4H5z"/><circle cx="10" cy="12" r="3"/><path d="M13 15c3 1 5 3 6 6"/>'},
+    {id:'heavy-lift-vessel', cat:'Vessel Types', body:'<path d="M2 16h20l-2 4H4z"/><rect x="4" y="12" width="5" height="4"/><line x1="9" y1="14" x2="20" y2="6"/><line x1="20" y1="6" x2="20" y2="12"/>'},
+    {id:'dive-support-vessel', cat:'Vessel Types', body:'<path d="M3 16h18l-2 4H5z"/><rect x="6" y="10" width="6" height="6" rx="1"/><rect x="14" y="12" width="3" height="3"/><line x1="15.5" y1="15" x2="15.5" y2="17"/>'},
+    {id:'survey-vessel', cat:'Vessel Types', body:'<path d="M3 16h18l-2 4H5z"/><rect x="7" y="11" width="6" height="5"/><line x1="16" y1="16" x2="16" y2="10"/><circle cx="16" cy="8.5" r="1.5"/>'},
+    {id:'guard-vessel', cat:'Vessel Types', body:'<path d="M3 16h18l-2 4H5z"/><rect x="7" y="11" width="6" height="5"/><line x1="16" y1="16" x2="16" y2="9"/><circle cx="16" cy="7.5" r="1.3" fill="currentColor" stroke="none"/>'},
+    {id:'multi-purpose-vessel', cat:'Vessel Types', body:'<path d="M2 16h20l-2 4H4z"/><rect x="4" y="11" width="4" height="5"/><rect x="10" y="12" width="3" height="4"/><rect x="14" y="12" width="3" height="4"/><line x1="8" y1="13" x2="14" y2="8"/><line x1="14" y1="8" x2="17" y2="12"/>'},
+    {id:'accommodation-vessel', cat:'Vessel Types', body:'<path d="M3 16h18l-2 4H5z"/><rect x="7" y="4" width="10" height="12" rx="1"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/>'},
+    {id:'wind-farm-service-vessel', cat:'Vessel Types', body:'<path d="M3 16h18l-2 4H5z"/><rect x="6" y="12" width="5" height="4"/><line x1="16" y1="16" x2="16" y2="6"/><path d="M16 6l3 1-1.5 2z"/><path d="M16 6l-3 2 1 2z"/>'},
+    {id:'seismic-vessel', cat:'Vessel Types', body:'<path d="M5 14h16l-2 4H7z"/><rect x="9" y="9" width="6" height="5"/><line x1="5" y1="16" x2="1" y2="16"/><line x1="5" y1="18" x2="1" y2="18"/><line x1="5" y1="20" x2="1" y2="20"/>'},
+    {id:'dredger', cat:'Vessel Types', body:'<path d="M3 16h18l-2 4H5z"/><rect x="6" y="11" width="6" height="5"/><line x1="14" y1="12" x2="20" y2="20"/><path d="M18 18l2 2 2-1"/>'},
+    {id:'pipe-lay-vessel', cat:'Vessel Types', body:'<path d="M3 15h18l-2 4H5z"/><rect x="6" y="10" width="6" height="5"/><path d="M15 12c2 1 3 3 3 5s2 3 3 5"/>'},
+    {id:'barge', cat:'Vessel Types', body:'<rect x="3" y="13" width="18" height="5" rx="0.5"/><line x1="3" y1="13" x2="5" y2="10"/><line x1="21" y1="13" x2="19" y2="10"/>'},
+    {id:'semi-submersible', cat:'Vessel Types', body:'<rect x="4" y="10" width="16" height="4" rx="0.5"/><line x1="7" y1="14" x2="7" y2="19"/><line x1="17" y1="14" x2="17" y2="19"/><line x1="4" y1="19" x2="10" y2="19"/><line x1="14" y1="19" x2="20" y2="19"/>'},
+    {id:'drillship', cat:'Vessel Types', body:'<path d="M3 16h18l-2 4H5z"/><rect x="8" y="12" width="8" height="4"/><line x1="10" y1="12" x2="10" y2="4"/><line x1="14" y1="12" x2="14" y2="4"/><line x1="10" y1="4" x2="14" y2="4"/><line x1="10" y1="8" x2="14" y2="8"/>'},
+    {id:'fpso', cat:'Vessel Types', body:'<path d="M2 16h20l-2 4H4z"/><rect x="4" y="11" width="16" height="5"/><line x1="18" y1="11" x2="20" y2="5"/><path d="M20 5l1-1M20 5l1 1"/><circle cx="9" cy="13.5" r="1"/>'},
+    {id:'standby-vessel', cat:'Vessel Types', body:'<path d="M3 16h18l-2 4H5z"/><rect x="7" y="11" width="6" height="5"/><path d="M15 12h4"/><path d="M17 12v2"/><path d="M15 15h4l-1 2h-2z"/>'},
+    {id:'icebreaker', cat:'Vessel Types', body:'<path d="M6 16h14l-2 4H8z"/><path d="M2 16l4-8 4 8"/><rect x="9" y="11" width="6" height="5"/>'},
+    {id:'research-vessel', cat:'Vessel Types', body:'<path d="M3 15h18l-2 4H5z"/><rect x="6" y="10" width="6" height="5"/><path d="M15 19v-6l3-3 3 3v6"/>'},
+    {id:'patrol-vessel', cat:'Vessel Types', body:'<path d="M3 17h18l-1.5 3H4.5z"/><rect x="8" y="12" width="5" height="5"/><line x1="16" y1="17" x2="16" y2="10"/><path d="M16 10l4 1-4 2z"/>'},
+    {id:'turbine-installation-vessel', cat:'Vessel Types', body:'<path d="M4 12h16l-1 3H5z"/><line x1="6" y1="15" x2="6" y2="21"/><line x1="18" y1="15" x2="18" y2="21"/><line x1="10" y1="12" x2="10" y2="3"/><line x1="10" y1="3" x2="15" y2="6"/>'},
+    {id:'rock-dumping-vessel', cat:'Vessel Types', body:'<path d="M3 16h18l-2 4H5z"/><rect x="6" y="11" width="6" height="5"/><line x1="15" y1="12" x2="15" y2="21"/><circle cx="17" cy="19" r="0.8" fill="currentColor" stroke="none"/><circle cx="18.5" cy="21" r="0.8" fill="currentColor" stroke="none"/>'},
+    {id:'rov-underwater', cat:'Vessel Types', body:'<rect x="6" y="9" width="12" height="8" rx="2"/><circle cx="9" cy="13" r="1.4"/><circle cx="15" cy="13" r="1.4"/><line x1="12" y1="9" x2="12" y2="4"/><path d="M4 17l2-1M20 17l-2-1"/>'},
+    {id:'helideck', cat:'Vessel Types', body:'<circle cx="12" cy="11" r="8"/><line x1="8" y1="7" x2="8" y2="15"/><line x1="16" y1="7" x2="16" y2="15"/><line x1="8" y1="11" x2="16" y2="11"/>'},
+    {id:'gangway-system', cat:'Vessel Types', body:'<circle cx="5" cy="18" r="1.8"/><path d="M6.5 17c4-3 8-3 11-9"/><circle cx="18" cy="6.5" r="1.3" fill="currentColor" stroke="none"/><path d="M9 15.5l1 1M12 13l1 1M15 10.5l1 1"/>'},
+    {id:'mooring-winch', cat:'Vessel Types', body:'<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="6" stroke-dasharray="1.5 1.5"/><rect x="10" y="2" width="4" height="4"/><rect x="10" y="18" width="4" height="4"/>'},
+  ];
+
+  const categories = ['All', ...Array.from(new Set(icons.map(i => i.cat)))];
+
+  const state = { query:'', cat:'All', format:'svg', size:24, stroke:1.75, useCurrentColor:true, color:'#1a2033' };
+
+  const chipsEl = document.getElementById('chips');
+  const gridWrap = document.getElementById('gridWrap');
+  const totalCountEl = document.getElementById('totalCount');
+  const visibleCountEl = document.getElementById('visibleCount');
+  const toast = document.getElementById('toast');
+  const toastText = document.getElementById('toastText');
+  const formatHint = document.getElementById('formatHint');
+
+  totalCountEl.textContent = icons.length;
+
+  function buildSvgMarkup(icon){
+    const strokeColor = state.useCurrentColor ? 'currentColor' : state.color;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${state.size}" height="${state.size}" viewBox="0 0 24 24" fill="none" stroke="${strokeColor}" stroke-width="${state.stroke}" stroke-linecap="round" stroke-linejoin="round">${icon.body}</svg>`;
+  }
+
+  function buildCopyPayload(icon){
+    if(state.format === 'svg'){
+      return buildSvgMarkup(icon);
+    }
+    // CSS-ready data URI — bake an explicit color since currentColor won't render in a background-image
+    const cssColor = state.useCurrentColor ? state.color : state.color;
+    const markup = `<svg xmlns="http://www.w3.org/2000/svg" width="${state.size}" height="${state.size}" viewBox="0 0 24 24" fill="none" stroke="${cssColor}" stroke-width="${state.stroke}" stroke-linecap="round" stroke-linejoin="round">${icon.body}</svg>`;
+    const encoded = encodeURIComponent(markup).replace(/'/g, '%27').replace(/"/g, '%22');
+    return `url("data:image/svg+xml,${encoded}")`;
+  }
+
+  function renderChips(){
+    chipsEl.innerHTML = '';
+    categories.forEach(cat => {
+      const n = cat === 'All' ? icons.length : icons.filter(i => i.cat === cat).length;
+      const btn = document.createElement('button');
+      btn.className = 'chip' + (state.cat === cat ? ' active' : '');
+      btn.type = 'button';
+      btn.innerHTML = `${cat}<span class="n">${n}</span>`;
+      btn.addEventListener('click', () => { state.cat = cat; renderChips(); renderGrid(); });
+      chipsEl.appendChild(btn);
+    });
+  }
+
+  function renderGrid(){
+    const q = state.query.trim().toLowerCase();
+    const filtered = icons.filter(i =>
+      (state.cat === 'All' || i.cat === state.cat) &&
+      (!q || i.id.includes(q))
+    );
+
+    visibleCountEl.textContent = filtered.length;
+    gridWrap.innerHTML = '';
+
+    if(filtered.length === 0){
+      gridWrap.innerHTML = `<div class="empty-state">No icons match "${q}".<span class="mono">Try a different search term or category.</span></div>`;
+      return;
+    }
+
+    // Group by category for section labels, unless filtered to one category or searching
+    const groups = {};
+    filtered.forEach(i => { (groups[i.cat] = groups[i.cat] || []).push(i); });
+
+    Object.keys(groups).forEach(cat => {
+      if(state.cat === 'All' && !q){
+        const label = document.createElement('div');
+        label.className = 'section-label';
+        label.textContent = cat;
+        gridWrap.appendChild(label);
+      }
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      groups[cat].forEach(icon => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'card';
+        card.setAttribute('aria-label', `Copy ${icon.id} icon`);
+        const previewMarkup = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${state.stroke}" stroke-linecap="round" stroke-linejoin="round">${icon.body}</svg>`;
+        card.innerHTML = `
+          <svg class="copy-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5,13 10,18 19,7"/></svg>
+          <span class="glyph">${previewMarkup}</span>
+          <span class="name">${icon.id}</span>
+        `;
+        card.addEventListener('click', () => copyIcon(icon, card));
+        grid.appendChild(card);
+      });
+      gridWrap.appendChild(grid);
+    });
+  }
+
+  let toastTimer;
+  function showToast(text){
+    toastText.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+  }
+
+  function copyIcon(icon, cardEl){
+    const payload = buildCopyPayload(icon);
+    const done = () => {
+      showToast(`Copied ${icon.id} · ${state.format === 'svg' ? 'SVG' : 'CSS data URI'}`);
+      cardEl.classList.add('copied');
+      setTimeout(() => cardEl.classList.remove('copied'), 900);
+    };
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = payload;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }
+      catch(e){ showToast('Copy failed — select manually'); }
+      document.body.removeChild(ta);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(payload).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  // ---- Wire up controls ----
+  document.getElementById('search').addEventListener('input', e => {
+    state.query = e.target.value;
+    renderGrid();
+  });
+
+  document.getElementById('sizeSelect').addEventListener('change', e => { state.size = Number(e.target.value); });
+  document.getElementById('strokeSelect').addEventListener('change', e => { state.stroke = Number(e.target.value); renderGrid(); });
+
+  const colorInput = document.getElementById('colorInput');
+  const currentColorToggle = document.getElementById('currentColorToggle');
+  colorInput.addEventListener('input', e => {
+    state.color = e.target.value;
+    state.useCurrentColor = false;
+    currentColorToggle.style.color = 'var(--text)';
+  });
+  currentColorToggle.addEventListener('click', () => {
+    state.useCurrentColor = true;
+    currentColorToggle.style.color = 'var(--accent)';
+  });
+  currentColorToggle.style.color = 'var(--accent)';
+  currentColorToggle.style.fontFamily = '"IBM Plex Mono", monospace';
+  currentColorToggle.style.fontSize = '11.5px';
+
+  document.querySelectorAll('.format-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.format-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.format = btn.dataset.format;
+      formatHint.textContent = state.format === 'svg' ? 'copying as inline SVG' : 'copying as CSS data URI';
+    });
+  });
+
+  renderChips();
+  renderGrid();
+})();
+</script>
