@@ -3,7 +3,7 @@
   "short_name": "Tonfall",
   "description": "Pianoapp med fallande noter, riktiga noter och kurs från första tonen.",
   "id": "./",
-  "start_url": "./#/",
+  "start_url": "./?source=app#/fri",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

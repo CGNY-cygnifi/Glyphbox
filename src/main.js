@@ -117,6 +117,13 @@ async function render() {
   view.focus({ preventScroll: true });
 }
 
+/** Started from the home-screen icon (installed web app), not a browser tab. */
+function launchedAsApp() {
+  if (inArtifact()) return false;
+  const standalone = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+  return standalone || new URLSearchParams(location.search).get('source') === 'app';
+}
+
 async function boot() {
   app.init();
   drawNav('play');
@@ -128,11 +135,19 @@ async function boot() {
   window.addEventListener('hashchange', render);
   app.on('profile', () => drawNav(current?.route.nav));
   app.on('settings', (patch) => 'lang' in patch && render());
+  // Opened from the home screen: go straight to the piano.
+  if (launchedAsApp()) history.replaceState(null, '', '#/fri');
   await render();
-  if (!app.profile.onboarding.done) {
+  // The welcome questions wait until the student leaves the piano.
+  let onboarding = false;
+  const maybeOnboard = async () => {
+    if (onboarding || app.profile.onboarding.done || current?.route.immersive) return;
+    onboarding = true;
     const { showOnboarding } = await import('./ui/onboarding.js');
     showOnboarding({ navigate });
-  }
+  };
+  window.addEventListener('hashchange', () => setTimeout(maybeOnboard, 0));
+  maybeOnboard();
   // On iPhone: show how to add Tonfall to the home screen (web only).
   import('./ui/install.js')
     .then((m) => m.startInstallHint({ isReady: () => app.profile.onboarding.done }))

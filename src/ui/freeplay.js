@@ -156,8 +156,13 @@ export default function mount(view, { navigate, back }) {
   let theme = s.theme;
   stage.setTheme(theme);
   stage.setOptions({ labels: s.labels, noteNames: s.noteNames, trails: true, reduceMotion: s.reduceMotion, fingering: false, dimOthers: false });
+  // Phones and tablets: the piano fills the screen and the controls fold away.
+  const full = matchMedia('(pointer: coarse)').matches || window.innerHeight < 560;
+  const fitOctaves = (w) => Math.max(2, Math.min(5, Math.round(w / 260)));
+  const kbShare = () => (window.innerWidth > window.innerHeight ? 0.8 : 0.62);
+  if (full) stage.setOptions({ kbShare: kbShare() });
   const startWidth = view.clientWidth || window.innerWidth;
-  let octaves = Math.max(2, Math.min(5, Math.round(startWidth / 260)));
+  let octaves = fitOctaves(startWidth);
   let low = 60 - 12 * Math.floor(octaves / 2);
   const applyRange = () => {
     low = Math.max(24, Math.min(108 - 12 * octaves, low));
@@ -284,6 +289,8 @@ export default function mount(view, { navigate, back }) {
       if (done.origin == null) done.origin = done.notes[0].on;
       const lastOff = Math.max(...done.notes.map((n) => n.off));
       take = { ...done, raw: done.notes, lengthMs: lastOff - Math.min(done.origin, done.notes[0].on) };
+      // full-screen piano: show the finished take (play back, save)
+      if (full) setTools(true);
     }
     showBanner('');
     drawTransport();
@@ -481,16 +488,24 @@ export default function mount(view, { navigate, back }) {
   const timeSelect = h('select', { class: 'fp-select', 'aria-label': t('fp.time'), onchange: (e) => ((time = e.target.value), metroOn && restartMetronome()) }, ['4/4', '3/4', '2/4'].map((v) => h('option', { value: v, selected: v === time }, v)));
   const rangeBtn = (label, ic, fn) => h('button', { type: 'button', class: 'icon-btn small', 'aria-label': label, title: label, onclick: () => (fn(), applyRange()) }, icon(ic, 16));
 
+  let toolsOpen = false;
+  const toolsBtn = h('button', { type: 'button', class: 'icon-btn fp-tools-btn', 'aria-label': t('fp.tools'), 'aria-expanded': 'false', onclick: () => setTools(!toolsOpen) }, icon('sliders'));
+  function setTools(open) {
+    toolsOpen = open;
+    wrap.classList.toggle('tools-open', open);
+    toolsBtn.setAttribute('aria-expanded', String(open));
+  }
+
   const wrap = h(
     'div',
-    { class: 'freeplay' },
+    { class: `freeplay${full ? ' fp-full' : ''}` },
     h(
       'header',
       { class: 'fp-top' },
       h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('fp.back'), title: `${t('fp.back')} (Esc)`, onclick: leave }, icon('back')),
       h('h1', { class: 'fp-title' }, t('fp.title')),
       h('div', { class: 'fp-chord', role: 'group', 'aria-label': t('fp.chord') }, chordEl, heldEl),
-      h('div', { class: 'fp-top-tools' }, themeSelect),
+      h('div', { class: 'fp-top-tools' }, full ? toolsBtn : themeSelect),
     ),
     h('div', { class: 'fp-stage' }, canvas, hint, banner),
     h(
@@ -498,6 +513,7 @@ export default function mount(view, { navigate, back }) {
       { class: 'fp-bar' },
       takeBox,
       h('div', { class: 'row' }, recBtn, playBtn),
+      full ? h('div', { class: 'row' }, themeSelect) : null,
       h(
         'div',
         { class: 'fp-tempo row', role: 'group', 'aria-label': t('fp.tempo') },
@@ -521,6 +537,26 @@ export default function mount(view, { navigate, back }) {
   );
   view.append(wrap);
   canvas.title = t('fp.keys.help');
+  if (full) {
+    hint.hidden = true;
+    // Playing closes the menu again.
+    canvas.addEventListener('pointerdown', () => toolsOpen && setTools(false));
+    // Turning the phone: keep the keys a comfortable size.
+    let lastW = startWidth;
+    const onResize = () => {
+      stage.setOptions({ kbShare: kbShare() });
+      const w = view.clientWidth || window.innerWidth;
+      if (Math.abs(w - lastW) > 80) {
+        const mid = low + 6 * octaves;
+        octaves = fitOctaves(w);
+        low = Math.round((mid - 6 * octaves) / 12) * 12;
+        applyRange();
+        lastW = w;
+      }
+    };
+    window.addEventListener('resize', onResize);
+    unsub.push(() => window.removeEventListener('resize', onResize));
+  }
 
   // ---- input -----------------------------------------------------------------------
 

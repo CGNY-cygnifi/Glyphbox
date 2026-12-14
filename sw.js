@@ -3,7 +3,7 @@
 // course, views loaded on demand) is cached the first time it is fetched and
 // in the background via the "precache" message from main.js.
 // VERSION is rewritten by the build, so a new release replaces the old cache.
-const VERSION = '16ecd5bed4';
+const VERSION = 'e64b9846b9';
 const CACHE = `tonfall-${VERSION}`;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'src/main.js', 'src/app.js', 'src/ui/base.css', 'assets/icon.svg', 'assets/icon-180.png', 'assets/icon-192.png'];
 

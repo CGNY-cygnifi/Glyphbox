@@ -353,6 +353,7 @@ addStrings({
     'fp.license': 'Din egen – du bestämmer',
     'fp.keys.help': 'Mellanslag: spela in · Enter: spela upp · M: metronom · Z/X: oktav · Esc: tillbaka',
     'fp.back': 'Tillbaka',
+    'fp.tools': 'Inspelning, tempo och tangenter',
     'fp.uncertain': 'Mikrofonen hör något men kan inte avgöra tonen.',
   },
   en: {
@@ -703,6 +704,7 @@ addStrings({
     'fp.license': 'Your own – you decide',
     'fp.keys.help': 'Space: record · Enter: play back · M: metronome · Z/X: octave · Esc: back',
     'fp.back': 'Back',
+    'fp.tools': 'Recording, tempo and keys',
     'fp.uncertain': 'The microphone hears something but cannot tell the note.',
   },
 });

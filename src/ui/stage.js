@@ -56,6 +56,7 @@ export class Stage {
       keyHints: null, // Map midi -> computer key label
       trails: false, // free play: played notes rise from the keys
       dimOthers: true, // app-played notes are drawn fainter than the student's
+      kbShare: 0, // 0 = normal keyboard height; 0.8 = keyboard fills 80 % of the stage
       reduceMotion: false,
       flats: false,
     };
@@ -96,7 +97,9 @@ export class Stage {
   }
 
   setOptions(opts) {
+    const relayout = 'kbShare' in opts && opts.kbShare !== this.opts.kbShare;
     Object.assign(this.opts, opts);
+    if (relayout) this._layoutKeys();
   }
 
   /** Show a score. `isPracticed(note)` tells student notes from app-played ones. */
@@ -146,7 +149,10 @@ export class Stage {
     for (let m = this.lo; m <= this.hi; m++) if (!isBlack(m)) whites.push(m);
     const ww = this.W / whites.length;
     this.whiteW = ww;
-    this.kbH = Math.round(Math.max(64, Math.min(ww * 4.4, 210, this.H * 0.38)));
+    // kbShare: the keyboard takes this part of the height (full-screen piano on phones).
+    const share = this.opts.kbShare;
+    this.kbH = share ? Math.round(Math.max(64, this.H * share)) : Math.round(Math.max(64, Math.min(ww * 4.4, 210, this.H * 0.38)));
+    this._bg = null;
     this.blackH = this.kbH * 0.62;
     this.hitY = this.H - this.kbH;
     this.keys.clear();
