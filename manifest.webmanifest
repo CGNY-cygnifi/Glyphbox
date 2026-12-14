@@ -1,0 +1,24 @@
+{
+  "name": "Tonfall – pianoskola",
+  "short_name": "Tonfall",
+  "description": "Pianoapp med fallande noter, riktiga noter och kurs från första tonen.",
+  "id": "./",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0c17",
+  "theme_color": "#0a0c17",
+  "lang": "sv",
+  "categories": ["education", "music"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Kurs", "url": "./#/kurs", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Fritt spel", "url": "./#/fri", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

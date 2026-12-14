@@ -1,0 +1,215 @@
+/* Instrument test: what the app receives, the inputs, latency calibration. */
+.instrument {
+  max-width: 980px;
+}
+
+.it-stage {
+  height: clamp(190px, 30vh, 280px);
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.it-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.it-heard-status {
+  font-weight: 600;
+  min-height: 1.5em;
+}
+
+.it-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.it-log li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.85rem;
+}
+
+.it-log li:first-child {
+  border-color: var(--accent);
+}
+
+.it-log strong {
+  font: 700 1rem var(--display);
+}
+
+.it-log-src {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+
+.it-sources {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.it-source {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.it-source-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  flex: none;
+}
+
+.it-source.ok .it-source-icon {
+  background: rgba(95, 227, 154, 0.16);
+  color: var(--good);
+}
+
+.it-status {
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.it-status.ok {
+  color: var(--good);
+}
+
+.it-status.problem {
+  color: var(--warn);
+}
+
+.it-received {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--good);
+  min-height: 1.4em;
+}
+
+.it-warn {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.it-warn.good,
+.it-good {
+  color: var(--good);
+  font-weight: 600;
+}
+
+.it-source select {
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  max-width: 100%;
+}
+
+.it-meter {
+  position: relative;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.it-meter-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--lh), var(--good) 60%, var(--warn));
+}
+
+/* the noise floor: a marker on the level bar */
+.it-meter-floor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--text);
+}
+
+.it-hears {
+  font-weight: 600;
+}
+
+.it-notes {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.it-cal-text {
+  font: 650 1.15rem var(--display);
+}
+
+.it-dots {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.it-dots i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+}
+
+.it-dots i.on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.it-lat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 6px 24px;
+}
+
+.it-lat-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+}
+
+.it-lat-list output {
+  min-width: 64px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.it-cal-count {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}

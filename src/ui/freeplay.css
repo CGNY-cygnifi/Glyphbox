@@ -1,0 +1,190 @@
+/* Free play: a full-screen piano with rising trails, chord names and a recorder. */
+.freeplay {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg);
+}
+
+.fp-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+  flex: none;
+}
+
+.fp-title {
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.fp-chord {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  min-height: 40px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.fp-chord-symbol {
+  font: 700 1.9rem var(--display);
+  background: var(--brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root.contrast .fp-chord-symbol {
+  background: none;
+  color: var(--text);
+}
+
+.fp-chord-notes {
+  color: var(--muted);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fp-select {
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.fp-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.fp-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.fp-hint {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  transform: translateX(-50%);
+  max-width: 90%;
+  text-align: center;
+  font: 650 clamp(1.1rem, 0.8rem + 1.6vw, 1.7rem) var(--display);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.fp-banner {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(5, 6, 14, 0.82);
+  border: 1px solid var(--line);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.fp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+  flex: none;
+}
+
+.fp-rec.on {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.fp-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bad);
+}
+
+/* recording: the dot becomes a stop square, so the state does not rely on colour */
+.fp-dot.on {
+  border-radius: 2px;
+  animation: fp-pulse 1s ease-in-out infinite;
+}
+
+@keyframes fp-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.fp-tempo-value {
+  min-width: 40px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* the finished take: its own strip above the controls */
+.fp-take {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.fp-take[hidden] {
+  display: none;
+}
+
+.fp-take-info {
+  margin-right: auto;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.fp-range {
+  gap: 2px;
+  color: var(--muted);
+}
+
+.fp-saved {
+  font-weight: 650;
+  color: var(--good);
+}
+
+@media (max-width: 620px) {
+  .fp-title {
+    display: none;
+  }
+  .fp-chord {
+    justify-content: flex-start;
+  }
+  .fp-chord-symbol {
+    font-size: 1.4rem;
+  }
+}

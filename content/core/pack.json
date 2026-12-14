@@ -1,0 +1,13 @@
+{
+  "id": "core",
+  "version": "0.1.0",
+  "title": { "sv": "Tonfall grundpaket", "en": "Tonfall core pack" },
+  "license": {
+    "arrangement": { "author": "Tonfall-projektet", "license": "CC BY-SA 4.0" },
+    "notation": { "author": "Tonfall-projektet", "license": "CC BY-SA 4.0" },
+    "audio": { "author": "Syntetiseras i appen / synthesised in the app", "license": "–" }
+  },
+  "songs": ["songs/egna.json", "songs/barnvisor.json", "songs/visor.json", "songs/klassiskt.json", "songs/jul.json"],
+  "course": "course.json",
+  "challenges": "challenges.json"
+}

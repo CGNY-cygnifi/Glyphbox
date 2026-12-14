@@ -1,0 +1,246 @@
+.home-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 280px;
+  max-width: 420px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.search:focus-within {
+  border-color: var(--accent);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  color: var(--text);
+  height: 46px;
+}
+
+.quick-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.quick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.quick:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.quick > span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.quick small {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quick-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+.quick:first-child .quick-icon {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.filters select {
+  min-height: 38px;
+}
+
+.song-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.song-grid .empty {
+  grid-column: 1 / -1;
+}
+
+.song-row {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x proximity;
+}
+
+.song-row .song-card {
+  flex: 0 0 200px;
+  scroll-snap-align: start;
+}
+
+.song-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.song-card:hover,
+.song-card:focus-within {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.song-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.thumb {
+  width: 100%;
+  aspect-ratio: 7 / 3;
+  display: block;
+}
+
+.song-play {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  aspect-ratio: 7 / 3;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(5, 6, 14, 0.35);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.song-main:hover .song-play,
+.song-main:focus-visible .song-play {
+  opacity: 1;
+}
+
+.song-info {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px 2px;
+  min-width: 0;
+}
+
+.song-info strong {
+  font: 650 1rem var(--display);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song-info span {
+  font-size: 0.82rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 6px 12px;
+}
+
+.fav.on {
+  color: #ff8fa3;
+}
+
+.arr-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-s);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.lic {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lic li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 10px;
+}
+
+.lic li span:first-child {
+  color: var(--muted);
+}
+
+.drop-hint {
+  position: fixed;
+  inset: 16px;
+  z-index: 30;
+  display: none;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  border: 3px dashed var(--accent);
+  border-radius: 28px;
+  background: rgba(10, 12, 23, 0.88);
+  font: 650 1.4rem var(--display);
+  pointer-events: none;
+}
+
+.home.dropping .drop-hint {
+  display: grid;
+}

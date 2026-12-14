@@ -1,0 +1,95 @@
+{
+  "about": "Themed challenges that return every year. window dates are MM-DD (or YYYY-MM-DD for a one-off). The songs stay in the catalogue all year; stars count towards a challenge while it is open. Grades form a ladder and count the best stars per song: any = any arrangement and mode, hands = arrangements with a left-hand part played with both hands, tempo = tempo mode at full speed.",
+  "challenges": [
+    {
+      "id": "lucia-jul",
+      "icon": "gift",
+      "color": "#ff9a8b",
+      "title": { "sv": "Lucia och jul", "en": "Lucia and Christmas" },
+      "description": {
+        "sv": "Tänd ljusen och spela vinterns sånger. Samla stjärnor på julens och vinterkvällens melodier innan trettondagen.",
+        "en": "Light the candles and play the songs of winter. Collect stars on the melodies of Christmas and winter evenings before Twelfth Night.",
+        "kid": { "sv": "Spela vinterns sånger och samla stjärnor!", "en": "Play the songs of winter and collect stars!" }
+      },
+      "window": { "from": "12-01", "to": "01-06" },
+      "songs": ["bjallerklang", "stilla-natt", "vintervals", "blinka-lilla-stjarna", "mansken", "vaggvisa"],
+      "grades": [
+        { "id": "brons", "count": "any", "need": 5, "title": { "sv": "Brons", "en": "Bronze" } },
+        { "id": "silver", "count": "hands", "need": 6, "title": { "sv": "Silver", "en": "Silver" } },
+        { "id": "guld", "count": "tempo", "need": 9, "title": { "sv": "Guld", "en": "Gold" } }
+      ]
+    },
+    {
+      "id": "fem-toner",
+      "icon": "hand",
+      "color": "#5fe39a",
+      "title": { "sv": "Nyårslöftet: fem toner", "en": "New Year's resolution: five notes" },
+      "description": {
+        "sv": "Årets första utmaning är för alla som börjar – eller börjar om. Fem fingrar, fem toner och melodier du känner igen.",
+        "en": "The first challenge of the year is for everyone who is starting – or starting again. Five fingers, five notes and melodies you know.",
+        "kid": { "sv": "Fem fingrar, fem toner. Du klarar det!", "en": "Five fingers, five notes. You can do it!" }
+      },
+      "window": { "from": "01-07", "to": "02-28" },
+      "songs": ["forsta-stegen", "mary-hade-ett-lamm", "ode-till-gladjen", "bjornen-sover", "eko-i-dalen", "tre-svarta-katter"],
+      "grades": [
+        { "id": "brons", "count": "any", "need": 4, "title": { "sv": "Brons", "en": "Bronze" } },
+        { "id": "silver", "count": "any", "need": 10, "title": { "sv": "Silver", "en": "Silver" } },
+        { "id": "guld", "count": "hands", "need": 8, "title": { "sv": "Guld", "en": "Gold" } }
+      ]
+    },
+    {
+      "id": "varvisor",
+      "icon": "sparkles",
+      "color": "#d4f06a",
+      "title": { "sv": "Vårvisor", "en": "Songs of spring" },
+      "description": {
+        "sv": "Ljuset kommer tillbaka. Spela morgonens och vårens melodier – från barnvisor till Grieg.",
+        "en": "The light returns. Play the melodies of morning and spring – from nursery rhymes to Grieg.",
+        "kid": { "sv": "Våren är här! Spela vårens visor.", "en": "Spring is here! Play the songs of spring." }
+      },
+      "window": { "from": "03-01", "to": "05-31" },
+      "songs": ["morgonljus", "morgonstamning", "imse-vimse-spindel", "broder-jakob", "aura-lee", "regnpromenad"],
+      "grades": [
+        { "id": "brons", "count": "any", "need": 5, "title": { "sv": "Brons", "en": "Bronze" } },
+        { "id": "silver", "count": "hands", "need": 7, "title": { "sv": "Silver", "en": "Silver" } },
+        { "id": "guld", "count": "tempo", "need": 10, "title": { "sv": "Guld", "en": "Gold" } }
+      ]
+    },
+    {
+      "id": "sommarkvall",
+      "icon": "music",
+      "color": "#ffb648",
+      "title": { "sv": "Sommarkväll", "en": "Summer evening" },
+      "description": {
+        "sv": "Visor, gospel och blues för ljusa kvällar. Ta med klaviaturen ut på verandan.",
+        "en": "Folk songs, gospel and blues for light evenings. Take the keyboard out on the porch.",
+        "kid": { "sv": "Sommarens sånger – spela och sjung med!", "en": "The songs of summer – play and sing along!" }
+      },
+      "window": { "from": "06-01", "to": "08-31" },
+      "songs": ["havsvind", "amazing-grace", "nar-helgonen", "greensleeves", "bla-timmen"],
+      "grades": [
+        { "id": "brons", "count": "any", "need": 4, "title": { "sv": "Brons", "en": "Bronze" } },
+        { "id": "silver", "count": "hands", "need": 6, "title": { "sv": "Silver", "en": "Silver" } },
+        { "id": "guld", "count": "tempo", "need": 9, "title": { "sv": "Guld", "en": "Gold" } }
+      ]
+    },
+    {
+      "id": "klassiska-parlor",
+      "icon": "trophy",
+      "color": "#b08cff",
+      "title": { "sv": "Klassiska pärlor", "en": "Classical gems" },
+      "description": {
+        "sv": "Höstens utmaning: melodier som har spelats i hundratals år, i arrangemang från en hand till hela satsen.",
+        "en": "The autumn challenge: melodies that have been played for centuries, in arrangements from one hand to the full setting.",
+        "kid": { "sv": "Spela berömda melodier som är jättegamla.", "en": "Play famous melodies that are very, very old." }
+      },
+      "window": { "from": "09-01", "to": "11-30" },
+      "songs": ["ode-till-gladjen", "largo", "kanon-i-d", "bergakungens-sal", "menuett-i-g", "for-elise", "gymnopedie-1"],
+      "grades": [
+        { "id": "brons", "count": "any", "need": 5, "title": { "sv": "Brons", "en": "Bronze" } },
+        { "id": "silver", "count": "hands", "need": 8, "title": { "sv": "Silver", "en": "Silver" } },
+        { "id": "guld", "count": "tempo", "need": 12, "title": { "sv": "Guld", "en": "Gold" } }
+      ]
+    }
+  ]
+}

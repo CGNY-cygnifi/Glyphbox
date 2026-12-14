@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tonfall</title>
+    <meta name="claude:search" content="Tonfall är en pianoapp där tonerna faller ner mot ett pianoklaviatur, som i spel med fallande noter. Du väljer en låt ur biblioteket, lyssnar, spelar med på datorns tangentbord, skärmpianot eller ett MIDI-piano, och följer en kurs från första tonen. Går att lägga på iPhonens hemskärm som en app. Mörk yta med orange och blå toner. Andra namn: pianoskola, notläsning, piano tutorial." />
+    <meta name="tonfall:host" content="web" />
+    <meta name="description" content="Tonfall – en öppen pianoapp med fallande noter, riktiga noter och kurs från första tonen." />
+    <meta name="theme-color" content="#0a0c17" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Tonfall" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="assets/icon-180.png" sizes="180x180" />
+    <link rel="stylesheet" href="src/ui/base.css" />
+  </head>
+  <body>
+    <div id="app">
+      <nav class="nav" id="nav" aria-label="Tonfall"></nav>
+      <main id="view" tabindex="-1"></main>
+    </div>
+    <div class="toast-area" id="toasts" role="status" aria-live="polite"></div>
+    <noscript>Tonfall behöver JavaScript. / Tonfall needs JavaScript.</noscript>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

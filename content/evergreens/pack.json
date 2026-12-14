@@ -1,0 +1,34 @@
+{
+  "id": "evergreens",
+  "version": "0.1.0",
+  "title": {
+    "sv": "Fria evergreens",
+    "en": "Free evergreens"
+  },
+  "source": {
+    "name": "OpenEWLD",
+    "url": "https://github.com/00sapo/OpenEWLD",
+    "commit": "ec03cbd809ca5296ee708591b970d0423dcbe31c",
+    "rule": "tools/evergreens.mjs, RULE_YEAR 2026"
+  },
+  "license": {
+    "arrangement": {
+      "author": "Ledblad (melodi och ackord) ur Wikifonia-arkivet via OpenEWLD; vänsterhand och komp skapas av Tonfall",
+      "license": "Fritt att sprida (OpenEWLD, MIT)"
+    },
+    "notation": {
+      "author": "Omvandlad från MusicXML av tools/evergreens.mjs",
+      "license": "Fritt att sprida (OpenEWLD, MIT)"
+    },
+    "audio": {
+      "author": "Syntetiseras i appen / synthesised in the app",
+      "license": "–"
+    }
+  },
+  "songs": [
+    "songs/evergreens.json",
+    "songs/visor.json",
+    "songs/jul.json",
+    "songs/klassiskt.json"
+  ]
+}

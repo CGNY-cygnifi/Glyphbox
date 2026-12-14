@@ -1,0 +1,162 @@
+/* The staff view: dark ink on paper, coloured feedback with a symbol next to it. */
+.staff-host {
+  --ink: #15161f;
+  --paper: #f6f2e7;
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  scrollbar-color: #b9b29d transparent;
+}
+
+.contrast .staff-host {
+  --ink: #000;
+  --paper: #fff;
+}
+
+.staff-inner {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.staff-inner svg,
+.staff-plate svg {
+  display: block;
+  color: var(--ink);
+  user-select: none;
+}
+
+.staff-plate {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--paper) 0, var(--paper) 78%, transparent 100%);
+}
+
+.staff-host .stem,
+.staff-host .barline {
+  stroke: currentColor;
+  stroke-width: 1.3;
+}
+
+.staff-host .barline {
+  stroke-width: 1.1;
+  opacity: 0.8;
+}
+
+.staff-host .n {
+  transition: color 0.12s;
+}
+
+.staff-host .n.dim {
+  opacity: 0.36;
+}
+
+.staff-host .cue {
+  opacity: 0.62;
+}
+
+.staff-host .n[data-state='hit'] {
+  color: #0f8f52;
+}
+
+.staff-host .n[data-state='early'],
+.staff-host .n[data-state='late'],
+.staff-host .n[data-state='corrected'] {
+  color: #b86c00;
+}
+
+.staff-host .n[data-state='helped'] {
+  color: #2f63cf;
+}
+
+.staff-host .n[data-state='missed'],
+.staff-host .n[data-state='wrong'] {
+  color: #cf2f44;
+}
+
+.staff-host .n[data-state='unjudged'] {
+  color: #7a7f8f;
+}
+
+.staff-host .mark.unjudged {
+  fill: #7a7f8f;
+}
+
+.staff-host .mark {
+  font: 700 11px system-ui, sans-serif;
+  text-anchor: middle;
+  fill: #cf2f44;
+}
+
+.staff-host .mark.early,
+.staff-host .mark.late,
+.staff-host .mark.corrected {
+  fill: #b86c00;
+}
+
+.staff-host .mark.helped {
+  fill: #2f63cf;
+}
+
+.staff-host .finger {
+  font: 600 9.5px system-ui, sans-serif;
+  text-anchor: middle;
+  fill: currentColor;
+  opacity: 0.78;
+}
+
+.staff-host .name {
+  font: 600 8.5px system-ui, sans-serif;
+  text-anchor: middle;
+  fill: currentColor;
+  opacity: 0.72;
+}
+
+.staff-host .barnum {
+  font: 500 8px system-ui, sans-serif;
+  fill: currentColor;
+  opacity: 0.55;
+}
+
+.staff-host .tuplet {
+  font: italic 700 10px Georgia, serif;
+  text-anchor: middle;
+  fill: currentColor;
+}
+
+.staff-host .chordsym {
+  font: 700 12.5px system-ui, sans-serif;
+  fill: currentColor;
+}
+
+.staff-host .bar {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.staff-host .bar.range {
+  fill: rgba(64, 112, 220, 0.09);
+}
+
+.staff-host .bar.now {
+  fill: rgba(255, 170, 40, 0.16);
+}
+
+.staff-host .bar:hover {
+  fill: rgba(64, 112, 220, 0.16);
+}
+
+.staff-host .cursor {
+  fill: #e0522b;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.staff-snippet {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

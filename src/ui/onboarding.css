@@ -1,0 +1,124 @@
+.dialog.ob {
+  width: min(600px, 100%);
+}
+
+.ob-hero {
+  position: relative;
+  height: 96px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(#070913, #0e1230);
+}
+
+.ob-hero i {
+  position: absolute;
+  top: -60px;
+  width: 22px;
+  border-radius: 8px;
+  animation: ob-fall 2.6s linear infinite;
+}
+
+.ob-hero i:nth-child(1) {
+  left: 12%;
+  height: 46px;
+  background: var(--lh);
+  box-shadow: 0 0 16px var(--lh);
+}
+
+.ob-hero i:nth-child(2) {
+  left: 30%;
+  height: 28px;
+  background: var(--lh);
+  box-shadow: 0 0 16px var(--lh);
+  animation-delay: -0.9s;
+}
+
+.ob-hero i:nth-child(3) {
+  left: 50%;
+  height: 54px;
+  background: var(--rh);
+  box-shadow: 0 0 16px var(--rh);
+  animation-delay: -1.6s;
+}
+
+.ob-hero i:nth-child(4) {
+  left: 68%;
+  height: 24px;
+  background: var(--rh);
+  box-shadow: 0 0 16px var(--rh);
+  animation-delay: -0.4s;
+}
+
+.ob-hero i:nth-child(5) {
+  left: 84%;
+  height: 38px;
+  background: var(--rh);
+  box-shadow: 0 0 16px var(--rh);
+  animation-delay: -2.1s;
+}
+
+.ob-hero b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, #f6f3ec 0 26px, #05060c 26px 28px);
+}
+
+@keyframes ob-fall {
+  to {
+    transform: translateY(190px);
+  }
+}
+
+.ob-set {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ob-set legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font: 650 0.95rem var(--display);
+}
+
+.ob-actions {
+  margin-top: 6px;
+}
+
+.ob-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ob-option:hover {
+  border-color: var(--accent);
+}
+
+.ob-option.primary {
+  border-color: var(--accent);
+  background: rgba(142, 166, 255, 0.12);
+}
+
+.ob-option > span:nth-child(2) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ob-option small {
+  color: var(--muted);
+}

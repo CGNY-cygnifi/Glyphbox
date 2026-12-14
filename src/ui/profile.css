@@ -1,0 +1,484 @@
+/* Profile page: people, settings, guardian controls, data and sync. */
+.profile .pf-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 3px;
+  margin: -3px;
+}
+
+.profile .pf-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.profile .pf-tabs [role='tab'][aria-selected='true'] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.pf-panel {
+  gap: 18px;
+  max-width: 860px;
+}
+
+.pf-panel > .card > h2,
+.pf-rewards > h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---- people --------------------------------------------------------------- */
+
+.pf-hero {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.avatar.big {
+  width: 72px;
+  height: 72px;
+  font-size: 2rem;
+}
+
+.pf-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.pf-stat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: var(--radius-s);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.pf-stat strong {
+  color: var(--text);
+  font: 700 1.2rem var(--display);
+}
+
+.pf-stat span {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+}
+
+.pf-people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.pf-people li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+/* ---- child rewards ------------------------------------------------------- */
+
+.pf-rank-now {
+  font: 700 1.4rem var(--display);
+}
+
+.pf-meter {
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.pf-meter i {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  border-radius: 999px;
+}
+
+.pf-ranks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 10px;
+}
+
+.pf-ranks li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: var(--radius-s);
+  border: 1px dashed var(--line);
+  color: var(--faint);
+}
+
+.pf-ranks li.on {
+  border-style: solid;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.pf-ranks li[aria-current='step'] {
+  border-color: var(--warn);
+  box-shadow: 0 0 0 1px var(--warn);
+}
+
+.pf-rank-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pf-ranks li.on .pf-rank-icon {
+  background: var(--warn);
+  color: #1c1503;
+}
+
+.pf-ranks small {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ---- settings -------------------------------------------------------------- */
+
+.pf-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+
+.pf-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.pf-row-label {
+  font-weight: 600;
+}
+
+.pf-row-ctl {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.pf-row-ctl .input,
+.pf-panel select.input {
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  max-width: 100%;
+}
+
+.pf-check span {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+}
+
+.pf-check small {
+  font-weight: 400;
+}
+
+.pf-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.pf-theme {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--radius-s);
+  border: 2px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.pf-theme > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pf-theme[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.pf-theme-art {
+  height: 64px;
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-evenly;
+  padding: 0 10px;
+  overflow: hidden;
+}
+
+.pf-theme-art i {
+  width: 14%;
+  border-radius: 4px 4px 0 0;
+}
+
+.pf-theme-art i:nth-child(1) {
+  height: 70%;
+}
+
+.pf-theme-art i:nth-child(2) {
+  height: 45%;
+}
+
+.pf-theme-art i:nth-child(3) {
+  height: 30%;
+}
+
+.pf-theme-art i:nth-child(4) {
+  height: 85%;
+}
+
+.pf-vol {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(120px, 2fr) 52px 36px;
+  align-items: center;
+  gap: 12px;
+}
+
+.pf-vol output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.pf-note-preview {
+  font-size: calc(1.4rem * var(--note-scale));
+  line-height: 1;
+  text-align: center;
+}
+
+.pf-swatches {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pf-swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  display: grid;
+  place-items: center;
+  color: #0b0d1c;
+  cursor: pointer;
+}
+
+.pf-swatch[aria-pressed='true'] {
+  border-color: var(--text);
+}
+
+/* ---- guardian ---------------------------------------------------------------- */
+
+.pf-gate-q {
+  font: 700 1.5rem var(--display);
+}
+
+.pf-genres {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 2px 16px;
+}
+
+.pf-genres legend {
+  padding: 0 0 6px;
+}
+
+.pf-songs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 460px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+}
+
+.pf-songs li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pf-songs li:last-child {
+  border-bottom: 0;
+}
+
+.pf-songs li .grow {
+  display: flex;
+  flex-direction: column;
+}
+
+.pf-songs li.off strong {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.pf-state {
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pf-state.ok {
+  color: var(--good);
+}
+
+.pf-state.no {
+  color: var(--warn);
+}
+
+/* ---- data, sync, about ------------------------------------------------------ */
+
+.pf-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.pf-facts div {
+  padding: 10px 12px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line);
+}
+
+.pf-facts dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.pf-facts dd {
+  margin: 0;
+  font: 700 1.2rem var(--display);
+}
+
+.pf-action {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+
+.pf-action .btn {
+  flex: none;
+  min-width: 210px;
+  justify-content: flex-start;
+}
+
+.pf-action small {
+  flex: 1 1 240px;
+}
+
+.pf-sync-status {
+  color: var(--muted);
+  min-height: 1.5em;
+}
+
+.profile input[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+
+.pf-tagline {
+  font: 650 1.15rem var(--display);
+  background: var(--brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  width: fit-content;
+}
+
+:root.contrast .pf-tagline {
+  background: none;
+  color: var(--text);
+}
+
+.pf-about,
+.pf-packs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pf-about li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.pf-about li .icon {
+  margin-top: 3px;
+  color: var(--accent);
+}
+
+@media (max-width: 620px) {
+  .pf-hero {
+    flex-direction: column;
+  }
+  .pf-vol {
+    grid-template-columns: 1fr 52px 36px;
+  }
+  .pf-vol .pf-row-label {
+    grid-column: 1 / -1;
+  }
+  .pf-people li {
+    flex-wrap: wrap;
+  }
+  .pf-songs li {
+    flex-wrap: wrap;
+  }
+  .pf-action .btn {
+    min-width: 0;
+    width: 100%;
+  }
+}

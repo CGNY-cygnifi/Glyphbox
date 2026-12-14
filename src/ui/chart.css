@@ -1,0 +1,91 @@
+/* The chart (#/topplista). */
+
+.chart-page {
+  max-width: 920px;
+}
+
+.chart-page > header h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chart-why {
+  margin: 18px 0;
+  border-left: 5px solid var(--accent);
+}
+
+.chart-why strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-why p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+.chart-status {
+  margin: 0;
+}
+
+.chart-list {
+  list-style: none;
+  margin: 14px 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+}
+
+.chart-row.has-file {
+  border-color: var(--good);
+}
+
+.chart-rank {
+  font: 700 1.25rem var(--display);
+  color: var(--faint);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chart-text strong,
+.chart-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chart-listens {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .chart-row {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .chart-listens {
+    display: none;
+  }
+}

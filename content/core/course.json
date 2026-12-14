@@ -1,0 +1,3875 @@
+{
+  "format": "tonfall-course",
+  "version": "0.1.0",
+  "title": {
+    "sv": "Tonfalls pianokurs",
+    "en": "The Tonfall piano course"
+  },
+  "license": { "author": "Tonfall-projektet", "license": "CC BY-SA 4.0" },
+  "tracks": [
+    {
+      "id": "grund",
+      "icon": "hand",
+      "title": {
+        "sv": "Grundkursen",
+        "en": "Foundation course"
+      },
+      "about": {
+        "sv": "Allt du behöver för att komma igång: händer, tangenter, puls och noter – först en hand i taget, sedan båda.",
+        "en": "Everything you need to get going: hands, keys, pulse and notation – one hand at a time first, then both.",
+        "kid": {
+          "sv": "Här börjar du! Händer, tangenter, puls och noter.",
+          "en": "Start here! Hands, keys, pulse and notes."
+        }
+      },
+      "units": ["g1", "g2", "g3", "g4", "g5", "g6"]
+    },
+    {
+      "id": "melodi",
+      "icon": "music",
+      "title": {
+        "sv": "Melodispåret",
+        "en": "Melody track"
+      },
+      "about": {
+        "sv": "Spela kända melodier med höger hand och lär dig nya rytmer, takter och tonarter på vägen.",
+        "en": "Play well-known melodies with the right hand and learn new rhythms, metres and keys along the way.",
+        "kid": {
+          "sv": "Spela låtar du känner igen!",
+          "en": "Play tunes you know!"
+        }
+      },
+      "requires": [{ "unit": "g2" }, { "lesson": "g3-puls" }],
+      "units": ["m1", "m2"]
+    },
+    {
+      "id": "ackord",
+      "icon": "piano",
+      "title": {
+        "sv": "Ackordspåret",
+        "en": "Chord track"
+      },
+      "about": {
+        "sv": "Lär dig ackord och kompa låtar medan appen spelar melodin – perfekt om du vill sjunga till.",
+        "en": "Learn chords and accompany songs while the app plays the melody – perfect if you want to sing along.",
+        "kid": {
+          "sv": "Spela ackord och kompa låtar!",
+          "en": "Play chords and accompany songs!"
+        }
+      },
+      "requires": [{ "unit": "g2" }, { "lesson": "g3-puls" }],
+      "units": ["a1", "a2"]
+    },
+    {
+      "id": "blandat",
+      "icon": "sparkles",
+      "title": {
+        "sv": "Melodi + ackord",
+        "en": "Melody + chords"
+      },
+      "about": {
+        "sv": "Sätt ihop allt: melodi i höger hand och ackord i vänster, som i ett lead sheet.",
+        "en": "Put it all together: melody in the right hand and chords in the left, as in a lead sheet.",
+        "kid": {
+          "sv": "Melodi och ackord på samma gång!",
+          "en": "Melody and chords at the same time!"
+        }
+      },
+      "requires": [{ "unit": "g6" }, { "unit": "a1" }],
+      "units": ["b1", "b2"]
+    }
+  ],
+  "placement": {
+    "rules": [
+      { "level": 2, "need": { "keys": 0.75 }, "skip": ["g1"] },
+      { "level": 3, "need": { "keys": 0.75, "rhythm": 0.5 }, "skip": ["g2", "g3"] },
+      { "level": 4, "need": { "reading": 0.75, "phrase": 0.6 }, "skip": ["g4", "g5"] },
+      { "level": 5, "need": { "phrase": 0.8, "chord": 1 }, "skip": ["g6"] }
+    ]
+  },
+  "units": [
+    {
+      "id": "g1",
+      "title": {
+        "sv": "Kom igång",
+        "en": "Getting started"
+      },
+      "about": {
+        "sv": "Dina första toner, hur du sitter och hur du hittar på tangenterna.",
+        "en": "Your first notes, how to sit and how to find your way around the keys."
+      },
+      "lessons": [
+        {
+          "id": "g1-forsta-tonerna",
+          "title": {
+            "sv": "Dina första toner",
+            "en": "Your first notes"
+          },
+          "goal": {
+            "sv": "Spela tre toner och se hur de fallande noterna fungerar.",
+            "en": "Play three notes and see how the falling notes work."
+          },
+          "minutes": 2,
+          "skills": ["femfinger"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Så funkar det",
+                "en": "How it works"
+              },
+              "text": {
+                "sv": "Noterna faller ner mot tangenterna. När en not når tangentbordet spelar du den tangenten. I vänteläget väntar musiken på dig – ta den tid du behöver.",
+                "en": "The notes fall towards the keys. When a note reaches the keyboard, you play that key. In wait mode the music waits for you – take the time you need.",
+                "kid": {
+                  "sv": "Noterna ramlar ner. När en not landar på en tangent – tryck på den! Musiken väntar på dig.",
+                  "en": "The notes fall down. When a note lands on a key – press it! The music waits for you."
+                }
+              },
+              "art": { "kind": "keys", "from": "C4", "to": "G4", "mark": ["C4", "D4", "E4"], "fingers": [1, 2, 3], "labels": "marked" },
+              "tip": {
+                "sv": "Inget piano inkopplat? Tryck på tangenterna på skärmen, eller använd datorns tangentbord: A, S och D är C, D och E.",
+                "en": "No piano connected? Tap the keys on the screen, or use the computer keyboard: A, S and D are C, D and E."
+              }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Tre toner upp och ner",
+                "en": "Three notes up and down"
+              },
+              "text": {
+                "sv": "Spela tonerna när de når tangenterna. Siffran i noten visar vilket finger som passar: 1 är tummen.",
+                "en": "Play the notes as they reach the keys. The number in the note shows which finger fits: 1 is the thumb.",
+                "kid": {
+                  "sv": "Spela varje not när den landar. Siffran visar vilket finger: 1 är tummen.",
+                  "en": "Play each note when it lands. The number shows which finger: 1 is the thumb."
+                }
+              },
+              "music": { "rh": "C4q@1 D4@2 E4@3 D4@2 | C4q@1 D4@2 E4h@3 | E4q@3 D4@2 C4@1 D4@2 | E4q@3 D4@2 C4h@1", "tempo": 80 }
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Spela hela vägen. Du får upp till tre stjärnor – en räcker för att gå vidare, och du kan alltid spela om.",
+                "en": "Play all the way through. You can earn up to three stars – one is enough to move on, and you can always play again.",
+                "kid": {
+                  "sv": "Spela hela vägen och samla stjärnor!",
+                  "en": "Play all the way and collect stars!"
+                }
+              },
+              "music": { "rh": "C4q@1 D4@2 E4h@3 | E4q@3 D4@2 C4h@1 | C4q@1 E4@3 D4@2 E4@3 | C4w@1", "tempo": 80 }
+            }
+          ]
+        },
+        {
+          "id": "g1-sitt-ratt",
+          "title": {
+            "sv": "Sitt rätt, mjuka händer",
+            "en": "Sit well, soft hands"
+          },
+          "goal": {
+            "sv": "Hitta en sittställning och handform som gör det lätt att spela.",
+            "en": "Find a way to sit and a hand shape that make playing easy."
+          },
+          "minutes": 3,
+          "skills": ["teknik"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Sittställning",
+                "en": "Posture"
+              },
+              "text": {
+                "sv": "Sitt på främre halvan av stolen med rak rygg och båda fötterna i golvet. Underarmarna ska vara ungefär vågräta när händerna vilar på tangenterna. Sätt dig mitt för pianot, med mitten-C ungefär framför naveln.",
+                "en": "Sit on the front half of the seat with a straight back and both feet on the floor. Your forearms should be roughly level when your hands rest on the keys. Sit at the middle of the piano, with middle C roughly in front of your belly button.",
+                "kid": {
+                  "sv": "Sitt långt fram på stolen. Rak rygg, fötterna i golvet (eller på en pall). Magen mitt för pianot!",
+                  "en": "Sit near the front of the seat. Straight back, feet on the floor (or on a stool). Tummy at the middle of the piano!"
+                }
+              },
+              "art": { "kind": "posture" }
+            },
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Handen",
+                "en": "The hand"
+              },
+              "text": {
+                "sv": "Forma handen som om du höll en liten boll: runda fingrar och en avslappnad handled. Du spelar med fingertopparna, och tummen spelar med sin sida.",
+                "en": "Shape your hand as if you were holding a small ball: curved fingers and a relaxed wrist. You play with your fingertips, and the thumb plays on its side.",
+                "kid": {
+                  "sv": "Låtsas att du håller en liten boll. Runda fingrar – som en liten bro!",
+                  "en": "Pretend you are holding a small ball. Curved fingers – like a little bridge!"
+                }
+              },
+              "art": { "kind": "hand", "hand": "R" }
+            },
+            {
+              "type": "quiz",
+              "question": {
+                "sv": "Hur ska fingrarna se ut när du spelar?",
+                "en": "What should your fingers look like when you play?"
+              },
+              "options": [
+                {
+                  "sv": "Raka och spända",
+                  "en": "Straight and tense"
+                },
+                {
+                  "sv": "Runda och avslappnade",
+                  "en": "Curved and relaxed"
+                },
+                {
+                  "sv": "Hårt knutna",
+                  "en": "Tightly clenched"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "sv": "Runda, avslappnade fingrar ger kontroll – och du orkar spela längre.",
+                "en": "Curved, relaxed fingers give you control – and you can play for longer."
+              }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Känn efter",
+                "en": "Feel it"
+              },
+              "text": {
+                "sv": "Spela långsamt med runda fingrar och sänkta axlar. Appen hör vilka toner du spelar och när – hur handen ser ut får du själv titta efter.",
+                "en": "Play slowly with curved fingers and relaxed shoulders. The app hears which notes you play and when – how your hand looks is for you to check.",
+                "kid": {
+                  "sv": "Spela långsamt med runda fingrar. Släpp ner axlarna!",
+                  "en": "Play slowly with curved fingers. Drop your shoulders!"
+                }
+              },
+              "music": { "rh": "C4h@1 E4h@3 | G4h@5 E4h@3 | C4h@1 G4h@5 | C4w@1", "tempo": 72 }
+            }
+          ]
+        },
+        {
+          "id": "g1-fingernummer",
+          "title": {
+            "sv": "Fingrarna har nummer",
+            "en": "Fingers have numbers"
+          },
+          "goal": {
+            "sv": "Lär dig fingrarnas nummer och spela med ett finger per tangent.",
+            "en": "Learn the finger numbers and play with one finger per key."
+          },
+          "minutes": 3,
+          "skills": ["femfinger"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "1 till 5",
+                "en": "1 to 5"
+              },
+              "text": {
+                "sv": "Fingrarna numreras lika på båda händerna: tummen är 1, pekfingret 2, långfingret 3, ringfingret 4 och lillfingret 5. Siffrorna i noterna visar vilket finger som passar bäst.",
+                "en": "The fingers are numbered the same way on both hands: the thumb is 1, the index finger 2, the middle finger 3, the ring finger 4 and the little finger 5. The numbers in the notes show which finger fits best.",
+                "kid": {
+                  "sv": "Varje finger har ett nummer. Tummen är 1. Lillfingret är 5. Det är samma på båda händerna!",
+                  "en": "Every finger has a number. The thumb is 1. The little finger is 5. It is the same on both hands!"
+                }
+              },
+              "art": { "kind": "hand", "hand": "both" }
+            },
+            {
+              "type": "quiz",
+              "question": {
+                "sv": "Vilket nummer har långfingret?",
+                "en": "Which number is the middle finger?"
+              },
+              "options": ["2", "3", "4"],
+              "answer": 1,
+              "why": {
+                "sv": "Långfingret är finger 3 – mitt i handen.",
+                "en": "The middle finger is finger 3 – in the middle of the hand."
+              },
+              "art": { "kind": "hand", "hand": "R", "mark": [3], "numbers": false }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Ett finger per tangent",
+                "en": "One finger per key"
+              },
+              "text": {
+                "sv": "Lägg tummen på C och låt varje finger få sin egen tangent: 1 på C, 2 på D … 5 på G. Låt handen ligga kvar hela tiden.",
+                "en": "Put your thumb on C and give every finger its own key: 1 on C, 2 on D … 5 on G. Keep your hand in place the whole time.",
+                "kid": {
+                  "sv": "Tummen på C. Ett finger på varje tangent. Handen ligger still!",
+                  "en": "Thumb on C. One finger on each key. Keep your hand still!"
+                }
+              },
+              "music": { "rh": "C4q@1 D4@2 E4@3 F4@4 | G4h@5 G4h@5 | G4q@5 F4@4 E4@3 D4@2 | C4w@1", "tempo": 80 }
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Spela hela vägen. Du får upp till tre stjärnor – en räcker för att gå vidare, och du kan alltid spela om.",
+                "en": "Play all the way through. You can earn up to three stars – one is enough to move on, and you can always play again.",
+                "kid": {
+                  "sv": "Spela hela vägen och samla stjärnor!",
+                  "en": "Play all the way and collect stars!"
+                }
+              },
+              "music": { "rh": "C4q@1 E4@3 D4@2 F4@4 | E4q@3 G4@5 F4@4 D4@2 | C4q@1 E4@3 G4@5 E4@3 | C4w@1", "tempo": 80 }
+            }
+          ]
+        },
+        {
+          "id": "g1-svarta-tangenter",
+          "title": {
+            "sv": "Två och tre svarta",
+            "en": "Twos and threes"
+          },
+          "goal": {
+            "sv": "Se mönstret i de svarta tangenterna – din karta över klaviaturen.",
+            "en": "See the pattern in the black keys – your map of the keyboard."
+          },
+          "minutes": 4,
+          "skills": ["svarta-tangenter"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Grupper om två och tre",
+                "en": "Groups of two and three"
+              },
+              "text": {
+                "sv": "De svarta tangenterna ligger i grupper om två och tre, om och om igen över hela klaviaturen. Grupperna är din karta: med dem hittar du alla andra tangenter utan att räkna.",
+                "en": "The black keys come in groups of two and three, over and over across the whole keyboard. The groups are your map: with them you find every other key without counting.",
+                "kid": {
+                  "sv": "Titta på de svarta tangenterna: två, tre, två, tre … De är din skattkarta!",
+                  "en": "Look at the black keys: two, three, two, three … They are your treasure map!"
+                }
+              },
+              "art": { "kind": "keys", "from": "C4", "to": "B5", "groups": true, "labels": "none" }
+            },
+            {
+              "type": "quiz",
+              "question": {
+                "sv": "Hur många svarta tangenter finns det i den större gruppen?",
+                "en": "How many black keys are there in the larger group?"
+              },
+              "options": ["2", "3", "4"],
+              "answer": 1,
+              "why": {
+                "sv": "Grupperna har två och tre svarta tangenter – den större har tre.",
+                "en": "The groups have two and three black keys – the larger one has three."
+              },
+              "art": { "kind": "keys", "from": "C4", "to": "B4", "groups": true, "labels": "none" }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Tvågruppen",
+                "en": "The group of two"
+              },
+              "text": {
+                "sv": "Spela de två svarta tangenterna med finger 2 och 3.",
+                "en": "Play the two black keys with fingers 2 and 3.",
+                "kid": {
+                  "sv": "Spela de två svarta med finger 2 och 3.",
+                  "en": "Play the two black keys with fingers 2 and 3."
+                }
+              },
+              "music": { "rh": "C#4q@2 D#4@3 C#4@2 D#4@3 | C#4h@2 D#4h@3 | D#4q@3 C#4@2 D#4@3 C#4@2 | C#4w@2", "tempo": 80 }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Tregruppen",
+                "en": "The group of three"
+              },
+              "text": {
+                "sv": "Nu de tre svarta tangenterna, med finger 2, 3 och 4.",
+                "en": "Now the three black keys, with fingers 2, 3 and 4.",
+                "kid": {
+                  "sv": "Nu de tre svarta, med finger 2, 3 och 4.",
+                  "en": "Now the three black keys, with fingers 2, 3 and 4."
+                }
+              },
+              "music": { "rh": "F#4q@2 G#4@3 A#4h@4 | A#4q@4 G#4@3 F#4h@2 | F#4q@2 G#4@3 A#4@4 G#4@3 | F#4w@2", "tempo": 80 }
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt: Tre svarta katter",
+                "en": "Checkpoint: Three Black Cats"
+              },
+              "text": {
+                "sv": "En hel liten låt på bara svarta tangenter. Upp till tre stjärnor – en räcker för att gå vidare.",
+                "en": "A whole little tune on black keys only. Up to three stars – one is enough to move on.",
+                "kid": {
+                  "sv": "En hel låt på bara svarta tangenter!",
+                  "en": "A whole tune on black keys only!"
+                }
+              },
+              "music": { "song": "tre-svarta-katter", "arrangement": "melody" }
+            }
+          ]
+        },
+        {
+          "id": "g1-hitta-c",
+          "title": {
+            "sv": "Hitta C – tangenternas namn",
+            "en": "Find C – the names of the keys"
+          },
+          "goal": {
+            "sv": "Hitta C överallt på klaviaturen och lär dig de vita tangenternas namn.",
+            "en": "Find C anywhere on the keyboard and learn the names of the white keys."
+          },
+          "minutes": 4,
+          "skills": ["tangentnamn"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Var är C?",
+                "en": "Where is C?"
+              },
+              "text": {
+                "sv": "C ligger alltid precis till vänster om gruppen med två svarta tangenter. Det C som ligger närmast mitten av pianot kallas mitten-C.",
+                "en": "C is always just to the left of the group of two black keys. The C closest to the middle of the piano is called middle C.",
+                "kid": {
+                  "sv": "Leta upp två svarta tangenter. Den vita precis till vänster om dem heter C!",
+                  "en": "Find two black keys. The white key just to the left of them is called C!"
+                }
+              },
+              "art": { "kind": "keys", "from": "C3", "to": "C5", "mark": ["C3", "C4", "C5"], "labels": "marked", "groups": true }
+            },
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Sju namn",
+                "en": "Seven names"
+              },
+              "text": {
+                "sv": "De vita tangenterna heter C, D, E, F, G, A och B – sedan börjar det om på C. I Sverige kallas B ofta H; vilka namn appen visar väljer du under Profil.",
+                "en": "The white keys are called C, D, E, F, G, A and B – then it starts again at C. (In Sweden and some other countries B is called H; you choose which names the app shows under Profile.)",
+                "kid": {
+                  "sv": "De vita tangenterna heter C, D, E, F, G, A, B. Sen börjar det om på C!",
+                  "en": "The white keys are called C, D, E, F, G, A, B. Then it starts again at C!"
+                }
+              },
+              "art": { "kind": "keys", "from": "C4", "to": "C5", "labels": "all" }
+            },
+            {
+              "type": "quiz",
+              "question": {
+                "sv": "Vilken vit tangent ligger precis till vänster om de tre svarta?",
+                "en": "Which white key is just to the left of the three black keys?"
+              },
+              "options": ["C", "F", "G"],
+              "answer": 1,
+              "why": {
+                "sv": "F ligger till vänster om tregruppen – precis som C ligger till vänster om tvågruppen.",
+                "en": "F is to the left of the group of three – just as C is to the left of the group of two."
+              },
+              "art": { "kind": "keys", "from": "C4", "to": "B4", "mark": ["F4"], "labels": "none", "groups": true }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Hitta tangenterna",
+                "en": "Find the keys"
+              },
+              "text": {
+                "sv": "Använd de svarta grupperna som karta. Tangenternas namn står på de markerade tangenterna.",
+                "en": "Use the black groups as your map. The names are shown on the highlighted keys.",
+                "kid": {
+                  "sv": "Använd de svarta tangenterna som karta!",
+                  "en": "Use the black keys as your map!"
+                }
+              },
+              "music": { "rh": "C4h@1 G4h@5 | F4h@4 D4h@2 | E4q@3 C4@1 E4@3 G4@5 | C4w@1", "tempo": 76 }
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Spela hela vägen. Du får upp till tre stjärnor – en räcker för att gå vidare, och du kan alltid spela om.",
+                "en": "Play all the way through. You can earn up to three stars – one is enough to move on, and you can always play again.",
+                "kid": {
+                  "sv": "Spela hela vägen och samla stjärnor!",
+                  "en": "Play all the way and collect stars!"
+                }
+              },
+              "music": { "rh": "C4q@1 D4@2 E4@3 F4@4 | G4h@5 E4h@3 | F4q@4 D4@2 E4@3 C4@1 | C4w@1", "tempo": 80 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "title": {
+        "sv": "Höger hand",
+        "en": "Right hand"
+      },
+      "about": {
+        "sv": "Femfingerläget och din första hela melodi.",
+        "en": "The five-finger position and your first whole melody."
+      },
+      "requires": [{ "lesson": "g1-hitta-c" }],
+      "lessons": [
+        {
+          "id": "g2-femfingerlage",
+          "title": {
+            "sv": "Femfingerläget",
+            "en": "The five-finger position"
+          },
+          "goal": {
+            "sv": "Låt handen ligga still över C–G och spela med alla fem fingrar.",
+            "en": "Keep your hand still over C–G and play with all five fingers."
+          },
+          "minutes": 4,
+          "skills": ["femfinger"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Fem fingrar, fem tangenter",
+                "en": "Five fingers, five keys"
+              },
+              "text": {
+                "sv": "Lägg höger tumme på mitten-C och låt varje finger vila på sin egen tangent: C, D, E, F och G. Det kallas femfingerläge – handen ligger still och fingrarna gör jobbet.",
+                "en": "Put your right thumb on middle C and let each finger rest on its own key: C, D, E, F and G. This is the five-finger position – the hand stays still and the fingers do the work.",
+                "kid": {
+                  "sv": "Tummen på C. Sen ett finger på varje tangent: C, D, E, F, G. Handen ligger still!",
+                  "en": "Thumb on C. Then one finger on each key: C, D, E, F, G. Keep your hand still!"
+                }
+              },
+              "art": { "kind": "keys", "from": "C4", "to": "G4", "mark": ["C4", "D4", "E4", "F4", "G4"], "fingers": [1, 2, 3, 4, 5], "labels": "all" }
+            },
+            {
+              "type": "demo",
+              "title": {
+                "sv": "Titta och lyssna",
+                "en": "Watch and listen"
+              },
+              "text": {
+                "sv": "Appen spelar. Följ med i texten och titta på vilka fingrar som används.",
+                "en": "The app plays. Follow the captions and watch which fingers are used."
+              },
+              "music": { "rh": "C4q@1 D4@2 E4@3 F4@4 | G4h@5 G4h@5 | G4q@5 F4@4 E4@3 D4@2 | C4w@1", "tempo": 84 },
+              "captions": [
+                { "at": 0, "text": { "sv": "Finger 1 börjar på C …", "en": "Finger 1 starts on C …" } },
+                { "at": 4, "text": { "sv": "… och finger 5 når G. Handen ligger kvar.", "en": "… and finger 5 reaches G. The hand stays in place." } },
+                { "at": 8, "text": { "sv": "Nu tillbaka ner, ett finger i taget.", "en": "Now back down, one finger at a time." } },
+                { "at": 12, "text": { "sv": "Tummen landar på C igen.", "en": "The thumb lands on C again." } }
+              ]
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Din tur",
+                "en": "Your turn"
+              },
+              "text": {
+                "sv": "Spela samma sak. Musiken väntar på dig.",
+                "en": "Play the same thing. The music waits for you."
+              },
+              "music": { "rh": "C4q@1 D4@2 E4@3 F4@4 | G4h@5 G4h@5 | G4q@5 F4@4 E4@3 D4@2 | C4w@1", "tempo": 84 }
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Spela hela vägen. Du får upp till tre stjärnor – en räcker för att gå vidare, och du kan alltid spela om.",
+                "en": "Play all the way through. You can earn up to three stars – one is enough to move on, and you can always play again.",
+                "kid": {
+                  "sv": "Spela hela vägen och samla stjärnor!",
+                  "en": "Play all the way and collect stars!"
+                }
+              },
+              "music": { "rh": "C4q@1 D4@2 E4@3 F4@4 | G4q@5 E4@3 G4h@5 | F4q@4 D4@2 F4h@4 | E4q@3 D4@2 C4h@1", "tempo": 84 }
+            }
+          ]
+        },
+        {
+          "id": "g2-steg-och-hopp",
+          "title": {
+            "sv": "Steg, hopp och samma ton",
+            "en": "Steps, skips and repeats"
+          },
+          "goal": {
+            "sv": "Känn igen hur en melodi rör sig – och spela Första stegen.",
+            "en": "Recognise how a melody moves – and play First Steps."
+          },
+          "minutes": 4,
+          "skills": ["femfinger", "steg-hopp"],
+          "more": ["forsta-stegen"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Tre sätt att röra sig",
+                "en": "Three ways to move"
+              },
+              "text": {
+                "sv": "En melodi rör sig på tre sätt: steg (till tangenten bredvid), hopp (över en tangent) eller samma ton en gång till. I de fallande noterna ser du det som en trappa, som luckor eller som noter rakt under varandra.",
+                "en": "A melody moves in three ways: a step (to the next key), a skip (over one key) or the same note again. In the falling notes you see it as stairs, as gaps or as notes straight below each other.",
+                "kid": {
+                  "sv": "En melodi kan gå ett steg, hoppa över en tangent eller stanna kvar på samma ton.",
+                  "en": "A melody can take a step, skip over a key or stay on the same note."
+                }
+              },
+              "art": {
+                "kind": "keys",
+                "from": "C4",
+                "to": "G4",
+                "mark": ["C4", "D4", "G4"],
+                "labels": "marked",
+                "caption": {
+                  "sv": "C till D är ett steg. D till G är ett stort hopp.",
+                  "en": "C to D is a step. D to G is a big skip."
+                }
+              }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Steg",
+                "en": "Steps"
+              },
+              "text": {
+                "sv": "Bara steg: till tangenten bredvid, upp eller ner.",
+                "en": "Steps only: to the next key, up or down."
+              },
+              "music": { "rh": "C4q@1 D4@2 E4@3 F4@4 | G4q@5 F4@4 E4@3 D4@2 | C4q@1 D4@2 E4@3 D4@2 | C4w@1", "tempo": 84 }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Hopp",
+                "en": "Skips"
+              },
+              "text": {
+                "sv": "Nu hoppar du över en tangent: finger 1 till 3, 3 till 5.",
+                "en": "Now you skip one key: finger 1 to 3, 3 to 5."
+              },
+              "music": { "rh": "C4q@1 E4@3 G4h@5 | G4q@5 E4@3 C4h@1 | D4q@2 F4@4 D4@2 F4@4 | E4w@3", "tempo": 84 }
+            },
+            {
+              "type": "quiz",
+              "question": {
+                "sv": "Från C till E – vad är det?",
+                "en": "From C to E – what is that?"
+              },
+              "options": [{ "sv": "Ett steg", "en": "A step" }, { "sv": "Ett hopp", "en": "A skip" }, { "sv": "Samma ton", "en": "The same note" }],
+              "answer": 1,
+              "why": {
+                "sv": "Du hoppar över D. Från C till D hade varit ett steg.",
+                "en": "You skip over D. From C to D would have been a step."
+              },
+              "art": { "kind": "keys", "from": "C4", "to": "G4", "mark": ["C4", "E4"], "labels": "marked" }
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt: Första stegen",
+                "en": "Checkpoint: First Steps"
+              },
+              "text": {
+                "sv": "Ett helt stycke med steg, hopp och långa toner. Upp till tre stjärnor.",
+                "en": "A whole piece with steps, skips and long notes. Up to three stars.",
+                "kid": {
+                  "sv": "Ett helt stycke – samla stjärnor!",
+                  "en": "A whole piece – collect stars!"
+                }
+              },
+              "music": { "song": "forsta-stegen", "arrangement": "melody" }
+            }
+          ]
+        },
+        {
+          "id": "g2-forsta-melodin",
+          "title": {
+            "sv": "Din första melodi",
+            "en": "Your first melody"
+          },
+          "goal": {
+            "sv": "Öva in Mary hade ett lamm bit för bit och spela den i tempo.",
+            "en": "Learn Mary Had a Little Lamb bit by bit and play it in tempo."
+          },
+          "minutes": 6,
+          "skills": ["femfinger", "ovning"],
+          "more": ["mary-hade-ett-lamm", "mansken"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Öva smart",
+                "en": "Practise smart"
+              },
+              "text": {
+                "sv": "Så här övar du in ett stycke: lyssna först, spela sedan en liten bit i taget i vänteläget, och spela till sist hela i tempo. Korta bitar som sitter är bättre än hela låten på en höft.",
+                "en": "This is how you learn a piece: listen first, then play a small part at a time in wait mode, and finally play all of it in tempo. Short parts that are secure beat the whole tune by guesswork.",
+                "kid": {
+                  "sv": "Lyssna först. Öva en liten bit i taget. Spela sen hela låten!",
+                  "en": "Listen first. Practise a little bit at a time. Then play the whole tune!"
+                }
+              }
+            },
+            {
+              "type": "demo",
+              "title": {
+                "sv": "Lyssna på melodin",
+                "en": "Listen to the melody"
+              },
+              "text": {
+                "sv": "Hör du att nästan allt är steg och upprepade toner?",
+                "en": "Can you hear that almost everything is steps and repeated notes?"
+              },
+              "music": { "song": "mary-hade-ett-lamm", "arrangement": "melody", "bars": [1, 4] },
+              "accompaniment": true,
+              "captions": [
+                {
+                  "at": 0,
+                  "text": {
+                    "sv": "Börjar på E, finger 3 – steg ner och upp igen.",
+                    "en": "Starts on E, finger 3 – steps down and back up."
+                  }
+                },
+                { "at": 4, "text": { "sv": "Tre E i rad. Den sista är lång.", "en": "Three Es in a row. The last one is long." } },
+                { "at": 8, "text": { "sv": "Tre D, på samma sätt.", "en": "Three Ds, in the same way." } },
+                { "at": 12, "text": { "sv": "E och ett hopp upp till G.", "en": "E and a skip up to G." } }
+              ]
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Första halvan",
+                "en": "First half"
+              },
+              "text": {
+                "sv": "Takt 1–4 i vänteläget.",
+                "en": "Bars 1–4 in wait mode."
+              },
+              "music": { "song": "mary-hade-ett-lamm", "arrangement": "melody", "bars": [1, 4] }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Andra halvan",
+                "en": "Second half"
+              },
+              "text": {
+                "sv": "Takt 5–8. Slutet går i steg hem till C.",
+                "en": "Bars 5–8. The ending steps home to C."
+              },
+              "music": { "song": "mary-hade-ett-lamm", "arrangement": "melody", "bars": [5, 8] }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Med komp, lite långsammare",
+                "en": "With accompaniment, a little slower"
+              },
+              "text": {
+                "sv": "Nu går pulsen vidare och appen kompar. En takt räknas in – börja på ettan. Missar du en ton: hoppa in igen på nästa.",
+                "en": "Now the pulse keeps going and the app accompanies you. One bar is counted in – start on beat one. If you miss a note, jump back in on the next.",
+                "kid": {
+                  "sv": "Nu spelar appen med dig. Räkna in: 1, 2, 3, 4 – och spela!",
+                  "en": "Now the app plays with you. Count in: 1, 2, 3, 4 – and play!"
+                }
+              },
+              "music": { "song": "mary-hade-ett-lamm", "arrangement": "melody" },
+              "rate": 0.8
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt: Mary hade ett lamm",
+                "en": "Checkpoint: Mary Had a Little Lamb"
+              },
+              "text": {
+                "sv": "Hela melodin i tempo, med komp. Upp till tre stjärnor – en räcker för att gå vidare.",
+                "en": "The whole melody in tempo, with accompaniment. Up to three stars – one is enough to move on.",
+                "kid": {
+                  "sv": "Hela låten med komp – samla stjärnor!",
+                  "en": "The whole tune with accompaniment – collect stars!"
+                }
+              },
+              "music": { "song": "mary-hade-ett-lamm", "arrangement": "melody" },
+              "mode": "tempo",
+              "accompaniment": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "title": {
+        "sv": "Puls och rytm",
+        "en": "Pulse and rhythm"
+      },
+      "about": {
+        "sv": "Håll takten, spela långa och korta toner och räkna pauser.",
+        "en": "Keep time, play long and short notes and count rests."
+      },
+      "requires": [{ "lesson": "g2-forsta-melodin", "stars": 1 }],
+      "lessons": [
+        {
+          "id": "g3-puls",
+          "title": {
+            "sv": "Puls och takt",
+            "en": "Pulse and bars"
+          },
+          "goal": {
+            "sv": "Känn pulsen, räkna till fyra och spela på varje slag.",
+            "en": "Feel the pulse, count to four and play on every beat."
+          },
+          "minutes": 4,
+          "skills": ["puls"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Musikens hjärtslag",
+                "en": "The heartbeat of music"
+              },
+              "text": {
+                "sv": "Pulsen är musikens hjärtslag – jämn och stadig. Pulsslagen grupperas i takter. I fyrtakt (4/4) räknar du 1-2-3-4, 1-2-3-4, med lite extra tyngd på ettan.",
+                "en": "The pulse is the heartbeat of the music – even and steady. The beats are grouped into bars. In four-four time (4/4) you count 1-2-3-4, 1-2-3-4, with a little extra weight on beat one.",
+                "kid": {
+                  "sv": "Pulsen är musikens hjärtslag: dunk, dunk, dunk, dunk. Räkna 1, 2, 3, 4 – och börja om!",
+                  "en": "The pulse is the heartbeat of music: boom, boom, boom, boom. Count 1, 2, 3, 4 – and start again!"
+                }
+              },
+              "art": { "kind": "beats", "time": "4/4", "pattern": ["q", "q", "q", "q", "q", "q", "q", "q"] }
+            },
+            {
+              "type": "demo",
+              "title": {
+                "sv": "Räkna med",
+                "en": "Count along"
+              },
+              "text": {
+                "sv": "Lyssna och räkna högt. Klappa gärna pulsen.",
+                "en": "Listen and count out loud. Clap the pulse if you like."
+              },
+              "music": { "rh": "C4q C4 C4 C4 | G4q G4 G4 G4 | E4q E4 E4 E4 | C4w", "chords": "C:4 G:4 C:4 C:4", "tempo": 84 },
+              "accompaniment": true,
+              "captions": [
+                { "at": 0, "text": { "sv": "Räkna med: 1 – 2 – 3 – 4", "en": "Count along: 1 – 2 – 3 – 4" } },
+                { "at": 4, "text": { "sv": "Ny takt – ettan är lite tyngre.", "en": "A new bar – beat one is a little heavier." } },
+                { "at": 8, "text": { "sv": "Pulsen är lika jämn hela tiden.", "en": "The pulse stays just as even all the time." } },
+                { "at": 12, "text": { "sv": "En lång ton: den varar hela takten.", "en": "A long note: it lasts the whole bar." } }
+              ]
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "En ton på varje slag",
+                "en": "One note on every beat"
+              },
+              "text": {
+                "sv": "Nu går pulsen vidare utan att vänta. En takt räknas in – spela sedan en ton på varje slag. Appen visar om du är tidig, sen eller mitt i prick.",
+                "en": "Now the pulse keeps going without waiting. One bar is counted in – then play one note on every beat. The app shows whether you are early, late or spot on.",
+                "kid": {
+                  "sv": "Spela en ton på varje slag. Lyssna på kompet!",
+                  "en": "Play one note on every beat. Listen to the accompaniment!"
+                }
+              },
+              "music": { "rh": "C4q@1 C4 C4 C4 | E4q@3 E4 E4 E4 | G4q@5 G4 G4 G4 | C4w@1", "chords": "C:4 C:4 G:4 C:4", "tempo": 80 },
+              "mode": "tempo",
+              "accompaniment": true
+            },
+            {
+              "type": "quiz",
+              "question": {
+                "sv": "Hur många pulsslag har en takt i fyrtakt (4/4)?",
+                "en": "How many beats are there in a bar of four-four time (4/4)?"
+              },
+              "options": ["3", "4", "8"],
+              "answer": 1,
+              "why": {
+                "sv": "Fyra slag: 1-2-3-4.",
+                "en": "Four beats: 1-2-3-4."
+              }
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Håll pulsen hela vägen, med komp. Upp till tre stjärnor.",
+                "en": "Keep the pulse all the way, with accompaniment. Up to three stars.",
+                "kid": {
+                  "sv": "Håll pulsen hela vägen!",
+                  "en": "Keep the pulse all the way!"
+                }
+              },
+              "music": { "rh": "C4q@1 C4 E4@3 E4 | G4q@5 G4 E4h@3 | F4q@4 F4 D4@2 D4 | C4w@1", "chords": "C:4 C:4 G:4 C:4", "tempo": 84 },
+              "mode": "tempo",
+              "accompaniment": true
+            }
+          ]
+        },
+        {
+          "id": "g3-notvarden",
+          "title": {
+            "sv": "Långa och korta toner",
+            "en": "Long and short notes"
+          },
+          "goal": {
+            "sv": "Skilj på helnot, halvnot och fjärdedelsnot – och håll ut de långa.",
+            "en": "Tell whole, half and quarter notes apart – and hold the long ones."
+          },
+          "minutes": 4,
+          "skills": ["notvarden"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Tre notvärden",
+                "en": "Three note values"
+              },
+              "text": {
+                "sv": "Notens utseende visar hur länge tonen ska klinga. En fjärdedelsnot varar ett pulsslag, en halvnot två och en helnot fyra.",
+                "en": "The look of a note shows how long it should sound. A quarter note lasts one beat, a half note two and a whole note four.",
+                "kid": {
+                  "sv": "Svart not med skaft = 1 slag. Vit not med skaft = 2 slag. Vit not utan skaft = 4 slag.",
+                  "en": "Black note with a stem = 1 beat. White note with a stem = 2 beats. White note without a stem = 4 beats."
+                }
+              },
+              "art": {
+                "kind": "staff",
+                "clef": "treble",
+                "notes": ["G4", "G4", "G4"],
+                "durations": ["q", "h", "w"],
+                "labels": ["1", "2", "4"],
+                "caption": {
+                  "sv": "Slag per not: fjärdedelsnot 1, halvnot 2, helnot 4.",
+                  "en": "Beats per note: quarter note 1, half note 2, whole note 4."
+                }
+              }
+            },
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Långa staplar, långa toner",
+                "en": "Long bars, long notes"
+              },
+              "text": {
+                "sv": "I de fallande noterna ser du längden direkt: en lång stapel är en lång ton. Håll tangenten nere tills stapeln har passerat, och räkna slagen i huvudet.",
+                "en": "In the falling notes you see the length straight away: a long bar is a long note. Hold the key down until the bar has passed, and count the beats in your head.",
+                "kid": {
+                  "sv": "Lång stapel = lång ton. Håll kvar fingret och räkna!",
+                  "en": "Long bar = long note. Keep your finger down and count!"
+                }
+              },
+              "art": { "kind": "beats", "time": "4/4", "pattern": ["h", "q", "q", "w"] }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Håll ut",
+                "en": "Hold on"
+              },
+              "text": {
+                "sv": "Spela med kompet och håll ut de långa tonerna.",
+                "en": "Play with the accompaniment and hold the long notes."
+              },
+              "music": { "rh": "C4h@1 E4h@3 | G4q@5 G4 G4h | F4q@4 E4@3 D4h@2 | C4w@1", "chords": "C:4 C:4 G:4 C:4", "tempo": 80 },
+              "mode": "tempo",
+              "accompaniment": true
+            },
+            {
+              "type": "quiz",
+              "question": {
+                "sv": "Hur många pulsslag varar en halvnot?",
+                "en": "How many beats does a half note last?"
+              },
+              "options": ["1", "2", "4"],
+              "answer": 1,
+              "why": {
+                "sv": "En halvnot varar två slag – hälften av en helnot.",
+                "en": "A half note lasts two beats – half of a whole note."
+              },
+              "art": { "kind": "staff", "clef": "treble", "notes": ["G4"], "durations": ["h"], "labels": "none" }
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Spela hela vägen. Du får upp till tre stjärnor – en räcker för att gå vidare, och du kan alltid spela om.",
+                "en": "Play all the way through. You can earn up to three stars – one is enough to move on, and you can always play again.",
+                "kid": {
+                  "sv": "Spela hela vägen och samla stjärnor!",
+                  "en": "Play all the way and collect stars!"
+                }
+              },
+              "music": { "rh": "E4h@3 G4h@5 | F4q@4 F4 E4h@3 | D4q@2 E4@3 F4@4 D4@2 | C4w@1", "chords": "C:4 F:2 C:2 G:4 C:4", "tempo": 84 },
+              "mode": "tempo",
+              "accompaniment": true
+            }
+          ]
+        },
+        {
+          "id": "g3-pauser",
+          "title": {
+            "sv": "Pauser – tystnaden räknas",
+            "en": "Rests – silence counts"
+          },
+          "goal": {
+            "sv": "Räkna pauser lika noga som toner och spela Björnen sover.",
+            "en": "Count rests as carefully as notes and play The Bear Is Sleeping."
+          },
+          "minutes": 5,
+          "skills": ["pauser"],
+          "more": ["bjornen-sover"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Tyst – men i takt",
+                "en": "Silent – but in time"
+              },
+              "text": {
+                "sv": "En paus är tystnad som räknas precis som en ton. Fjärdedelspausen varar ett slag, halvpausen två och helpausen en hel takt. Lyft fingret – men fortsätt räkna.",
+                "en": "A rest is silence that is counted just like a note. The quarter rest lasts one beat, the half rest two and the whole rest a whole bar. Lift your finger – but keep counting.",
+                "kid": {
+                  "sv": "Paus betyder tyst! Lyft fingret och räkna vidare i huvudet.",
+                  "en": "A rest means silence! Lift your finger and keep counting in your head."
+                }
+              },
+              "art": { "kind": "beats", "time": "4/4", "pattern": ["q", "rq", "q", "rq", "h", "rh"] }
+            },
+            {
+              "type": "demo",
+              "title": {
+                "sv": "Lyssna efter pausen",
+                "en": "Listen for the rest"
+              },
+              "text": {
+                "sv": "Björnen sover – i slutet av frasen blir det tyst i två slag.",
+                "en": "The Bear Is Sleeping – at the end of the phrase there are two beats of silence."
+              },
+              "music": { "song": "bjornen-sover", "arrangement": "melody", "bars": [1, 4] },
+              "accompaniment": true,
+              "captions": [
+                { "at": 0, "text": { "sv": "Björnen sover, björnen sover …", "en": "The bear is sleeping, the bear is sleeping …" } },
+                { "at": 8, "text": { "sv": "… i sitt lugna bo.", "en": "… in its quiet den." } },
+                { "at": 14, "text": { "sv": "Paus i två slag – kompet fortsätter.", "en": "A rest for two beats – the accompaniment goes on." } }
+              ]
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Spela och pausa",
+                "en": "Play and rest"
+              },
+              "text": {
+                "sv": "Lyft fingret i pauserna och låt kompet fylla tystnaden.",
+                "en": "Lift your finger in the rests and let the accompaniment fill the silence."
+              },
+              "music": { "rh": "C4q@1 rq C4q rq | E4q@3 E4 rh | G4q@5 rq E4q@3 rq | C4h@1 rh", "chords": "C:4 C:4 C:4 C:4", "tempo": 80 },
+              "mode": "tempo",
+              "accompaniment": true
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Björnen sover, första frasen",
+                "en": "The Bear Is Sleeping, first phrase"
+              },
+              "text": {
+                "sv": "Takt 1–4 med komp.",
+                "en": "Bars 1–4 with accompaniment."
+              },
+              "music": { "song": "bjornen-sover", "arrangement": "melody", "bars": [1, 4] },
+              "rate": 0.85
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt: Björnen sover",
+                "en": "Checkpoint: The Bear Is Sleeping"
+              },
+              "text": {
+                "sv": "Hela visan i tempo. Pauserna är en del av musiken!",
+                "en": "The whole song in tempo. The rests are part of the music!",
+                "kid": {
+                  "sv": "Hela visan – glöm inte pauserna!",
+                  "en": "The whole song – do not forget the rests!"
+                }
+              },
+              "music": { "song": "bjornen-sover", "arrangement": "melody" },
+              "mode": "tempo",
+              "accompaniment": true
+            }
+          ]
+        },
+        {
+          "id": "g3-attondelar",
+          "title": {
+            "sv": "Åttondelar – två på ett slag",
+            "en": "Eighth notes – two to a beat"
+          },
+          "goal": {
+            "sv": "Spela snabbare toner utan att pulsen ändras, och börja på Broder Jakob.",
+            "en": "Play faster notes without changing the pulse, and start on Frère Jacques."
+          },
+          "minutes": 5,
+          "skills": ["attondelar"],
+          "more": ["broder-jakob"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Dubbelt så snabbt",
+                "en": "Twice as fast"
+              },
+              "text": {
+                "sv": "Åttondelar är dubbelt så snabba som fjärdedelar: två ryms på ett pulsslag. Räkna 1-och-2-och. Pulsen ändras inte – du spelar bara fler toner per slag.",
+                "en": "Eighth notes are twice as fast as quarter notes: two fit on one beat. Count 1-and-2-and. The pulse does not change – you just play more notes per beat.",
+                "kid": {
+                  "sv": "Åttondelar är snabba toner – två på varje slag. Säg: gå, gå, sprin-ga, gå!",
+                  "en": "Eighth notes are fast notes – two on every beat. Say: walk, walk, run-ning, walk!"
+                }
+              },
+              "art": { "kind": "beats", "time": "4/4", "pattern": ["q", "q", "e", "e", "q"] }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Gå och spring",
+                "en": "Walk and run"
+              },
+              "text": {
+                "sv": "Fjärdedelar och åttondelar om vartannat. Kompet håller pulsen åt dig.",
+                "en": "Quarter notes and eighth notes in turn. The accompaniment keeps the pulse for you."
+              },
+              "music": {
+                "rh": "C4q@1 C4 D4e@2 D4 E4q@3 | E4q@3 E4 F4e@4 F4 G4q@5 | G4e@5 F4@4 E4@3 D4@2 C4q@1 C4 | C4w@1",
+                "chords": "C:4 C:4 C:2 G:2 C:4",
+                "tempo": 76
+              },
+              "mode": "tempo",
+              "accompaniment": true
+            },
+            {
+              "type": "demo",
+              "title": {
+                "sv": "Broder Jakob",
+                "en": "Frère Jacques"
+              },
+              "text": {
+                "sv": "Lyssna på takt 5–6: där kommer åttondelarna.",
+                "en": "Listen to bars 5–6: that is where the eighth notes come."
+              },
+              "music": { "song": "broder-jakob", "arrangement": "melody", "bars": [3, 6] },
+              "accompaniment": true,
+              "captions": [
+                { "at": 8, "text": { "sv": "Sov-er du? Lugna fjärdedelar.", "en": "Are you sleeping? Calm quarter notes." } },
+                {
+                  "at": 16,
+                  "text": {
+                    "sv": "Här kommer åttondelarna – två på varje slag.",
+                    "en": "Here come the eighth notes – two on every beat."
+                  }
+                },
+                { "at": 20, "text": { "sv": "En gång till!", "en": "Once more!" } }
+              ]
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Takt 1–6 med komp",
+                "en": "Bars 1–6 with accompaniment"
+              },
+              "text": {
+                "sv": "Lite långsammare först. Håll pulsen genom åttondelarna.",
+                "en": "A little slower first. Keep the pulse through the eighth notes."
+              },
+              "music": { "song": "broder-jakob", "arrangement": "melody", "bars": [1, 6] },
+              "rate": 0.8
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt: Broder Jakob",
+                "en": "Checkpoint: Frère Jacques"
+              },
+              "text": {
+                "sv": "Takt 1–6 i tempo. Upp till tre stjärnor.",
+                "en": "Bars 1–6 in tempo. Up to three stars.",
+                "kid": {
+                  "sv": "Takt 1–6 i tempo – samla stjärnor!",
+                  "en": "Bars 1–6 in tempo – collect stars!"
+                }
+              },
+              "music": { "song": "broder-jakob", "arrangement": "melody", "bars": [1, 6] },
+              "mode": "tempo",
+              "accompaniment": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "title": {
+        "sv": "Vänster hand",
+        "en": "Left hand"
+      },
+      "about": {
+        "sv": "Samma sak i spegelbild: femfingerläge, bastoner och en melodi i vänster hand.",
+        "en": "The same thing mirrored: five-finger position, bass notes and a melody in the left hand."
+      },
+      "requires": [{ "unit": "g2" }],
+      "lessons": [
+        {
+          "id": "g4-vanster-hand",
+          "title": {
+            "sv": "Vänster hand i femfingerläge",
+            "en": "Left hand in five-finger position"
+          },
+          "goal": {
+            "sv": "Hitta vänsterhandens läge och spela med alla fem fingrar.",
+            "en": "Find the left-hand position and play with all five fingers."
+          },
+          "minutes": 4,
+          "skills": ["vanster-hand", "femfinger"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Spegelvänt",
+                "en": "Mirrored"
+              },
+              "text": {
+                "sv": "Vänster hand är en spegelbild av höger: lillfingret (5) ligger på C och tummen (1) på G. Vi använder C:et en oktav under mitten-C – åtta vita tangenter till vänster.",
+                "en": "The left hand is a mirror image of the right: the little finger (5) is on C and the thumb (1) on G. We use the C one octave below middle C – eight white keys to the left.",
+                "kid": {
+                  "sv": "Nu är det vänsterhandens tur! Lillfingret på C, tummen på G.",
+                  "en": "Now it is the left hand’s turn! Little finger on C, thumb on G."
+                }
+              },
+              "art": { "kind": "keys", "from": "C3", "to": "C4", "markL": ["C3", "D3", "E3", "F3", "G3"], "fingersL": [5, 4, 3, 2, 1], "labels": "all" },
+              "tip": {
+                "sv": "Datorns tangentbord: A, S, D, F och G spelar nu C–G i den lägre oktaven. Z och X byter oktav.",
+                "en": "Computer keyboard: A, S, D, F and G now play C–G in the lower octave. Z and X change octave."
+              }
+            },
+            {
+              "type": "demo",
+              "title": {
+                "sv": "Titta och lyssna",
+                "en": "Watch and listen"
+              },
+              "text": {
+                "sv": "Vänsterhandens noter är blå och har en ljus rand.",
+                "en": "The left-hand notes are blue with a light stripe."
+              },
+              "music": { "lh": "C3q@5 D3@4 E3@3 F3@2 | G3h@1 G3h | G3q@1 F3@2 E3@3 D3@4 | C3w@5", "tempo": 80 },
+              "captions": [
+                { "at": 0, "text": { "sv": "Lillfingret, finger 5, börjar på C.", "en": "The little finger, finger 5, starts on C." } },
+                { "at": 4, "text": { "sv": "Tummen, finger 1, spelar G.", "en": "The thumb, finger 1, plays G." } },
+                { "at": 8, "text": { "sv": "Och tillbaka ner till lillfingret.", "en": "And back down to the little finger." } }
+              ]
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Din tur",
+                "en": "Your turn"
+              },
+              "text": {
+                "sv": "Samma sak med din vänstra hand. Runda fingrar här också.",
+                "en": "The same thing with your left hand. Curved fingers here too."
+              },
+              "music": { "lh": "C3q@5 D3@4 E3@3 F3@2 | G3h@1 G3h | G3q@1 F3@2 E3@3 D3@4 | C3w@5", "tempo": 80 }
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Spela hela vägen. Du får upp till tre stjärnor – en räcker för att gå vidare, och du kan alltid spela om.",
+                "en": "Play all the way through. You can earn up to three stars – one is enough to move on, and you can always play again.",
+                "kid": {
+                  "sv": "Spela hela vägen och samla stjärnor!",
+                  "en": "Play all the way and collect stars!"
+                }
+              },
+              "music": { "lh": "C3q@5 E3@3 G3h@1 | G3q@1 F3@2 E3h@3 | D3q@4 F3@2 E3@3 D3@4 | C3w@5", "tempo": 80 }
+            }
+          ]
+        },
+        {
+          "id": "g4-bastoner",
+          "title": {
+            "sv": "Långa bastoner",
+            "en": "Long bass notes"
+          },
+          "goal": {
+            "sv": "Spela basen till en melodi som appen spelar.",
+            "en": "Play the bass to a melody the app plays."
+          },
+          "minutes": 4,
+          "skills": ["vanster-hand", "bas"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Basen bär musiken",
+                "en": "The bass carries the music"
+              },
+              "text": {
+                "sv": "Vänster hand spelar ofta långa, lugna toner – basen – medan melodin ligger ovanpå. Här spelar appen melodin till Första stegen och du spelar basen: C med lillfingret och G med tummen.",
+                "en": "The left hand often plays long, calm notes – the bass – while the melody sits on top. Here the app plays the melody of First Steps and you play the bass: C with the little finger and G with the thumb.",
+                "kid": {
+                  "sv": "Appen spelar melodin. Du spelar de långa mörka tonerna – basen!",
+                  "en": "The app plays the melody. You play the long dark notes – the bass!"
+                }
+              },
+              "art": { "kind": "keys", "from": "C3", "to": "C4", "markL": ["C3", "G3"], "fingersL": [5, 1], "labels": "marked" }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Bara basen",
+                "en": "Just the bass"
+              },
+              "text": {
+                "sv": "Hela noter: håll varje ton i fyra slag.",
+                "en": "Whole notes: hold each note for four beats."
+              },
+              "music": { "lh": "C3w@5 | C3w | G3w@1 | C3w@5", "tempo": 88 }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Bas till melodin",
+                "en": "Bass to the melody"
+              },
+              "text": {
+                "sv": "Nu spelar appen melodin. Byt ton precis på ettan i varje takt.",
+                "en": "Now the app plays the melody. Change note exactly on beat one of each bar."
+              },
+              "music": { "lh": "C3w@5 | C3w | G3w@1 | C3w@5 | C3w | C3w | G3w@1 | C3w@5", "backingSong": "forsta-stegen", "tempo": 88 },
+              "rate": 0.85
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Basen till hela Första stegen, i tempo.",
+                "en": "The bass to all of First Steps, in tempo.",
+                "kid": {
+                  "sv": "Spela basen till hela låten!",
+                  "en": "Play the bass to the whole tune!"
+                }
+              },
+              "music": { "lh": "C3w@5 | C3w | G3w@1 | C3w@5 | C3w | C3w | G3w@1 | C3w@5", "backingSong": "forsta-stegen", "tempo": 88 },
+              "mode": "tempo"
+            }
+          ]
+        },
+        {
+          "id": "g4-vanster-melodi",
+          "title": {
+            "sv": "Vänster hand spelar melodi",
+            "en": "The left hand plays a melody"
+          },
+          "goal": {
+            "sv": "Spela en melodi du redan kan – med vänster hand.",
+            "en": "Play a melody you already know – with your left hand."
+          },
+          "minutes": 5,
+          "skills": ["vanster-hand"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Samma melodi, andra handen",
+                "en": "Same melody, other hand"
+              },
+              "text": {
+                "sv": "Mary hade ett lamm kan du redan med höger hand. Nu spelar vänster hand den, en oktav lägre. Det känns ovant i början – det är precis så hjärnan lär sig.",
+                "en": "You already know Mary Had a Little Lamb with your right hand. Now the left hand plays it, one octave lower. It feels unfamiliar at first – that is exactly how the brain learns.",
+                "kid": {
+                  "sv": "Du kan redan låten med höger hand. Nu får vänster hand prova!",
+                  "en": "You already know the tune with your right hand. Now the left hand gets a try!"
+                }
+              },
+              "art": { "kind": "keys", "from": "C3", "to": "C4", "markL": ["C3", "D3", "E3", "G3"], "fingersL": [5, 4, 3, 1], "labels": "marked" }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Första halvan",
+                "en": "First half"
+              },
+              "text": {
+                "sv": "Takt 1–4. Börja på E med finger 3.",
+                "en": "Bars 1–4. Start on E with finger 3."
+              },
+              "music": {
+                "lh": "E3q@3 D3@4 C3@5 D3@4 | E3@3 E3 E3h | D3q@4 D3 D3h | E3q@3 G3@1 G3h | E3q@3 D3 C3 D3 | E3 E3 E3 E3 | D3 D3 E3 D3 | C3w@5",
+                "chords": "C:4 C:4 G:4 C:4 C:4 C:4 G:4 C:4",
+                "tempo": 88,
+                "bars": [1, 4]
+              }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Andra halvan",
+                "en": "Second half"
+              },
+              "text": {
+                "sv": "Takt 5–8.",
+                "en": "Bars 5–8."
+              },
+              "music": {
+                "lh": "E3q@3 D3@4 C3@5 D3@4 | E3@3 E3 E3h | D3q@4 D3 D3h | E3q@3 G3@1 G3h | E3q@3 D3 C3 D3 | E3 E3 E3 E3 | D3 D3 E3 D3 | C3w@5",
+                "chords": "C:4 C:4 G:4 C:4 C:4 C:4 G:4 C:4",
+                "tempo": 88,
+                "bars": [5, 8]
+              }
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Hela melodin med vänster hand, i tempo och med komp.",
+                "en": "The whole melody with the left hand, in tempo and with accompaniment.",
+                "kid": {
+                  "sv": "Hela låten med vänster hand!",
+                  "en": "The whole tune with your left hand!"
+                }
+              },
+              "music": {
+                "lh": "E3q@3 D3@4 C3@5 D3@4 | E3@3 E3 E3h | D3q@4 D3 D3h | E3q@3 G3@1 G3h | E3q@3 D3 C3 D3 | E3 E3 E3 E3 | D3 D3 E3 D3 | C3w@5",
+                "chords": "C:4 C:4 G:4 C:4 C:4 C:4 G:4 C:4",
+                "tempo": 88
+              },
+              "mode": "tempo",
+              "accompaniment": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "title": {
+        "sv": "Läsa noter",
+        "en": "Reading music"
+      },
+      "about": {
+        "sv": "Notsystemet, g-klaven och f-klaven – och att spela direkt från noter.",
+        "en": "The staff, the treble clef and the bass clef – and playing straight from the page."
+      },
+      "requires": [{ "unit": "g2" }, { "lesson": "g4-vanster-hand" }],
+      "lessons": [
+        {
+          "id": "g5-notsystemet",
+          "title": {
+            "sv": "Notsystemet och g-klaven",
+            "en": "The staff and the treble clef"
+          },
+          "goal": {
+            "sv": "Läs C till G i g-klav och spela dem från noter.",
+            "en": "Read C to G in the treble clef and play them from the page."
+          },
+          "minutes": 5,
+          "skills": ["notlasning", "g-klav"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Fem linjer",
+                "en": "Five lines"
+              },
+              "text": {
+                "sv": "Noter skrivs på fem linjer – ett notsystem. Ju högre upp noten sitter, desto ljusare ton. En not sitter antingen på en linje eller i ett mellanrum, och varje steg uppåt är nästa vita tangent.",
+                "en": "Notes are written on five lines – a staff. The higher the note sits, the higher the pitch. A note sits either on a line or in a space, and each step up is the next white key.",
+                "kid": {
+                  "sv": "Noterna bor på fem linjer. Högt upp = ljus ton. Långt ner = mörk ton.",
+                  "en": "The notes live on five lines. High up = high sound. Low down = low sound."
+                }
+              },
+              "art": { "kind": "staff", "clef": "treble", "notes": ["C4", "D4", "E4", "F4", "G4"], "labels": "names" }
+            },
+            {
+              "type": "explain",
+              "title": {
+                "sv": "G-klaven och mitten-C",
+                "en": "The treble clef and middle C"
+              },
+              "text": {
+                "sv": "G-klaven ringlar runt den andra linjen nerifrån – där sitter G. Mitten-C sitter på en egen liten hjälplinje under notsystemet. Mellan dem ligger D, E och F.",
+                "en": "The treble clef curls around the second line from the bottom – that is where G sits. Middle C sits on a small ledger line of its own below the staff. Between them are D, E and F.",
+                "kid": {
+                  "sv": "G-klaven visar var G bor. Mitten-C har en egen liten linje under de andra.",
+                  "en": "The treble clef shows where G lives. Middle C has a little line of its own below the others."
+                }
+              },
+              "art": { "kind": "staff", "clef": "treble", "notes": ["C4", "G4"], "durations": "w", "labels": "names" }
+            },
+            {
+              "type": "quiz",
+              "question": {
+                "sv": "Vilken ton sitter på den nedersta linjen?",
+                "en": "Which note sits on the bottom line?"
+              },
+              "options": ["C", "E", "G"],
+              "answer": 1,
+              "why": {
+                "sv": "Nedersta linjen är E. C sitter under, på sin hjälplinje.",
+                "en": "The bottom line is E. C sits below, on its ledger line."
+              },
+              "art": { "kind": "staff", "clef": "treble", "notes": ["E4"], "durations": "w", "labels": "none" }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Noter och fallande noter",
+                "en": "Staff and falling notes"
+              },
+              "text": {
+                "sv": "Överst ser du notsystemet, under det de fallande noterna. Titta mest på noterna – markören visar var du är.",
+                "en": "At the top you see the staff, below it the falling notes. Look mostly at the staff – the cursor shows where you are."
+              },
+              "music": { "rh": "C4q@1 D4@2 E4@3 D4@2 | C4q@1 E4@3 G4h@5 | G4q@5 F4@4 E4@3 D4@2 | C4w@1", "tempo": 76 },
+              "view": "both"
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt: bara noter",
+                "en": "Checkpoint: staff only"
+              },
+              "text": {
+                "sv": "Nu utan fallande noter. Läs i notsystemet och spela. Upp till tre stjärnor.",
+                "en": "Now without falling notes. Read the staff and play. Up to three stars.",
+                "kid": {
+                  "sv": "Nu läser du noterna själv!",
+                  "en": "Now you read the notes yourself!"
+                }
+              },
+              "music": { "rh": "C4q@1 E4@3 G4h@5 | F4q@4 D4@2 E4h@3 | G4q@5 F4@4 E4@3 D4@2 | C4w@1", "tempo": 76 },
+              "view": "staff"
+            }
+          ]
+        },
+        {
+          "id": "g5-linjer-mellanrum",
+          "title": {
+            "sv": "Linjer och mellanrum",
+            "en": "Lines and spaces"
+          },
+          "goal": {
+            "sv": "Läs noterna högre upp i g-klaven och flytta handen till G.",
+            "en": "Read the notes higher up in the treble clef and move your hand to G."
+          },
+          "minutes": 5,
+          "skills": ["notlasning", "g-klav", "handflytt"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Linjerna",
+                "en": "The lines"
+              },
+              "text": {
+                "sv": "Noterna på de fem linjerna heter, nerifrån och upp, E, G, B, D och F. Från en linje till nästa är det alltid ett hopp – varannan vit tangent.",
+                "en": "The notes on the five lines are, from the bottom up, E, G, B, D and F. From one line to the next is always a skip – every other white key.",
+                "kid": {
+                  "sv": "På linjerna bor E, G, B, D och F – varannan tangent.",
+                  "en": "On the lines live E, G, B, D and F – every other key."
+                }
+              },
+              "art": { "kind": "staff", "clef": "treble", "notes": ["E4", "G4", "B4", "D5", "F5"], "durations": "w", "labels": "names" }
+            },
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Mellanrummen",
+                "en": "The spaces"
+              },
+              "text": {
+                "sv": "I mellanrummen sitter F, A, C och E. Linje – mellanrum – linje är alltså steg: E, F, G, A …",
+                "en": "In the spaces sit F, A, C and E. So line – space – line means steps: E, F, G, A …",
+                "kid": {
+                  "sv": "I mellanrummen bor F, A, C och E.",
+                  "en": "In the spaces live F, A, C and E."
+                }
+              },
+              "art": { "kind": "staff", "clef": "treble", "notes": ["F4", "A4", "C5", "E5"], "durations": "w", "labels": "names" }
+            },
+            {
+              "type": "quiz",
+              "question": {
+                "sv": "Vilken ton är det?",
+                "en": "Which note is this?"
+              },
+              "options": ["G", "A", "B"],
+              "answer": 1,
+              "why": {
+                "sv": "Andra mellanrummet nerifrån är A – ett steg över G-linjen.",
+                "en": "The second space from the bottom is A – one step above the G line."
+              },
+              "art": { "kind": "staff", "clef": "treble", "notes": ["A4"], "durations": "w", "labels": "none" }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Nytt läge: tummen på G",
+                "en": "New position: thumb on G"
+              },
+              "text": {
+                "sv": "Flytta handen så att tummen ligger på G. Nu når du upp till D.",
+                "en": "Move your hand so that your thumb is on G. Now you reach up to D."
+              },
+              "music": { "rh": "G4q@1 A4@2 B4@3 C5@4 | D5h@5 B4h@3 | C5q@4 A4@2 B4@3 G4@1 | G4w@1", "tempo": 76 },
+              "view": "both"
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt: bara noter",
+                "en": "Checkpoint: staff only"
+              },
+              "text": {
+                "sv": "Läs och spela i G-läget. Upp till tre stjärnor.",
+                "en": "Read and play in the G position. Up to three stars.",
+                "kid": {
+                  "sv": "Läs och spela – tummen på G!",
+                  "en": "Read and play – thumb on G!"
+                }
+              },
+              "music": { "rh": "G4q@1 B4@3 D5h@5 | C5q@4 A4@2 B4h@3 | A4q@2 C5@4 B4@3 A4@2 | G4w@1", "tempo": 76 },
+              "view": "staff"
+            }
+          ]
+        },
+        {
+          "id": "g5-f-klaven",
+          "title": {
+            "sv": "F-klaven",
+            "en": "The bass clef"
+          },
+          "goal": {
+            "sv": "Läs vänsterhandens noter i f-klav.",
+            "en": "Read the left-hand notes in the bass clef."
+          },
+          "minutes": 5,
+          "skills": ["notlasning", "f-klav", "vanster-hand"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "De mörka tonernas klav",
+                "en": "The clef of the low notes"
+              },
+              "text": {
+                "sv": "F-klaven används för mörka toner, oftast i vänster hand. Dess två prickar ramar in linjen där F sitter. Mitten-C sitter här på en hjälplinje ovanför notsystemet – samma tangent som i g-klaven.",
+                "en": "The bass clef is used for low notes, mostly in the left hand. Its two dots frame the line where F sits. Here middle C sits on a ledger line above the staff – the same key as in the treble clef.",
+                "kid": {
+                  "sv": "F-klaven är för mörka toner. Prickarna visar var F bor.",
+                  "en": "The bass clef is for low notes. The dots show where F lives."
+                }
+              },
+              "art": { "kind": "staff", "clef": "bass", "notes": ["F3", "C4"], "durations": "w", "labels": "names" }
+            },
+            {
+              "type": "explain",
+              "title": {
+                "sv": "C till G i f-klav",
+                "en": "C to G in the bass clef"
+              },
+              "text": {
+                "sv": "Vänsterhandens femfingerläge börjar i andra mellanrummet nerifrån: där sitter C. Sedan går det uppåt i steg till G i det översta mellanrummet.",
+                "en": "The left-hand five-finger position starts in the second space from the bottom: that is C. From there it steps up to G in the top space.",
+                "kid": {
+                  "sv": "Vänster hand: C bor i andra mellanrummet. Sen går det uppåt till G.",
+                  "en": "Left hand: C lives in the second space. Then it goes up to G."
+                }
+              },
+              "art": { "kind": "staff", "clef": "bass", "notes": ["C3", "D3", "E3", "F3", "G3"], "labels": "names" }
+            },
+            {
+              "type": "quiz",
+              "question": {
+                "sv": "Vilken ton är det i f-klav?",
+                "en": "Which note is this in the bass clef?"
+              },
+              "options": ["C", "E", "G"],
+              "answer": 0,
+              "why": {
+                "sv": "Andra mellanrummet nerifrån i f-klav är C.",
+                "en": "The second space from the bottom in the bass clef is C."
+              },
+              "art": { "kind": "staff", "clef": "bass", "notes": ["C3"], "durations": "w", "labels": "none" }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Noter och fallande noter",
+                "en": "Staff and falling notes"
+              },
+              "text": {
+                "sv": "Vänster hand i femfingerläge. Följ noterna i f-klav.",
+                "en": "Left hand in five-finger position. Follow the notes in the bass clef."
+              },
+              "music": { "lh": "C3q@5 D3@4 E3@3 D3@4 | C3h@5 G3h@1 | F3q@2 E3@3 D3@4 E3@3 | C3w@5", "tempo": 76 },
+              "view": "both"
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt: bara noter",
+                "en": "Checkpoint: staff only"
+              },
+              "text": {
+                "sv": "Läs i f-klav och spela med vänster hand. Upp till tre stjärnor.",
+                "en": "Read the bass clef and play with your left hand. Up to three stars.",
+                "kid": {
+                  "sv": "Läs och spela med vänster hand!",
+                  "en": "Read and play with your left hand!"
+                }
+              },
+              "music": { "lh": "C3q@5 E3@3 G3h@1 | F3q@2 D3@4 E3h@3 | G3q@1 F3@2 E3@3 D3@4 | C3w@5", "tempo": 76 },
+              "view": "staff"
+            }
+          ]
+        },
+        {
+          "id": "g5-las-och-spela",
+          "title": {
+            "sv": "Läs och spela",
+            "en": "Read and play"
+          },
+          "goal": {
+            "sv": "Läs riktning och avstånd i stället för att stava varje not.",
+            "en": "Read direction and distance instead of spelling out every note."
+          },
+          "minutes": 6,
+          "skills": ["notlasning", "handvaxling"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Läs mönster, inte bokstäver",
+                "en": "Read patterns, not letters"
+              },
+              "text": {
+                "sv": "Vana notläsare stavar inte varje not. De hittar första tonen och läser sedan riktningen – upp, ner eller samma – och avståndet: steg eller hopp. Linje till mellanrum är ett steg, linje till linje ett hopp.",
+                "en": "Fluent readers do not spell out every note. They find the first note and then read the direction – up, down or the same – and the distance: step or skip. Line to space is a step, line to line is a skip.",
+                "kid": {
+                  "sv": "Hitta första tonen. Titta sen: går det upp eller ner? Steg eller hopp?",
+                  "en": "Find the first note. Then look: does it go up or down? Step or skip?"
+                }
+              },
+              "art": {
+                "kind": "staff",
+                "clef": "treble",
+                "notes": ["C4", "D4", "E4", "G4", "E4"],
+                "labels": [
+                  {
+                    "sv": "start",
+                    "en": "start"
+                  },
+                  {
+                    "sv": "steg",
+                    "en": "step"
+                  },
+                  {
+                    "sv": "steg",
+                    "en": "step"
+                  },
+                  {
+                    "sv": "hopp",
+                    "en": "skip"
+                  },
+                  {
+                    "sv": "hopp",
+                    "en": "skip"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "quiz",
+              "question": {
+                "sv": "Från den första noten till den andra – vad är det?",
+                "en": "From the first note to the second – what is it?"
+              },
+              "options": [{ "sv": "Ett steg", "en": "A step" }, { "sv": "Ett hopp", "en": "A skip" }, { "sv": "Samma ton", "en": "The same note" }],
+              "answer": 1,
+              "why": {
+                "sv": "Båda sitter på linjer intill varandra: linje till linje är ett hopp.",
+                "en": "Both sit on neighbouring lines: line to line is a skip."
+              },
+              "art": { "kind": "staff", "clef": "treble", "notes": ["E4", "G4"], "durations": "h", "labels": "none" }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Höger hand",
+                "en": "Right hand"
+              },
+              "text": {
+                "sv": "Bara notsystemet. Hitta första tonen och läs riktningen.",
+                "en": "The staff only. Find the first note and read the direction."
+              },
+              "music": { "rh": "E4q@3 D4@2 C4h@1 | D4q@2 E4@3 F4h@4 | E4q@3 F4@4 E4@3 D4@2 | C4w@1", "tempo": 72 },
+              "view": "staff"
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Vänster hand",
+                "en": "Left hand"
+              },
+              "text": {
+                "sv": "Samma melodi i f-klav.",
+                "en": "The same melody in the bass clef."
+              },
+              "music": { "lh": "E3q@3 D3@4 C3h@5 | D3q@4 E3@3 F3h@2 | E3q@3 F3@2 E3@3 D3@4 | C3w@5", "tempo": 72 },
+              "view": "staff"
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt: händerna turas om",
+                "en": "Checkpoint: the hands take turns"
+              },
+              "text": {
+                "sv": "Höger hand frågar, vänster hand svarar – allt från noter. I sista takten spelar händerna tillsammans. Upp till tre stjärnor.",
+                "en": "The right hand asks, the left hand answers – all from the page. In the last bar the hands play together. Up to three stars.",
+                "kid": {
+                  "sv": "Höger hand frågar, vänster hand svarar!",
+                  "en": "The right hand asks, the left hand answers!"
+                }
+              },
+              "music": {
+                "rh": "E4q@3 D4@2 C4h@1 | rw | D4q@2 E4@3 F4h@4 | rw | E4q@3 F4@4 E4@3 D4@2 | rw | C4q@1 D4@2 E4@3 D4@2 | C4w@1",
+                "lh": "rw | E3q@3 D3@4 C3h@5 | rw | D3q@4 E3@3 F3h@2 | rw | E3q@3 F3@2 E3@3 D3@4 | rw | C3w@5",
+                "tempo": 72
+              },
+              "view": "staff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "title": {
+        "sv": "Båda händerna",
+        "en": "Both hands"
+      },
+      "about": {
+        "sv": "Händerna turas om, spelar samtidigt – och du avslutar grundkursen.",
+        "en": "The hands take turns, play together – and you finish the foundation course."
+      },
+      "requires": [{ "unit": "g4" }, { "lesson": "g3-notvarden" }, { "track": "grund", "stars": 10 }],
+      "lessons": [
+        {
+          "id": "g6-turas-om",
+          "title": {
+            "sv": "Händerna turas om",
+            "en": "The hands take turns"
+          },
+          "goal": {
+            "sv": "Byt mellan höger och vänster hand utan att tappa pulsen.",
+            "en": "Switch between right and left hand without losing the pulse."
+          },
+          "minutes": 4,
+          "skills": ["bada-hander", "handvaxling"],
+          "more": ["eko-i-dalen"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Fråga och svar",
+                "en": "Question and answer"
+              },
+              "text": {
+                "sv": "Lägg båda händerna i femfingerläge: höger tumme på mitten-C, vänster lillfinger på C:et en oktav under. Höger hand spelar en fras, vänster hand svarar som ett eko. Den hand som väntar ligger kvar på sina tangenter.",
+                "en": "Put both hands in the five-finger position: right thumb on middle C, left little finger on the C one octave below. The right hand plays a phrase, the left hand answers like an echo. The hand that waits stays on its keys.",
+                "kid": {
+                  "sv": "Båda händerna på plats! Höger spelar först. Vänster svarar som ett eko.",
+                  "en": "Both hands in place! The right hand plays first. The left answers like an echo."
+                }
+              },
+              "art": {
+                "kind": "keys",
+                "from": "C3",
+                "to": "G4",
+                "markL": ["C3", "D3", "E3", "F3", "G3"],
+                "mark": ["C4", "D4", "E4", "F4", "G4"],
+                "labels": "none"
+              },
+              "tip": {
+                "sv": "Datorns tangentbord: vänster hand på A S D F G och höger hand på K L Ö Ä – då når du C–G nere och C–F uppe.",
+                "en": "Computer keyboard: left hand on A S D F G and right hand on K L ; ' – that reaches C–G below and C–F above."
+              }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Eko",
+                "en": "Echo"
+              },
+              "text": {
+                "sv": "Höger hand är gul, vänster hand blå. Musiken väntar på dig.",
+                "en": "The right hand is amber, the left hand blue. The music waits for you."
+              },
+              "music": {
+                "rh": "E4q@3 F4@4 E4@3 C4@1 | rw | D4q@2 F4@4 D4@2 E4@3 | rw",
+                "lh": "rw | E3q@3 F3@2 E3@3 C3@5 | rw | D3q@4 F3@2 D3@4 E3@3",
+                "tempo": 80
+              }
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Fråga och svar hela vägen – och ett gemensamt slut. Upp till tre stjärnor.",
+                "en": "Question and answer all the way – and an ending together. Up to three stars.",
+                "kid": {
+                  "sv": "Fråga och svar – och ett slut tillsammans!",
+                  "en": "Question and answer – and an ending together!"
+                }
+              },
+              "music": {
+                "rh": "E4q@3 F4@4 E4@3 C4@1 | rw | D4q@2 F4@4 D4@2 E4@3 | rw | E4q@3 D4@2 C4@1 D4@2 | rw | F4q@4 E4@3 D4@2 E4@3 | C4w@1",
+                "lh": "rw | E3q@3 F3@2 E3@3 C3@5 | rw | D3q@4 F3@2 D3@4 E3@3 | rw | E3q@3 D3@4 C3@5 D3@4 | rw | C3w@5",
+                "tempo": 80
+              }
+            }
+          ]
+        },
+        {
+          "id": "g6-tillsammans",
+          "title": {
+            "sv": "Samtidigt: melodi och bas",
+            "en": "Together: melody and bass"
+          },
+          "goal": {
+            "sv": "Spela melodi i höger hand och långa bastoner i vänster – samtidigt.",
+            "en": "Play a melody in the right hand and long bass notes in the left – at the same time."
+          },
+          "minutes": 6,
+          "skills": ["bada-hander"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Två saker på en gång",
+                "en": "Two things at once"
+              },
+              "text": {
+                "sv": "Nu spelar händerna samtidigt. Öva först varje hand för sig, sedan tillsammans – långsamt. I vänteläget väntar musiken tills båda tangenterna är nere, så du hinner tänka.",
+                "en": "Now the hands play at the same time. Practise each hand on its own first, then together – slowly. In wait mode the music waits until both keys are down, so you have time to think.",
+                "kid": {
+                  "sv": "Öva en hand i taget först. Sen båda – jättelångsamt!",
+                  "en": "Practise one hand at a time first. Then both – really slowly!"
+                }
+              }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Höger hand",
+                "en": "Right hand"
+              },
+              "text": {
+                "sv": "Du spelar melodin, appen spelar basen.",
+                "en": "You play the melody, the app plays the bass."
+              },
+              "music": { "rh": "E4q@3 D4@2 C4h@1 | D4q@2 E4@3 F4h@4 | E4q@3 D4@2 C4@1 D4@2 | C4w@1", "lh": "C3w@5 | G3w@1 | C3w@5 | C3w@5", "tempo": 76 },
+              "hands": "R"
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Vänster hand",
+                "en": "Left hand"
+              },
+              "text": {
+                "sv": "Du spelar basen, appen spelar melodin.",
+                "en": "You play the bass, the app plays the melody."
+              },
+              "music": { "rh": "E4q@3 D4@2 C4h@1 | D4q@2 E4@3 F4h@4 | E4q@3 D4@2 C4@1 D4@2 | C4w@1", "lh": "C3w@5 | G3w@1 | C3w@5 | C3w@5", "tempo": 76 },
+              "hands": "L"
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Båda händerna",
+                "en": "Both hands"
+              },
+              "text": {
+                "sv": "På ettan i varje takt trycker du ner båda händerna samtidigt.",
+                "en": "On beat one of each bar you press both hands down at the same time."
+              },
+              "music": { "rh": "E4q@3 D4@2 C4h@1 | D4q@2 E4@3 F4h@4 | E4q@3 D4@2 C4@1 D4@2 | C4w@1", "lh": "C3w@5 | G3w@1 | C3w@5 | C3w@5", "tempo": 76 }
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Båda händerna hela vägen. Upp till tre stjärnor.",
+                "en": "Both hands all the way. Up to three stars.",
+                "kid": {
+                  "sv": "Båda händerna – du klarar det!",
+                  "en": "Both hands – you can do it!"
+                }
+              },
+              "music": { "rh": "E4q@3 D4@2 C4h@1 | D4q@2 E4@3 F4h@4 | E4q@3 D4@2 C4@1 D4@2 | C4w@1", "lh": "C3w@5 | G3w@1 | C3w@5 | C3w@5", "tempo": 76 }
+            }
+          ]
+        },
+        {
+          "id": "g6-slutstycket",
+          "title": {
+            "sv": "Slutstycket",
+            "en": "The final piece"
+          },
+          "goal": {
+            "sv": "Öva in ett stycke för två händer och spela det i tempo.",
+            "en": "Learn a piece for two hands and play it in tempo."
+          },
+          "minutes": 8,
+          "skills": ["bada-hander", "ovning"],
+          "more": ["eko-i-dalen", "ode-till-gladjen", "blinka-lilla-stjarna"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Grundkursens final",
+                "en": "The foundation course finale"
+              },
+              "text": {
+                "sv": "Här använder du allt du har lärt dig: femfingerläge i båda händerna, steg och hopp, långa och korta toner. Arbeta som förut: lyssna, öva halvor långsamt och spela till sist hela stycket i tempo.",
+                "en": "Here you use everything you have learned: five-finger position in both hands, steps and skips, long and short notes. Work as before: listen, practise halves slowly and finally play the whole piece in tempo.",
+                "kid": {
+                  "sv": "Nu använder du allt du kan! Lyssna, öva en bit i taget och spela sen hela.",
+                  "en": "Now you use everything you know! Listen, practise a bit at a time and then play it all."
+                }
+              }
+            },
+            {
+              "type": "demo",
+              "title": {
+                "sv": "Lyssna först",
+                "en": "Listen first"
+              },
+              "text": {
+                "sv": "Följ båda händerna. Var byter basen ton?",
+                "en": "Follow both hands. Where does the bass change note?"
+              },
+              "music": {
+                "rh": "C4q@1 D4@2 E4h@3 | F4q@4 E4@3 D4h@2 | E4q@3 C4@1 D4@2 E4@3 | D4w@2 | C4q@1 D4@2 E4h@3 | F4q@4 E4@3 D4h@2 | E4q@3 D4@2 C4@1 D4@2 | C4w@1",
+                "lh": "C3w@5 | F3h@2 G3h@1 | C3h@5 E3h@3 | G3w@1 | C3w@5 | F3h@2 G3h@1 | C3h@5 G3h@1 | C3w@5",
+                "tempo": 80
+              },
+              "captions": [
+                { "at": 0, "text": { "sv": "Basen börjar med ett långt C.", "en": "The bass starts with a long C." } },
+                { "at": 4, "text": { "sv": "Här byter basen två gånger: F och G.", "en": "Here the bass changes twice: F and G." } },
+                { "at": 12, "text": { "sv": "Halvvägs: melodin vilar på D.", "en": "Halfway: the melody rests on D." } },
+                { "at": 16, "text": { "sv": "Samma början en gång till …", "en": "The same beginning once more …" } },
+                { "at": 24, "text": { "sv": "… men nu leder slutet hem till C.", "en": "… but now the ending leads home to C." } }
+              ]
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Första halvan",
+                "en": "First half"
+              },
+              "text": {
+                "sv": "Takt 1–4, båda händerna. Välj en hand i taget i spelaren om det behövs.",
+                "en": "Bars 1–4, both hands. Pick one hand at a time in the player if you need to."
+              },
+              "music": {
+                "rh": "C4q@1 D4@2 E4h@3 | F4q@4 E4@3 D4h@2 | E4q@3 C4@1 D4@2 E4@3 | D4w@2 | C4q@1 D4@2 E4h@3 | F4q@4 E4@3 D4h@2 | E4q@3 D4@2 C4@1 D4@2 | C4w@1",
+                "lh": "C3w@5 | F3h@2 G3h@1 | C3h@5 E3h@3 | G3w@1 | C3w@5 | F3h@2 G3h@1 | C3h@5 G3h@1 | C3w@5",
+                "tempo": 80,
+                "bars": [1, 4]
+              }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Andra halvan",
+                "en": "Second half"
+              },
+              "text": {
+                "sv": "Takt 5–8.",
+                "en": "Bars 5–8."
+              },
+              "music": {
+                "rh": "C4q@1 D4@2 E4h@3 | F4q@4 E4@3 D4h@2 | E4q@3 C4@1 D4@2 E4@3 | D4w@2 | C4q@1 D4@2 E4h@3 | F4q@4 E4@3 D4h@2 | E4q@3 D4@2 C4@1 D4@2 | C4w@1",
+                "lh": "C3w@5 | F3h@2 G3h@1 | C3h@5 E3h@3 | G3w@1 | C3w@5 | F3h@2 G3h@1 | C3h@5 G3h@1 | C3w@5",
+                "tempo": 80,
+                "bars": [5, 8]
+              }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Hela stycket, lite långsammare",
+                "en": "The whole piece, a little slower"
+              },
+              "text": {
+                "sv": "Nu i tempo – pulsen väntar inte. Fortsätt även om något blir fel.",
+                "en": "Now in tempo – the pulse does not wait. Keep going even if something goes wrong."
+              },
+              "music": {
+                "rh": "C4q@1 D4@2 E4h@3 | F4q@4 E4@3 D4h@2 | E4q@3 C4@1 D4@2 E4@3 | D4w@2 | C4q@1 D4@2 E4h@3 | F4q@4 E4@3 D4h@2 | E4q@3 D4@2 C4@1 D4@2 | C4w@1",
+                "lh": "C3w@5 | F3h@2 G3h@1 | C3h@5 E3h@3 | G3w@1 | C3w@5 | F3h@2 G3h@1 | C3h@5 G3h@1 | C3w@5",
+                "tempo": 80
+              },
+              "rate": 0.8,
+              "accompaniment": false
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Slutprov",
+                "en": "Final performance"
+              },
+              "text": {
+                "sv": "Hela stycket i tempo med båda händerna. Med minst en stjärna är grundkursen klar – och certifikatet ditt.",
+                "en": "The whole piece in tempo with both hands. With at least one star the foundation course is complete – and the certificate is yours.",
+                "kid": {
+                  "sv": "Hela stycket med båda händerna. Lycka till!",
+                  "en": "The whole piece with both hands. Good luck!"
+                }
+              },
+              "music": {
+                "rh": "C4q@1 D4@2 E4h@3 | F4q@4 E4@3 D4h@2 | E4q@3 C4@1 D4@2 E4@3 | D4w@2 | C4q@1 D4@2 E4h@3 | F4q@4 E4@3 D4h@2 | E4q@3 D4@2 C4@1 D4@2 | C4w@1",
+                "lh": "C3w@5 | F3h@2 G3h@1 | C3h@5 E3h@3 | G3w@1 | C3w@5 | F3h@2 G3h@1 | C3h@5 G3h@1 | C3w@5",
+                "tempo": 80
+              },
+              "mode": "tempo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "title": {
+        "sv": "Melodier du känner igen",
+        "en": "Melodies you know"
+      },
+      "about": {
+        "sv": "Tre kända melodier – och tre nya saker: handflytt, punkterad rytm och upprepade toner.",
+        "en": "Three well-known melodies – and three new things: moving the hand, dotted rhythm and repeated notes."
+      },
+      "lessons": [
+        {
+          "id": "m1-blinka",
+          "title": {
+            "sv": "Blinka lilla stjärna",
+            "en": "Twinkle, Twinkle, Little Star"
+          },
+          "goal": {
+            "sv": "Sträck handen ett steg utanför femfingerläget.",
+            "en": "Stretch your hand one step outside the five-finger position."
+          },
+          "minutes": 6,
+          "skills": ["handflytt"],
+          "more": ["blinka-lilla-stjarna"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Sex toner, fem fingrar",
+                "en": "Six notes, five fingers"
+              },
+              "text": {
+                "sv": "Blinka lilla stjärna går upp till A – ett steg ovanför femfingerläget. Lösningen står i fingersättningen: hoppa från C till G med finger 4, så når lillfingret A.",
+                "en": "Twinkle, Twinkle goes up to A – one step above the five-finger position. The fingering shows the answer: jump from C to G with finger 4, and the little finger reaches A.",
+                "kid": {
+                  "sv": "Låten går upp till A. Ta G med finger 4 – då når lillfingret A!",
+                  "en": "The tune goes up to A. Play G with finger 4 – then your little finger reaches A!"
+                }
+              },
+              "art": { "kind": "keys", "from": "C4", "to": "B4", "mark": ["C4", "G4", "A4"], "fingers": [1, 4, 5], "labels": "marked" }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Första raden",
+                "en": "First line"
+              },
+              "text": {
+                "sv": "Takt 1–4. Titta på fingersiffrorna.",
+                "en": "Bars 1–4. Watch the finger numbers."
+              },
+              "music": { "song": "blinka-lilla-stjarna", "arrangement": "melody", "bars": [1, 4] }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Mitten",
+                "en": "The middle"
+              },
+              "text": {
+                "sv": "Takt 5–8: samma fras två gånger.",
+                "en": "Bars 5–8: the same phrase twice."
+              },
+              "music": { "song": "blinka-lilla-stjarna", "arrangement": "melody", "bars": [5, 8] }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Med komp",
+                "en": "With accompaniment"
+              },
+              "text": {
+                "sv": "Hela melodin, lite långsammare.",
+                "en": "The whole melody, a little slower."
+              },
+              "music": { "song": "blinka-lilla-stjarna", "arrangement": "melody" },
+              "rate": 0.85
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Hela Blinka lilla stjärna i tempo.",
+                "en": "All of Twinkle, Twinkle in tempo."
+              },
+              "music": { "song": "blinka-lilla-stjarna", "arrangement": "melody" },
+              "mode": "tempo",
+              "accompaniment": true
+            }
+          ]
+        },
+        {
+          "id": "m1-ode",
+          "title": {
+            "sv": "Ode till glädjen",
+            "en": "Ode to Joy"
+          },
+          "goal": {
+            "sv": "Spela punkterad rytm: lång–kort–lång.",
+            "en": "Play a dotted rhythm: long–short–long."
+          },
+          "minutes": 6,
+          "skills": ["punkterat"],
+          "more": ["ode-till-gladjen"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Punkten förlänger",
+                "en": "The dot makes it longer"
+              },
+              "text": {
+                "sv": "En punkt efter noten förlänger den med hälften. En punkterad fjärdedel varar ett och ett halvt slag och följs ofta av en åttondel: lång–kort. Räkna 1 – (2) – och.",
+                "en": "A dot after a note makes it half as long again. A dotted quarter note lasts one and a half beats and is often followed by an eighth note: long–short. Count 1 – (2) – and.",
+                "kid": {
+                  "sv": "En prick gör tonen lite längre. Det låter: lååång–kort–lång.",
+                  "en": "A dot makes the note a bit longer. It sounds: looong–short–long."
+                }
+              },
+              "art": { "kind": "beats", "time": "4/4", "pattern": ["q.", "e", "h"] }
+            },
+            {
+              "type": "demo",
+              "title": {
+                "sv": "Lyssna på slutet av frasen",
+                "en": "Listen to the end of the phrase"
+              },
+              "text": {
+                "sv": "Takt 4 har den punkterade rytmen.",
+                "en": "Bar 4 has the dotted rhythm."
+              },
+              "music": { "song": "ode-till-gladjen", "arrangement": "melody", "bars": [1, 4] },
+              "accompaniment": true,
+              "captions": [
+                { "at": 0, "text": { "sv": "Jämna fjärdedelar i steg.", "en": "Even quarter notes in steps." } },
+                { "at": 12, "text": { "sv": "Här: lång – kort – lång.", "en": "Here: long – short – long." } }
+              ]
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Takt 3–4",
+                "en": "Bars 3–4"
+              },
+              "text": {
+                "sv": "Öva just den punkterade rytmen.",
+                "en": "Practise just the dotted rhythm."
+              },
+              "music": { "song": "ode-till-gladjen", "arrangement": "melody", "bars": [3, 4] }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Takt 1–8 med komp",
+                "en": "Bars 1–8 with accompaniment"
+              },
+              "text": {
+                "sv": "Lite långsammare först.",
+                "en": "A little slower first."
+              },
+              "music": { "song": "ode-till-gladjen", "arrangement": "melody", "bars": [1, 8] },
+              "rate": 0.85
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Takt 1–8 i tempo.",
+                "en": "Bars 1–8 in tempo."
+              },
+              "music": { "song": "ode-till-gladjen", "arrangement": "melody", "bars": [1, 8] },
+              "mode": "tempo",
+              "accompaniment": true
+            }
+          ]
+        },
+        {
+          "id": "m1-bjallerklang",
+          "title": {
+            "sv": "Bjällerklang",
+            "en": "Jingle Bells"
+          },
+          "goal": {
+            "sv": "Spela snabba upprepade toner lätt och jämnt.",
+            "en": "Play quick repeated notes lightly and evenly."
+          },
+          "minutes": 7,
+          "skills": ["upprepade-toner", "punkterat"],
+          "more": ["bjallerklang"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Samma ton många gånger",
+                "en": "The same note many times"
+              },
+              "text": {
+                "sv": "Bjällerklang börjar med E sju gånger. Ett teknikråd som appen inte kan mäta: låt tangenten komma upp helt mellan anslagen och håll handleden lös, så blir tonerna jämna.",
+                "en": "Jingle Bells starts with E seven times. A technique tip the app cannot measure: let the key come all the way up between strokes and keep your wrist loose, and the notes will be even.",
+                "kid": {
+                  "sv": "Samma ton många gånger! Studsa lätt med fingret.",
+                  "en": "The same note many times! Bounce lightly with your finger."
+                }
+              },
+              "art": { "kind": "beats", "time": "4/4", "pattern": ["q", "q", "h", "q", "q", "h"] }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Takt 1–4",
+                "en": "Bars 1–4"
+              },
+              "text": {
+                "sv": "Bjäl-ler-klang, bjäl-ler-klang …",
+                "en": "Jin-gle bells, jin-gle bells …"
+              },
+              "music": { "song": "bjallerklang", "arrangement": "melody", "bars": [1, 4] }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Takt 5–8",
+                "en": "Bars 5–8"
+              },
+              "text": {
+                "sv": "Här kommer en punkterad rytm och två snabba E.",
+                "en": "Here comes a dotted rhythm and two quick Es."
+              },
+              "music": { "song": "bjallerklang", "arrangement": "melody", "bars": [5, 8] }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Första halvan med komp",
+                "en": "First half with accompaniment"
+              },
+              "text": {
+                "sv": "Takt 1–8, lite långsammare.",
+                "en": "Bars 1–8, a little slower."
+              },
+              "music": { "song": "bjallerklang", "arrangement": "melody", "bars": [1, 8] },
+              "rate": 0.8
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Hela Bjällerklang i tempo.",
+                "en": "All of Jingle Bells in tempo."
+              },
+              "music": { "song": "bjallerklang", "arrangement": "melody" },
+              "mode": "tempo",
+              "accompaniment": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": {
+        "sv": "Nya takter och tonarter",
+        "en": "New metres and keys"
+      },
+      "about": {
+        "sv": "Tretakt, upptakt och ditt första förtecken.",
+        "en": "Triple time, pick-up notes and your first key signature."
+      },
+      "requires": [{ "unit": "m1", "stars": 4 }],
+      "lessons": [
+        {
+          "id": "m2-tretakt",
+          "title": {
+            "sv": "Tretakt: Morgonljus",
+            "en": "Triple time: Morning Light"
+          },
+          "goal": {
+            "sv": "Räkna till tre och känn valsens gung.",
+            "en": "Count to three and feel the sway of a waltz."
+          },
+          "minutes": 6,
+          "skills": ["tretakt"],
+          "more": ["morgonljus", "stilla-natt"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Ett-två-tre",
+                "en": "One-two-three"
+              },
+              "text": {
+                "sv": "I tretakt (3/4) har varje takt tre slag: ETT-två-tre, ETT-två-tre. En punkterad halvnot fyller en hel takt.",
+                "en": "In triple time (3/4) every bar has three beats: ONE-two-three, ONE-two-three. A dotted half note fills a whole bar.",
+                "kid": {
+                  "sv": "Nu räknar vi till tre: ETT-två-tre. Det gungar som en vals!",
+                  "en": "Now we count to three: ONE-two-three. It sways like a waltz!"
+                }
+              },
+              "art": { "kind": "beats", "time": "3/4", "pattern": ["h", "q", "h."] }
+            },
+            {
+              "type": "demo",
+              "title": {
+                "sv": "Lyssna på gunget",
+                "en": "Listen to the sway"
+              },
+              "text": {
+                "sv": "Räkna med: ETT-två-tre.",
+                "en": "Count along: ONE-two-three."
+              },
+              "music": { "song": "morgonljus", "arrangement": "melody", "bars": [1, 8] },
+              "accompaniment": true,
+              "captions": [
+                { "at": 0, "text": { "sv": "ETT-två-tre – lång ton, kort ton.", "en": "ONE-two-three – long note, short note." } },
+                { "at": 9, "text": { "sv": "Den här tonen fyller hela takten.", "en": "This note fills the whole bar." } },
+                { "at": 12, "text": { "sv": "Samma början, men nu uppåt.", "en": "The same beginning, but now upwards." } }
+              ]
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Takt 1–8",
+                "en": "Bars 1–8"
+              },
+              "text": {
+                "sv": "Handen flyttar sig lite – följ tangenterna.",
+                "en": "The hand moves a little – follow the keys."
+              },
+              "music": { "song": "morgonljus", "arrangement": "melody", "bars": [1, 8] }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Med komp",
+                "en": "With accompaniment"
+              },
+              "text": {
+                "sv": "Takt 1–8 i tempo. Tre slag räknas in.",
+                "en": "Bars 1–8 in tempo. Three beats are counted in."
+              },
+              "music": { "song": "morgonljus", "arrangement": "melody", "bars": [1, 8] },
+              "rate": 0.85
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Hela Morgonljus i tempo.",
+                "en": "All of Morning Light in tempo."
+              },
+              "music": { "song": "morgonljus", "arrangement": "melody" },
+              "mode": "tempo",
+              "accompaniment": true
+            }
+          ]
+        },
+        {
+          "id": "m2-upptakt",
+          "title": {
+            "sv": "Upptakt: När helgonen",
+            "en": "Pick-up: When the Saints"
+          },
+          "goal": {
+            "sv": "Börja en melodi före första taktens etta.",
+            "en": "Start a melody before beat one of the first bar."
+          },
+          "minutes": 6,
+          "skills": ["upptakt", "pauser"],
+          "more": ["nar-helgonen", "amazing-grace"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Börja före ettan",
+                "en": "Start before beat one"
+              },
+              "text": {
+                "sv": "Många melodier börjar inte på ettan utan strax före – det kallas upptakt. När helgonen börjar på slag två: du räknar ”1”, och spelar sedan på 2, 3 och 4. Inräkningen hjälper dig att hitta rätt.",
+                "en": "Many melodies do not start on beat one but just before – this is called a pick-up. When the Saints starts on beat two: you count “1”, and then play on 2, 3 and 4. The count-in helps you find the spot.",
+                "kid": {
+                  "sv": "Den här låten börjar inte på ettan. Räkna ”ett” – och spela sen!",
+                  "en": "This tune does not start on beat one. Count “one” – and then play!"
+                }
+              },
+              "art": { "kind": "beats", "time": "4/4", "pattern": ["rq", "q", "q", "q", "w"] }
+            },
+            {
+              "type": "demo",
+              "title": {
+                "sv": "Lyssna på starten",
+                "en": "Listen to the start"
+              },
+              "text": {
+                "sv": "Tre toner leder fram till den långa tonen på ettan.",
+                "en": "Three notes lead up to the long note on beat one."
+              },
+              "music": { "song": "nar-helgonen", "arrangement": "melody", "bars": [0, 4] },
+              "accompaniment": true,
+              "captions": [
+                { "at": 0, "text": { "sv": "Upptakten: tre toner före ettan …", "en": "The pick-up: three notes before beat one …" } },
+                { "at": 3, "text": { "sv": "… och en lång ton på ettan.", "en": "… and a long note on beat one." } },
+                {
+                  "at": 7,
+                  "text": {
+                    "sv": "Paus på ettan – sedan samma tre toner igen.",
+                    "en": "A rest on beat one – then the same three notes again."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Första delen",
+                "en": "First part"
+              },
+              "text": {
+                "sv": "Upptakten och takt 1–7, i vänteläget.",
+                "en": "The pick-up and bars 1–7, in wait mode."
+              },
+              "music": { "song": "nar-helgonen", "arrangement": "melody", "bars": [0, 7] }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Med komp",
+                "en": "With accompaniment"
+              },
+              "text": {
+                "sv": "Lyssna på inräkningen och kom in efter ”ett”.",
+                "en": "Listen to the count-in and come in after “one”."
+              },
+              "music": { "song": "nar-helgonen", "arrangement": "melody", "bars": [0, 7] },
+              "rate": 0.8
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Hela När helgonen i tempo.",
+                "en": "All of When the Saints in tempo."
+              },
+              "music": { "song": "nar-helgonen", "arrangement": "melody" },
+              "mode": "tempo",
+              "accompaniment": true
+            }
+          ]
+        },
+        {
+          "id": "m2-fortecken",
+          "title": {
+            "sv": "Ett förtecken: Vintervals",
+            "en": "One sharp: Winter Waltz"
+          },
+          "goal": {
+            "sv": "Spela i G-dur, där F byts mot F♯.",
+            "en": "Play in G major, where F becomes F♯."
+          },
+          "minutes": 7,
+          "skills": ["fortecken", "tretakt"],
+          "more": ["vintervals", "amazing-grace"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Ett kors vid klaven",
+                "en": "One sharp by the clef"
+              },
+              "text": {
+                "sv": "Ett kors (♯) höjer en ton till den svarta tangenten snett upp till höger. Står korset direkt efter klaven gäller det hela stycket: i G-dur spelas alla F som F♯.",
+                "en": "A sharp (♯) raises a note to the black key just up to the right. When the sharp sits right after the clef it applies to the whole piece: in G major every F is played as F♯.",
+                "kid": {
+                  "sv": "Ett kors betyder: ta den svarta tangenten till höger! Här blir alla F till F♯.",
+                  "en": "A sharp means: play the black key to the right! Here every F becomes F♯."
+                }
+              },
+              "art": {
+                "kind": "keys",
+                "from": "C4",
+                "to": "C5",
+                "mark": ["F#4"],
+                "labels": "marked",
+                "caption": {
+                  "sv": "F♯ – den första av de tre svarta.",
+                  "en": "F♯ – the first of the three black keys."
+                }
+              }
+            },
+            {
+              "type": "quiz",
+              "question": {
+                "sv": "Var ligger F♯?",
+                "en": "Where is F♯?"
+              },
+              "options": [
+                {
+                  "sv": "På den svarta tangenten till höger om F",
+                  "en": "On the black key to the right of F"
+                },
+                {
+                  "sv": "På den vita tangenten till höger om F",
+                  "en": "On the white key to the right of F"
+                },
+                {
+                  "sv": "På den svarta tangenten till vänster om F",
+                  "en": "On the black key to the left of F"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "sv": "Kors höjer: ett litet steg uppåt, till den svarta tangenten till höger.",
+                "en": "Sharps raise: one small step up, to the black key on the right."
+              }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Takt 5–8",
+                "en": "Bars 5–8"
+              },
+              "text": {
+                "sv": "Här kommer F♯ – i takt 7.",
+                "en": "Here comes F♯ – in bar 7."
+              },
+              "music": { "song": "vintervals", "arrangement": "melody", "bars": [5, 8] }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Första halvan med komp",
+                "en": "First half with accompaniment"
+              },
+              "text": {
+                "sv": "Takt 1–8, lite långsammare.",
+                "en": "Bars 1–8, a little slower."
+              },
+              "music": { "song": "vintervals", "arrangement": "melody", "bars": [1, 8] },
+              "rate": 0.8
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Hela Vintervals i tempo.",
+                "en": "All of Winter Waltz in tempo."
+              },
+              "music": { "song": "vintervals", "arrangement": "melody" },
+              "mode": "tempo",
+              "accompaniment": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1",
+      "title": {
+        "sv": "Dina första ackord",
+        "en": "Your first chords"
+      },
+      "about": {
+        "sv": "C, F och G – tre ackord som räcker till hundratals låtar.",
+        "en": "C, F and G – three chords that are enough for hundreds of songs."
+      },
+      "lessons": [
+        {
+          "id": "a1-c-dur",
+          "title": {
+            "sv": "C-dur: tre toner samtidigt",
+            "en": "C major: three notes at once"
+          },
+          "goal": {
+            "sv": "Bygg och spela ditt första ackord.",
+            "en": "Build and play your first chord."
+          },
+          "minutes": 5,
+          "skills": ["ackord"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Varannan tangent",
+                "en": "Every other key"
+              },
+              "text": {
+                "sv": "Ett ackord är minst tre toner som klingar samtidigt. C-dur byggs av C, E och G – varannan vit tangent, med finger 1, 3 och 5. Tryck ner alla tre på en gång.",
+                "en": "A chord is at least three notes sounding together. C major is built from C, E and G – every other white key, with fingers 1, 3 and 5. Press all three at once.",
+                "kid": {
+                  "sv": "Ett ackord är tre toner på en gång. C-dur: C, E och G – varannan tangent!",
+                  "en": "A chord is three notes at once. C major: C, E and G – every other key!"
+                }
+              },
+              "art": { "kind": "keys", "from": "C4", "to": "B4", "mark": ["C4", "E4", "G4"], "fingers": [1, 3, 5], "labels": "marked" },
+              "tip": {
+                "sv": "Ackord behöver flera toner samtidigt. Med mikrofon hör appen en ton i taget – använd skärmpianot, MIDI eller datorns tangentbord här.",
+                "en": "Chords need several notes at once. With a microphone the app hears one note at a time – use the on-screen piano, MIDI or the computer keyboard here."
+              }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "En i taget, sedan tillsammans",
+                "en": "One at a time, then together"
+              },
+              "text": {
+                "sv": "Först tonerna var för sig, sedan hela ackordet. Musiken väntar tills alla tre är nere.",
+                "en": "First the notes one by one, then the whole chord. The music waits until all three are down."
+              },
+              "music": { "rh": "C4q@1 E4@3 G4h@5 | C4+E4+G4w@135 | C4q@1 E4@3 G4h@5 | C4+E4+G4w@135", "tempo": 80 }
+            },
+            {
+              "type": "quiz",
+              "question": {
+                "sv": "Vilka toner bygger C-dur?",
+                "en": "Which notes make up C major?"
+              },
+              "options": ["C – D – E", "C – E – G", "C – F – G"],
+              "answer": 1,
+              "why": {
+                "sv": "C, E och G: grundton, ters och kvint.",
+                "en": "C, E and G: root, third and fifth."
+              }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Kompa Första stegen",
+                "en": "Accompany First Steps"
+              },
+              "text": {
+                "sv": "Appen spelar melodin. Du spelar C-ackordet på ettan – utom i takt 3 och 7, där du pausar.",
+                "en": "The app plays the melody. You play the C chord on beat one – except in bars 3 and 7, where you rest."
+              },
+              "music": {
+                "rh": "C4+E4+G4w@135 | C4+E4+G4w | rw | C4+E4+G4w | C4+E4+G4w | C4+E4+G4w | rw | C4+E4+G4w",
+                "backingSong": "forsta-stegen",
+                "tempo": 84
+              },
+              "rate": 0.9
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Samma komp i tempo. Upp till tre stjärnor.",
+                "en": "The same accompaniment in tempo. Up to three stars."
+              },
+              "music": {
+                "rh": "C4+E4+G4w@135 | C4+E4+G4w | rw | C4+E4+G4w | C4+E4+G4w | C4+E4+G4w | rw | C4+E4+G4w",
+                "backingSong": "forsta-stegen",
+                "tempo": 84
+              },
+              "mode": "tempo"
+            }
+          ]
+        },
+        {
+          "id": "a1-f-och-g",
+          "title": {
+            "sv": "F och G i nära läge",
+            "en": "F and G close by"
+          },
+          "goal": {
+            "sv": "Byt mellan C, F och G nästan utan att flytta handen.",
+            "en": "Change between C, F and G almost without moving your hand."
+          },
+          "minutes": 7,
+          "skills": ["ackord", "ackordbyten"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "F-dur: tummen ligger kvar",
+                "en": "F major: the thumb stays"
+              },
+              "text": {
+                "sv": "F-dur består av F, A och C. I stället för att flytta hela handen låter du tummen ligga kvar på C och flyttar de två övre fingrarna ett steg upp: C – F – A.",
+                "en": "F major consists of F, A and C. Instead of moving the whole hand you leave your thumb on C and move the two upper fingers one step up: C – F – A.",
+                "kid": {
+                  "sv": "F-dur: tummen ligger kvar på C. De andra två fingrarna flyttar ett steg upp.",
+                  "en": "F major: the thumb stays on C. The other two fingers move one step up."
+                }
+              },
+              "art": { "kind": "keys", "from": "C4", "to": "B4", "mark": ["C4", "F4", "A4"], "fingers": [1, 3, 5], "labels": "marked" }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "C och F",
+                "en": "C and F"
+              },
+              "text": {
+                "sv": "Byt lugnt. Titta efter vilka fingrar som flyttar sig.",
+                "en": "Change calmly. Notice which fingers move."
+              },
+              "music": { "rh": "C4+E4+G4h@135 C4+F4+A4h | C4+E4+G4h C4+F4+A4h | C4+E4+G4w | C4+F4+A4h C4+E4+G4h", "tempo": 76 }
+            },
+            {
+              "type": "explain",
+              "title": {
+                "sv": "G-dur: lillfingret går upp",
+                "en": "G major: the little finger goes up"
+              },
+              "text": {
+                "sv": "G-dur består av G, B och D. Här spelar du D – G – B: finger 1 på D, 2 på G och 5 på B.",
+                "en": "G major consists of G, B and D. Here you play D – G – B: finger 1 on D, 2 on G and 5 on B.",
+                "kid": {
+                  "sv": "G-dur: D, G och B. Finger 1, 2 och 5.",
+                  "en": "G major: D, G and B. Fingers 1, 2 and 5."
+                }
+              },
+              "art": { "kind": "keys", "from": "C4", "to": "B4", "mark": ["D4", "G4", "B4"], "fingers": [1, 2, 5], "labels": "marked" }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "C och G",
+                "en": "C and G"
+              },
+              "text": {
+                "sv": "G-ackordet ligger ett steg högre – hela handen flyttar sig lite.",
+                "en": "The G chord sits one step higher – the whole hand moves a little."
+              },
+              "music": { "rh": "C4+E4+G4h@135 D4+G4+B4h@125 | C4+E4+G4w@135 | D4+G4+B4h@125 C4+E4+G4h@135 | C4+E4+G4w", "tempo": 76 }
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt: kompa Mary hade ett lamm",
+                "en": "Checkpoint: accompany Mary Had a Little Lamb"
+              },
+              "text": {
+                "sv": "Appen spelar melodin, du spelar C och G på ettan i varje takt.",
+                "en": "The app plays the melody, you play C and G on beat one of every bar."
+              },
+              "music": {
+                "rh": "C4+E4+G4w@135 | C4+E4+G4w | D4+G4+B4w@125 | C4+E4+G4w@135 | C4+E4+G4w | C4+E4+G4w | D4+G4+B4w@125 | C4+E4+G4w@135",
+                "backingSong": "mary-hade-ett-lamm",
+                "tempo": 92
+              },
+              "mode": "tempo"
+            }
+          ]
+        },
+        {
+          "id": "a1-tre-ackord",
+          "title": {
+            "sv": "Tre ackord – en hel låt",
+            "en": "Three chords – a whole song"
+          },
+          "goal": {
+            "sv": "Läs ackordsymboler och kompa Blinka lilla stjärna.",
+            "en": "Read chord symbols and accompany Twinkle, Twinkle, Little Star."
+          },
+          "minutes": 8,
+          "skills": ["ackord", "ackordsymboler"],
+          "more": [{ "song": "blinka-lilla-stjarna", "arrangement": "comp" }, { "song": "mary-hade-ett-lamm", "arrangement": "comp" }],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Bokstaven är ackordet",
+                "en": "The letter is the chord"
+              },
+              "text": {
+                "sv": "I visböcker står ackorden som bokstäver ovanför melodin: C, F, G. Symbolen gäller tills nästa kommer. I spelaren ser du raden med ackord överst – det närmast till vänster är det som gäller nu.",
+                "en": "In songbooks the chords are written as letters above the melody: C, F, G. A symbol applies until the next one comes. In the player you see the row of chords at the top – the one furthest left is the current one.",
+                "kid": {
+                  "sv": "Bokstaven visar vilket ackord du ska spela: C, F eller G.",
+                  "en": "The letter shows which chord to play: C, F or G."
+                }
+              },
+              "art": {
+                "kind": "staff",
+                "clef": "treble",
+                "notes": [["C4", "E4", "G4"], ["C4", "F4", "A4"], ["D4", "G4", "B4"]],
+                "durations": "w",
+                "labels": ["C", "F", "G"]
+              }
+            },
+            {
+              "type": "demo",
+              "title": {
+                "sv": "Lyssna på bytena",
+                "en": "Listen to the changes"
+              },
+              "text": {
+                "sv": "Melodin och ackorden tillsammans.",
+                "en": "The melody and the chords together."
+              },
+              "music": {
+                "rh": "C4+E4+G4w@135 | C4+F4+A4h@135 C4+E4+G4h | C4+F4+A4h C4+E4+G4h | D4+G4+B4h@125 C4+E4+G4h@135 | C4+E4+G4h C4+F4+A4h | C4+E4+G4h D4+G4+B4h@125 | C4+E4+G4h@135 C4+F4+A4h | C4+E4+G4h D4+G4+B4h@125 | C4+E4+G4w@135 | C4+F4+A4h C4+E4+G4h | C4+F4+A4h C4+E4+G4h | D4+G4+B4h@125 C4+E4+G4h@135",
+                "backingSong": "blinka-lilla-stjarna",
+                "tempo": 88,
+                "bars": [1, 4]
+              },
+              "captions": [
+                { "at": 0, "text": { "sv": "C hela takten.", "en": "C for the whole bar." } },
+                { "at": 4, "text": { "sv": "F i två slag, sedan C.", "en": "F for two beats, then C." } },
+                { "at": 12, "text": { "sv": "G – och hem till C.", "en": "G – and home to C." } }
+              ]
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Takt 1–4",
+                "en": "Bars 1–4"
+              },
+              "text": {
+                "sv": "Ackordbyten varannan pulsslag. Musiken väntar på dig.",
+                "en": "Chord changes every two beats. The music waits for you."
+              },
+              "music": {
+                "rh": "C4+E4+G4w@135 | C4+F4+A4h@135 C4+E4+G4h | C4+F4+A4h C4+E4+G4h | D4+G4+B4h@125 C4+E4+G4h@135 | C4+E4+G4h C4+F4+A4h | C4+E4+G4h D4+G4+B4h@125 | C4+E4+G4h@135 C4+F4+A4h | C4+E4+G4h D4+G4+B4h@125 | C4+E4+G4w@135 | C4+F4+A4h C4+E4+G4h | C4+F4+A4h C4+E4+G4h | D4+G4+B4h@125 C4+E4+G4h@135",
+                "backingSong": "blinka-lilla-stjarna",
+                "tempo": 88,
+                "bars": [1, 4]
+              }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Hela låten, långsammare",
+                "en": "The whole song, slower"
+              },
+              "text": {
+                "sv": "Nu går pulsen. Håll blicken på nästa ackord.",
+                "en": "Now the pulse is running. Keep your eyes on the next chord."
+              },
+              "music": {
+                "rh": "C4+E4+G4w@135 | C4+F4+A4h@135 C4+E4+G4h | C4+F4+A4h C4+E4+G4h | D4+G4+B4h@125 C4+E4+G4h@135 | C4+E4+G4h C4+F4+A4h | C4+E4+G4h D4+G4+B4h@125 | C4+E4+G4h@135 C4+F4+A4h | C4+E4+G4h D4+G4+B4h@125 | C4+E4+G4w@135 | C4+F4+A4h C4+E4+G4h | C4+F4+A4h C4+E4+G4h | D4+G4+B4h@125 C4+E4+G4h@135",
+                "backingSong": "blinka-lilla-stjarna",
+                "tempo": 88
+              },
+              "rate": 0.75
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Kompa hela Blinka lilla stjärna i tempo.",
+                "en": "Accompany all of Twinkle, Twinkle in tempo."
+              },
+              "music": {
+                "rh": "C4+E4+G4w@135 | C4+F4+A4h@135 C4+E4+G4h | C4+F4+A4h C4+E4+G4h | D4+G4+B4h@125 C4+E4+G4h@135 | C4+E4+G4h C4+F4+A4h | C4+E4+G4h D4+G4+B4h@125 | C4+E4+G4h@135 C4+F4+A4h | C4+E4+G4h D4+G4+B4h@125 | C4+E4+G4w@135 | C4+F4+A4h C4+E4+G4h | C4+F4+A4h C4+E4+G4h | D4+G4+B4h@125 C4+E4+G4h@135",
+                "backingSong": "blinka-lilla-stjarna",
+                "tempo": 88
+              },
+              "mode": "tempo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "title": {
+        "sv": "Kompa på riktigt",
+        "en": "Real accompaniment"
+      },
+      "about": {
+        "sv": "Bas i vänster hand, moll och ett komp med rytm.",
+        "en": "Bass in the left hand, minor chords and an accompaniment with rhythm."
+      },
+      "requires": [{ "lesson": "a1-tre-ackord", "stars": 1 }, { "unit": "g4" }],
+      "lessons": [
+        {
+          "id": "a2-bas-och-ackord",
+          "title": {
+            "sv": "Bas i vänster, ackord i höger",
+            "en": "Bass in the left, chords in the right"
+          },
+          "goal": {
+            "sv": "Spela ackordets grundton i vänster hand och ackordet i höger.",
+            "en": "Play the root of the chord in the left hand and the chord in the right."
+          },
+          "minutes": 7,
+          "skills": ["ackord", "bada-hander"],
+          "more": [{ "song": "forsta-stegen", "arrangement": "comp" }],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Grundtonen i basen",
+                "en": "The root in the bass"
+              },
+              "text": {
+                "sv": "Ackordets namn är också dess grundton: C-ackordet har C i botten. När vänster hand spelar grundtonen och höger hand ackordet låter kompet fylligt, som hos en riktig pianist.",
+                "en": "The name of a chord is also its root: the C chord has C at the bottom. When the left hand plays the root and the right hand the chord, the accompaniment sounds full, like a real pianist.",
+                "kid": {
+                  "sv": "Vänster hand spelar bokstaven. Höger hand spelar ackordet.",
+                  "en": "The left hand plays the letter. The right hand plays the chord."
+                }
+              },
+              "art": { "kind": "keys", "from": "C3", "to": "B4", "markL": ["C3"], "mark": ["C4", "E4", "G4"], "labels": "marked" },
+              "tip": {
+                "sv": "På datorns tangentbord når du inte båda händerna samtidigt. Välj Höger eller Vänster i spelaren, så spelar appen den andra handen.",
+                "en": "On the computer keyboard you cannot reach both hands at once. Choose Right or Left in the player and the app plays the other hand."
+              }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "C, F och G med bas",
+                "en": "C, F and G with bass"
+              },
+              "text": {
+                "sv": "Båda händerna på ettan.",
+                "en": "Both hands on beat one."
+              },
+              "music": { "lh": "C3w@5 | F3w@2 | G3w@1 | C3w@5", "rh": "C4+E4+G4w@135 | C4+F4+A4w | D4+G4+B4w@125 | C4+E4+G4w@135", "tempo": 76 }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Kompa Första stegen",
+                "en": "Accompany First Steps"
+              },
+              "text": {
+                "sv": "Appens eget komparrangemang: grundton i vänster, ackord i höger.",
+                "en": "The app’s own accompaniment arrangement: root in the left hand, chord in the right."
+              },
+              "music": { "song": "forsta-stegen", "arrangement": "comp" },
+              "rate": 0.85,
+              "accompaniment": false
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt: kompa Mary hade ett lamm",
+                "en": "Checkpoint: accompany Mary Had a Little Lamb"
+              },
+              "text": {
+                "sv": "Hela låten i tempo med båda händerna (eller en hand i taget).",
+                "en": "The whole song in tempo with both hands (or one hand at a time)."
+              },
+              "music": { "song": "mary-hade-ett-lamm", "arrangement": "comp" },
+              "mode": "tempo"
+            }
+          ]
+        },
+        {
+          "id": "a2-moll",
+          "title": {
+            "sv": "A-moll och fyra ackord",
+            "en": "A minor and four chords"
+          },
+          "goal": {
+            "sv": "Lär dig ditt första mollackord och kompa Havsvind.",
+            "en": "Learn your first minor chord and accompany Sea Breeze."
+          },
+          "minutes": 7,
+          "skills": ["ackord", "moll"],
+          "more": [{ "song": "havsvind", "arrangement": "comp" }, { "song": "regnpromenad", "arrangement": "comp" }],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "En ton gör skillnaden",
+                "en": "One note makes the difference"
+              },
+              "text": {
+                "sv": "Mollackord låter mörkare än durackord. A-moll (Am) består av A, C och E. Från C-dur behöver du bara flytta lillfingret från G till A – de andra två ligger kvar.",
+                "en": "Minor chords sound darker than major chords. A minor (Am) consists of A, C and E. From C major you only need to move your little finger from G to A – the other two stay.",
+                "kid": {
+                  "sv": "Moll låter lite sorgset. Från C-dur: flytta bara lillfingret ett steg upp!",
+                  "en": "Minor sounds a bit sad. From C major: just move your little finger one step up!"
+                }
+              },
+              "art": { "kind": "keys", "from": "C4", "to": "B4", "mark": ["C4", "E4", "A4"], "fingers": [1, 3, 5], "labels": "marked" }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "C och Am",
+                "en": "C and Am"
+              },
+              "text": {
+                "sv": "Lyssna på skillnaden mellan dur och moll.",
+                "en": "Listen to the difference between major and minor."
+              },
+              "music": { "rh": "C4+E4+G4h@135 C4+E4+A4h | C4+E4+G4h C4+E4+A4h | C4+E4+A4w | C4+E4+G4w", "tempo": 76 }
+            },
+            {
+              "type": "quiz",
+              "question": {
+                "sv": "Vad betyder det lilla m:et i Am?",
+                "en": "What does the small m in Am mean?"
+              },
+              "options": [{ "sv": "Moll", "en": "Minor" }, { "sv": "Mellan", "en": "Middle" }, { "sv": "Melodi", "en": "Melody" }],
+              "answer": 0,
+              "why": {
+                "sv": "m står för moll: A-moll.",
+                "en": "m stands for minor: A minor."
+              }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Kompa Havsvind",
+                "en": "Accompany Sea Breeze"
+              },
+              "text": {
+                "sv": "C – G – Am – F: fyra ackord som bär otaliga låtar.",
+                "en": "C – G – Am – F: four chords that carry countless songs."
+              },
+              "music": {
+                "rh": "C4+E4+G4w@135 | D4+G4+B4w@125 | C4+E4+A4w@135 | C4+F4+A4w | C4+E4+G4w | D4+G4+B4w@125 | C4+E4+A4w@135 | C4+F4+A4h D4+G4+B4h@125 | C4+E4+G4w@135",
+                "backingSong": "havsvind",
+                "tempo": 80
+              },
+              "rate": 0.85
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Kompa hela Havsvind i tempo.",
+                "en": "Accompany all of Sea Breeze in tempo."
+              },
+              "music": {
+                "rh": "C4+E4+G4w@135 | D4+G4+B4w@125 | C4+E4+A4w@135 | C4+F4+A4w | C4+E4+G4w | D4+G4+B4w@125 | C4+E4+A4w@135 | C4+F4+A4h D4+G4+B4h@125 | C4+E4+G4w@135",
+                "backingSong": "havsvind",
+                "tempo": 80
+              },
+              "mode": "tempo"
+            }
+          ]
+        },
+        {
+          "id": "a2-rytm-i-kompet",
+          "title": {
+            "sv": "Ge kompet rytm",
+            "en": "Give the accompaniment rhythm"
+          },
+          "goal": {
+            "sv": "Växla mellan bas och ackord: ett komp som gungar.",
+            "en": "Alternate between bass and chord: an accompaniment that swings."
+          },
+          "minutes": 7,
+          "skills": ["ackord", "bada-hander", "komp"],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Bas – ackord – bas – ackord",
+                "en": "Bass – chord – bass – chord"
+              },
+              "text": {
+                "sv": "I stället för att hålla ut ackordet kan händerna turas om: vänster hand spelar basen på slag 1 och 3, höger hand ackordet på 2 och 4. Det kallas ofta ”um-pa-komp”.",
+                "en": "Instead of holding the chord, the hands can take turns: the left hand plays the bass on beats 1 and 3, the right hand the chord on 2 and 4. This is often called an “oom-pah” accompaniment.",
+                "kid": {
+                  "sv": "Vänster – höger – vänster – höger: um-pa, um-pa!",
+                  "en": "Left – right – left – right: oom-pah, oom-pah!"
+                }
+              },
+              "art": {
+                "kind": "beats",
+                "time": "4/4",
+                "pattern": ["q", "q", "q", "q"],
+                "labels": [{ "sv": "bas", "en": "bass" }, { "sv": "ackord", "en": "chord" }, { "sv": "bas", "en": "bass" }, { "sv": "ackord", "en": "chord" }]
+              }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Um-pa på C och G",
+                "en": "Oom-pah on C and G"
+              },
+              "text": {
+                "sv": "Musiken väntar på varje slag.",
+                "en": "The music waits on every beat."
+              },
+              "music": {
+                "lh": "C3q rq C3q rq | C3q rq C3q rq | G3q rq G3q rq | C3q rq C3q rq",
+                "rh": "rq C4+E4+G4q rq C4+E4+G4q | rq C4+E4+G4q rq C4+E4+G4q | rq D4+G4+B4q rq D4+G4+B4q | rq C4+E4+G4q rq C4+E4+G4q",
+                "tempo": 76
+              }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Um-pa till Mary hade ett lamm",
+                "en": "Oom-pah for Mary Had a Little Lamb"
+              },
+              "text": {
+                "sv": "Appen spelar melodin. Håll gunget jämnt.",
+                "en": "The app plays the melody. Keep the swing even."
+              },
+              "music": {
+                "lh": "C3q rq C3q rq | C3q rq C3q rq | G3q rq G3q rq | C3q rq C3q rq | C3q rq C3q rq | C3q rq C3q rq | G3q rq G3q rq | C3q rq C3q rq",
+                "rh": "rq C4+E4+G4q rq C4+E4+G4q | rq C4+E4+G4q rq C4+E4+G4q | rq D4+G4+B4q rq D4+G4+B4q | rq C4+E4+G4q rq C4+E4+G4q | rq C4+E4+G4q rq C4+E4+G4q | rq C4+E4+G4q rq C4+E4+G4q | rq D4+G4+B4q rq D4+G4+B4q | rq C4+E4+G4q rq C4+E4+G4q",
+                "backingSong": "mary-hade-ett-lamm",
+                "tempo": 88
+              },
+              "rate": 0.85
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Hela låten i tempo – ackordspårets final.",
+                "en": "The whole song in tempo – the finale of the chord track."
+              },
+              "music": {
+                "lh": "C3q rq C3q rq | C3q rq C3q rq | G3q rq G3q rq | C3q rq C3q rq | C3q rq C3q rq | C3q rq C3q rq | G3q rq G3q rq | C3q rq C3q rq",
+                "rh": "rq C4+E4+G4q rq C4+E4+G4q | rq C4+E4+G4q rq C4+E4+G4q | rq D4+G4+B4q rq D4+G4+B4q | rq C4+E4+G4q rq C4+E4+G4q | rq C4+E4+G4q rq C4+E4+G4q | rq C4+E4+G4q rq C4+E4+G4q | rq D4+G4+B4q rq D4+G4+B4q | rq C4+E4+G4q rq C4+E4+G4q",
+                "backingSong": "mary-hade-ett-lamm",
+                "tempo": 88
+              },
+              "mode": "tempo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "title": {
+        "sv": "Melodi med bas",
+        "en": "Melody with bass"
+      },
+      "about": {
+        "sv": "Höger hand spelar melodin, vänster hand följer ackorden.",
+        "en": "The right hand plays the melody, the left hand follows the chords."
+      },
+      "lessons": [
+        {
+          "id": "b1-melodi-och-bas",
+          "title": {
+            "sv": "Blinka med bas",
+            "en": "Twinkle with bass"
+          },
+          "goal": {
+            "sv": "Spela en melodi med ackordens grundtoner i vänster hand.",
+            "en": "Play a melody with the roots of the chords in the left hand."
+          },
+          "minutes": 8,
+          "skills": ["lead-sheet", "bada-hander"],
+          "more": [{ "song": "blinka-lilla-stjarna", "arrangement": "bass" }, { "song": "mansken", "arrangement": "bass" }],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Vad är ett lead sheet?",
+                "en": "What is a lead sheet?"
+              },
+              "text": {
+                "sv": "Ett lead sheet är det enklaste sättet att skriva ner en låt: melodin i noter och ackorden som bokstäver ovanför. Hur du spelar ackorden bestämmer du själv. Enklast: melodin i höger hand och ackordets grundton i vänster.",
+                "en": "A lead sheet is the simplest way to write down a song: the melody in notes and the chords as letters above. How you play the chords is up to you. The simplest way: the melody in the right hand and the root of the chord in the left.",
+                "kid": {
+                  "sv": "Höger hand spelar melodin. Vänster hand spelar tonen som ackordet heter.",
+                  "en": "The right hand plays the melody. The left hand plays the note the chord is named after."
+                }
+              },
+              "art": {
+                "kind": "keys",
+                "from": "F2",
+                "to": "A4",
+                "markL": ["G2", "C3", "F3"],
+                "labels": "marked",
+                "caption": {
+                  "sv": "Grundtonerna till G, C och F.",
+                  "en": "The roots of G, C and F."
+                }
+              }
+            },
+            {
+              "type": "demo",
+              "title": {
+                "sv": "Lyssna",
+                "en": "Listen"
+              },
+              "text": {
+                "sv": "Basen byter ton precis när ackordet byts.",
+                "en": "The bass changes note exactly when the chord changes."
+              },
+              "music": { "song": "blinka-lilla-stjarna", "arrangement": "bass", "bars": [1, 4] },
+              "captions": [
+                { "at": 0, "text": { "sv": "C i basen hela takten.", "en": "C in the bass for the whole bar." } },
+                { "at": 4, "text": { "sv": "F i två slag, sedan C.", "en": "F for two beats, then C." } },
+                { "at": 12, "text": { "sv": "G – och hem till C.", "en": "G – and home to C." } }
+              ]
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Bara basen",
+                "en": "Just the bass"
+              },
+              "text": {
+                "sv": "Vänster hand, takt 1–4. Appen spelar melodin.",
+                "en": "Left hand, bars 1–4. The app plays the melody."
+              },
+              "music": { "song": "blinka-lilla-stjarna", "arrangement": "bass", "bars": [1, 4] },
+              "hands": "L"
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Båda händerna",
+                "en": "Both hands"
+              },
+              "text": {
+                "sv": "Takt 1–4, långsamt i vänteläget.",
+                "en": "Bars 1–4, slowly in wait mode."
+              },
+              "music": { "song": "blinka-lilla-stjarna", "arrangement": "bass", "bars": [1, 4] }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Hela låten, långsammare",
+                "en": "The whole song, slower"
+              },
+              "text": {
+                "sv": "I tempo, med båda händerna.",
+                "en": "In tempo, with both hands."
+              },
+              "music": { "song": "blinka-lilla-stjarna", "arrangement": "bass" },
+              "rate": 0.75,
+              "accompaniment": false
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Hela Blinka lilla stjärna med melodi och bas.",
+                "en": "All of Twinkle, Twinkle with melody and bass."
+              },
+              "music": { "song": "blinka-lilla-stjarna", "arrangement": "bass" },
+              "mode": "tempo"
+            }
+          ]
+        },
+        {
+          "id": "b1-kvinter",
+          "title": {
+            "sv": "Fylligare med kvinter",
+            "en": "Fuller with fifths"
+          },
+          "goal": {
+            "sv": "Lägg till kvinten i vänster hand och spela Ode till glädjen.",
+            "en": "Add the fifth in the left hand and play Ode to Joy."
+          },
+          "minutes": 8,
+          "skills": ["lead-sheet", "bada-hander", "kvint"],
+          "more": [{ "song": "ode-till-gladjen", "arrangement": "fifth" }],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Grundton och kvint",
+                "en": "Root and fifth"
+              },
+              "text": {
+                "sv": "Kvinten är den femte tonen från grundtonen: lillfinger och tumme i femfingerläget. Grundton och kvint tillsammans ger en öppen, stadig klang som passar under nästan alla melodier.",
+                "en": "The fifth is the fifth note from the root: little finger and thumb in the five-finger position. Root and fifth together give an open, steady sound that fits under almost any melody.",
+                "kid": {
+                  "sv": "Lillfinger och tumme samtidigt – det kallas kvint!",
+                  "en": "Little finger and thumb together – that is called a fifth!"
+                }
+              },
+              "art": { "kind": "keys", "from": "C3", "to": "C4", "markL": ["C3", "G3"], "fingersL": [5, 1], "labels": "marked" }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Bara vänster hand",
+                "en": "Left hand only"
+              },
+              "text": {
+                "sv": "Takt 1–4: kvinter på C och G.",
+                "en": "Bars 1–4: fifths on C and G."
+              },
+              "music": { "song": "ode-till-gladjen", "arrangement": "fifth", "bars": [1, 4] },
+              "hands": "L"
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Båda händerna",
+                "en": "Both hands"
+              },
+              "text": {
+                "sv": "Takt 1–4 i vänteläget.",
+                "en": "Bars 1–4 in wait mode."
+              },
+              "music": { "song": "ode-till-gladjen", "arrangement": "fifth", "bars": [1, 4] }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Takt 1–8, långsammare",
+                "en": "Bars 1–8, slower"
+              },
+              "text": {
+                "sv": "I tempo. Vänster hand byter på ettan – och mitt i takt 4.",
+                "en": "In tempo. The left hand changes on beat one – and in the middle of bar 4."
+              },
+              "music": { "song": "ode-till-gladjen", "arrangement": "fifth", "bars": [1, 8] },
+              "rate": 0.75,
+              "accompaniment": false
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Takt 1–8 med melodi och kvinter.",
+                "en": "Bars 1–8 with melody and fifths."
+              },
+              "music": { "song": "ode-till-gladjen", "arrangement": "fifth", "bars": [1, 8] },
+              "mode": "tempo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "title": {
+        "sv": "Spela efter ackord",
+        "en": "Playing from chords"
+      },
+      "about": {
+        "sv": "Hela ackord och brutna ackord i vänster hand – och ett lead sheet på egen hand.",
+        "en": "Full chords and broken chords in the left hand – and a lead sheet on your own."
+      },
+      "requires": [{ "unit": "b1", "stars": 3 }],
+      "lessons": [
+        {
+          "id": "b2-treklanger",
+          "title": {
+            "sv": "Hela ackord i vänster hand",
+            "en": "Full chords in the left hand"
+          },
+          "goal": {
+            "sv": "Spela treklanger i vänster hand under en lugn melodi.",
+            "en": "Play triads in the left hand under a calm melody."
+          },
+          "minutes": 8,
+          "skills": ["lead-sheet", "ackord", "punkterat"],
+          "more": [{ "song": "largo", "arrangement": "triad" }, { "song": "aura-lee", "arrangement": "triad" }],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Treklang i vänster hand",
+                "en": "A triad in the left hand"
+              },
+              "text": {
+                "sv": "Nu spelar vänster hand hela ackordet: tre toner med finger 5, 3 och 1. Appen lägger ackorden nära varandra så att handen flyttar sig så lite som möjligt.",
+                "en": "Now the left hand plays the whole chord: three notes with fingers 5, 3 and 1. The app keeps the chords close together so that the hand moves as little as possible.",
+                "kid": {
+                  "sv": "Vänster hand spelar tre toner på en gång: finger 5, 3 och 1.",
+                  "en": "The left hand plays three notes at once: fingers 5, 3 and 1."
+                }
+              },
+              "art": { "kind": "hand", "hand": "L", "mark": [5, 3, 1] }
+            },
+            {
+              "type": "demo",
+              "title": {
+                "sv": "Lyssna på Largo",
+                "en": "Listen to Largo"
+              },
+              "text": {
+                "sv": "En långsam melodi med lugna ackord under.",
+                "en": "A slow melody with calm chords underneath."
+              },
+              "music": { "song": "largo", "arrangement": "triad", "bars": [1, 4] },
+              "captions": [
+                {
+                  "at": 0,
+                  "text": {
+                    "sv": "C-dur i vänster hand, lång–kort i melodin.",
+                    "en": "C major in the left hand, long–short in the melody."
+                  }
+                },
+                { "at": 8, "text": { "sv": "Här byts ackordet mitt i takten.", "en": "Here the chord changes in the middle of the bar." } }
+              ]
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Bara vänster hand",
+                "en": "Left hand only"
+              },
+              "text": {
+                "sv": "Takt 1–4. Alla tre tonerna samtidigt.",
+                "en": "Bars 1–4. All three notes at once."
+              },
+              "music": { "song": "largo", "arrangement": "triad", "bars": [1, 4] },
+              "hands": "L"
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Båda händerna",
+                "en": "Both hands"
+              },
+              "text": {
+                "sv": "Takt 1–4 i vänteläget.",
+                "en": "Bars 1–4 in wait mode."
+              },
+              "music": { "song": "largo", "arrangement": "triad", "bars": [1, 4] }
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Hela Largo med melodi och ackord.",
+                "en": "All of Largo with melody and chords."
+              },
+              "music": { "song": "largo", "arrangement": "triad" },
+              "mode": "tempo"
+            }
+          ]
+        },
+        {
+          "id": "b2-brutna-ackord",
+          "title": {
+            "sv": "Brutna ackord: valskomp",
+            "en": "Broken chords: waltz pattern"
+          },
+          "goal": {
+            "sv": "Dela upp ackordet i bas och efterslag – um-pa-pa.",
+            "en": "Split the chord into bass and after-beats – oom-pah-pah."
+          },
+          "minutes": 9,
+          "skills": ["lead-sheet", "brutna-ackord", "tretakt"],
+          "more": [{ "song": "morgonljus", "arrangement": "broken" }, { "song": "stilla-natt", "arrangement": "broken" }],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Um-pa-pa",
+                "en": "Oom-pah-pah"
+              },
+              "text": {
+                "sv": "Ett brutet ackord spelas en bit i taget. I vals tar vänster hand den lägsta tonen på ettan och de två övre tillsammans på slag två och tre: um-pa-pa.",
+                "en": "A broken chord is played a piece at a time. In a waltz the left hand plays the lowest note on beat one and the two upper notes together on beats two and three: oom-pah-pah.",
+                "kid": {
+                  "sv": "Vänster hand: en mörk ton, sen två ljusa tillsammans. Um-pa-pa!",
+                  "en": "Left hand: one low note, then two higher ones together. Oom-pah-pah!"
+                }
+              },
+              "art": {
+                "kind": "beats",
+                "time": "3/4",
+                "pattern": ["q", "q", "q"],
+                "labels": [{ "sv": "bas", "en": "bass" }, { "sv": "ackord", "en": "chord" }, { "sv": "ackord", "en": "chord" }]
+              }
+            },
+            {
+              "type": "demo",
+              "title": {
+                "sv": "Lyssna på valsen",
+                "en": "Listen to the waltz"
+              },
+              "text": {
+                "sv": "Morgonljus med valskomp.",
+                "en": "Morning Light with a waltz pattern."
+              },
+              "music": { "song": "morgonljus", "arrangement": "broken", "bars": [1, 8] },
+              "captions": [
+                { "at": 0, "text": { "sv": "Um-pa-pa under den långa melodin.", "en": "Oom-pah-pah under the long melody." } },
+                {
+                  "at": 12,
+                  "text": {
+                    "sv": "Mönstret är detsamma – bara ackordet byts.",
+                    "en": "The pattern is the same – only the chord changes."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Bara vänster hand",
+                "en": "Left hand only"
+              },
+              "text": {
+                "sv": "Takt 1–8. Håll mönstret jämnt.",
+                "en": "Bars 1–8. Keep the pattern even."
+              },
+              "music": { "song": "morgonljus", "arrangement": "broken", "bars": [1, 8] },
+              "hands": "L"
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Båda händerna",
+                "en": "Both hands"
+              },
+              "text": {
+                "sv": "Takt 1–8 i vänteläget.",
+                "en": "Bars 1–8 in wait mode."
+              },
+              "music": { "song": "morgonljus", "arrangement": "broken", "bars": [1, 8] }
+            },
+            {
+              "type": "apply",
+              "title": {
+                "sv": "Första halvan, långsammare",
+                "en": "First half, slower"
+              },
+              "text": {
+                "sv": "Takt 1–8 i tempo.",
+                "en": "Bars 1–8 in tempo."
+              },
+              "music": { "song": "morgonljus", "arrangement": "broken", "bars": [1, 8] },
+              "rate": 0.7,
+              "accompaniment": false
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Kontrollpunkt",
+                "en": "Checkpoint"
+              },
+              "text": {
+                "sv": "Hela Morgonljus med valskomp.",
+                "en": "All of Morning Light with the waltz pattern."
+              },
+              "music": { "song": "morgonljus", "arrangement": "broken" },
+              "mode": "tempo"
+            }
+          ]
+        },
+        {
+          "id": "b2-eget-val",
+          "title": {
+            "sv": "Från lead sheet till musik",
+            "en": "From lead sheet to music"
+          },
+          "goal": {
+            "sv": "Välj själv hur du spelar ackorden – och gör det i en ny låt.",
+            "en": "Choose for yourself how to play the chords – and do it in a new song."
+          },
+          "minutes": 8,
+          "skills": ["lead-sheet", "bada-hander"],
+          "more": [
+            { "song": "havsvind", "arrangement": "triad" },
+            { "song": "aura-lee", "arrangement": "bass" },
+            { "song": "kanon-i-d", "arrangement": "bass" }
+          ],
+          "steps": [
+            {
+              "type": "explain",
+              "title": {
+                "sv": "Du bestämmer arrangemanget",
+                "en": "You decide the arrangement"
+              },
+              "text": {
+                "sv": "Samma melodi och samma ackord kan spelas på många sätt: bara bas, kvinter, hela ackord eller brutna ackord. I biblioteket väljer du arrangemang för varje låt – börja enkelt och bygg på när det sitter.",
+                "en": "The same melody and the same chords can be played in many ways: just bass, fifths, full chords or broken chords. In the library you choose the arrangement for each song – start simple and add more when it is secure.",
+                "kid": {
+                  "sv": "Samma låt kan spelas lätt eller svårt. Du väljer!",
+                  "en": "The same song can be played easy or hard. You choose!"
+                }
+              }
+            },
+            {
+              "type": "quiz",
+              "question": {
+                "sv": "Det står Am över en takt och inget nytt ackord i nästa. Vad gör du?",
+                "en": "Am is written above a bar and there is no new chord in the next. What do you do?"
+              },
+              "options": [
+                {
+                  "sv": "Spelar A-moll tills nästa symbol kommer",
+                  "en": "Play A minor until the next symbol comes"
+                },
+                {
+                  "sv": "Slutar spela ackord",
+                  "en": "Stop playing chords"
+                },
+                {
+                  "sv": "Byter till C-dur",
+                  "en": "Change to C major"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "sv": "En ackordsymbol gäller tills nästa kommer.",
+                "en": "A chord symbol applies until the next one comes."
+              }
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Havsvind, bara vänster hand",
+                "en": "Sea Breeze, left hand only"
+              },
+              "text": {
+                "sv": "Kvinter på C, G, Am och F. Takt 1–4.",
+                "en": "Fifths on C, G, Am and F. Bars 1–4."
+              },
+              "music": { "song": "havsvind", "arrangement": "fifth", "bars": [1, 4] },
+              "hands": "L"
+            },
+            {
+              "type": "exercise",
+              "title": {
+                "sv": "Båda händerna",
+                "en": "Both hands"
+              },
+              "text": {
+                "sv": "Takt 1–4 i vänteläget.",
+                "en": "Bars 1–4 in wait mode."
+              },
+              "music": { "song": "havsvind", "arrangement": "fifth", "bars": [1, 4] }
+            },
+            {
+              "type": "perform",
+              "title": {
+                "sv": "Slutprov",
+                "en": "Final performance"
+              },
+              "text": {
+                "sv": "Hela Havsvind med melodi och kvinter – spårets final.",
+                "en": "All of Sea Breeze with melody and fifths – the finale of the track."
+              },
+              "music": { "song": "havsvind", "arrangement": "fifth" },
+              "mode": "tempo"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

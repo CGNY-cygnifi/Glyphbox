@@ -1,0 +1,32 @@
+[
+  {
+    "id": "bjallerklang",
+    "title": { "sv": "Bjällerklang", "en": "Jingle Bells" },
+    "composer": "James Lord Pierpont",
+    "genre": "jul",
+    "level": 1,
+    "skills": ["femfinger", "punkterat"],
+    "tempo": 116,
+    "time": "4/4",
+    "key": "C",
+    "rh": "E4q@3 E4 E4h | E4q E4 E4h | E4q@3 G4@5 C4q.@1 D4e@2 | E4w@3 | F4q@4 F4 F4q. F4e | F4q E4 E4 E4e E4 | E4q D4 D4 E4 | D4h G4 | E4q E4 E4h | E4q E4 E4h | E4q G4 C4q. D4e | E4w | F4q F4 F4q. F4e | F4q E4 E4 E4e E4 | G4q G4 F4 D4 | C4w",
+    "chords": "C:4 C:4 C:4 C:4 F:4 C:4 D7:4 G7:4 C:4 C:4 C:4 C:4 F:4 C:4 G7:4 C:4",
+    "sections": [["A", 1, 8], ["B", 9, 16]],
+    "composition": { "author": "James Lord Pierpont (1822–1893)", "license": "Public domain", "source": "”One Horse Open Sleigh”, 1857" }
+  },
+  {
+    "id": "stilla-natt",
+    "title": { "sv": "Stilla natt", "en": "Silent Night" },
+    "composer": "Franz Xaver Gruber",
+    "genre": "jul",
+    "level": 2,
+    "skills": ["tretakt", "punkterat", "handflytt"],
+    "tempo": 84,
+    "time": "3/4",
+    "key": "C",
+    "rh": "G4q. A4e G4q | E4h. | G4q. A4e G4q | E4h. | D5h D5q | B4h. | C5h C5q | G4h. | A4h A4q | C5q. B4e A4q | G4q. A4e G4q | E4h. | A4h A4q | C5q. B4e A4q | G4q. A4e G4q | E4h. | D5h D5q | F5q. D5e B4q | C5h. | E5h. | C5q G4 E4 | G4q. F4e D4q | C4h. | C4h.",
+    "chords": "C:3 C:3 C:3 C:3 G:3 G:3 C:3 C:3 F:3 F:3 C:3 C:3 F:3 F:3 C:3 C:3 G:3 G7:3 C:3 C:3 C:3 G7:3 C:3 C:3",
+    "sections": [["A", 1, 8], ["B", 9, 16], ["C", 17, 24]],
+    "composition": { "author": "Franz Xaver Gruber (1787–1863)", "license": "Public domain", "source": "”Stille Nacht”, 1818" }
+  }
+]
